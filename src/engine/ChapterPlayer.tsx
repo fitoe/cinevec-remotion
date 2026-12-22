@@ -304,7 +304,7 @@ const SubtitlePlate: React.FC<{ speaker?: string; text: string }> = ({ speaker, 
     <div
       style={{
         position: "absolute",
-        bottom: 12,
+        bottom: 24,
         left: "50%",
         transform: "translateX(-50%)",
         width: "90%",
@@ -314,7 +314,7 @@ const SubtitlePlate: React.FC<{ speaker?: string; text: string }> = ({ speaker, 
         fontFamily: '"Microsoft YaHei", "PingFang SC", sans-serif',
         textAlign: "center",
         lineHeight: 1.35,
-        textShadow: "0 2px 8px rgba(0,0,0,0.95)",
+        textShadow: "0 2px 10px rgba(0,0,0,0.98), 0 0 4px rgba(0,0,0,0.95)",
         letterSpacing: 0.6,
       }}
     >
@@ -361,13 +361,7 @@ export const ChapterPlayer: React.FC<{ timeline: ChapterTimeline }> = ({ timelin
         ))}
       </TransitionSeries>
 
-      {/* TRACK 2: Continuous 2.39:1 Cinemascope Letterbox */}
-      <AbsoluteFill style={{ pointerEvents: "none" }}>
-        <svg viewBox="0 0 1280 720" width="100%" height="100%">
-          <rect x={0} y={0} width={1280} height={58} fill="#040408" />
-          <rect x={0} y={662} width={1280} height={58} fill="#040408" />
-        </svg>
-      </AbsoluteFill>
+      {/* TRACK 2: Full-bleed 16:9 production frame (no black letterbox bars) */}
 
       {/* TRACK 3: Auto-Ducking Atmospheric BGM */}
       {timeline.bgm && (

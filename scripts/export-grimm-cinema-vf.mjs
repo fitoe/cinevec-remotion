@@ -473,21 +473,7 @@ for (let i = 0; i < ALL_SHOTS.length; i++) {
     transform: { position: isSnow ? [640, -10] : [640, 360], scale: [1, 1], rotation: 0, opacity: 0.85, z: 8 },
   });
 
-  // Plane 6: 2.39:1 CinemaScope Letterbox Bars (screen_space)
-  layers.push(
-    {
-      id: `${sh.id}_lb_top`,
-      screen_space: true,
-      vector_shape: { d: letterboxTopD, fill: { kind: "solid", color: [4, 4, 8, 255] } },
-      transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 90 },
-    },
-    {
-      id: `${sh.id}_lb_bot`,
-      screen_space: true,
-      vector_shape: { d: letterboxBotD, fill: { kind: "solid", color: [4, 4, 8, 255] } },
-      transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 90 },
-    }
-  );
+  // Plane 6: Full-bleed 16:9 production frame (no letterbox bars)
 
   // Plane 7: Decoupled Audio-First L-Cut Subtitles overlapping this shot
   const shotEnd = globalT + dur;

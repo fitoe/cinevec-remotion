@@ -51,7 +51,7 @@ const INDEX_HTML = (standalone = false, inlineScript = "", inlineAudioJson = "",
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>白雪公主 · AI 导演审片台</title>
+  <title>CineVec · AI 导演审片台</title>
   <style>html,body{margin:0;padding:0;background:#07070d;}</style>
   ${
     standalone
@@ -213,22 +213,26 @@ const server = http.createServer(async (req, res) => {
           return;
         }
 
+        const isRebirth = epId.startsWith("Rebirth");
+        const vfScript = isRebirth ? "scripts/export-rebirth-pilot-vf.mjs" : "scripts/export-grimm-cinema-vf.mjs";
+        const vfSlug = isRebirth ? "rebirth-pilot" : "grimm-cinema-ep01";
+
         if (fmt === "vf") {
           job.stageText = "正在编译多平面纯矢量骨骼并执行 8 重物理质检...";
-          await spawnTrackedJob("node", ["scripts/export-grimm-cinema-vf.mjs"], (ln) => {
+          await spawnTrackedJob("node", [vfScript], (ln) => {
             if (ln.includes("Wrote scene JSON")) { job.percent = 45; job.stageText = "已生成矢量工程，正在打包 VF02..."; }
             else if (ln.includes("exported ")) { job.percent = 75; job.stageText = "已打包 VF02，正在渲染封面与质检..."; }
             else if (ln.includes("PASSED")) { job.percent = 95; job.stageText = "8 重物理质检全项通过！"; }
           });
-          const vfOut = path.join(OUT_DIR, "grimm-cinema-ep01", "grimm-cinema-ep01.vf");
+          const vfOut = path.join(OUT_DIR, vfSlug, `${vfSlug}.vf`);
           const sz = fs.statSync(vfOut).size;
           Object.assign(job, {
             status: "done",
             percent: 100,
-            fileName: "grimm-cinema-ep01.vf",
+            fileName: `${vfSlug}.vf`,
             sizeLabel: `${(sz / 1024 / 1024).toFixed(2)} MB`,
-            downloadUrl: `/download/grimm-cinema-ep01/grimm-cinema-ep01.vf`,
-            stageText: `✅ 导出完成：grimm-cinema-ep01.vf（${(sz / 1024 / 1024).toFixed(2)} MB）`,
+            downloadUrl: `/download/${vfSlug}/${vfSlug}.vf`,
+            stageText: `✅ 导出完成：${vfSlug}.vf（${(sz / 1024 / 1024).toFixed(2)} MB）`,
           });
           return;
         }
@@ -268,14 +272,14 @@ const server = http.createServer(async (req, res) => {
         }
 
         // Official Rust vectorfilm-cli.exe export for webm / gif / swf
-        const sceneJson = path.join(OUT_DIR, "grimm-cinema-ep01", "grimm-cinema-ep01.json");
+        const sceneJson = path.join(OUT_DIR, vfSlug, `${vfSlug}.json`);
         if (!fs.existsSync(sceneJson)) {
           job.stageText = "正在准备矢量工程文件...";
-          await spawnTrackedJob("node", ["scripts/export-grimm-cinema-vf.mjs"], () => {});
+          await spawnTrackedJob("node", [vfScript], () => {});
         }
         const ext = fmt === "html" ? "html" : fmt;
-        const fileName = `grimm-cinema-ep01.${ext}`;
-        const outPath = path.join(OUT_DIR, "grimm-cinema-ep01", fileName);
+        const fileName = `${vfSlug}.${ext}`;
+        const outPath = path.join(OUT_DIR, vfSlug, fileName);
         const cliArgs = ["export", `"${sceneJson}"`, "--fps", fps, "--out", `"${outPath}"`];
         if (resOpt !== "orig" && resOpt.includes("x")) {
           const [w, h] = resOpt.split("x");
@@ -292,7 +296,7 @@ const server = http.createServer(async (req, res) => {
           percent: 100,
           fileName,
           sizeLabel: `${(sz / 1024 / 1024).toFixed(2)} MB`,
-          downloadUrl: `/download/grimm-cinema-ep01/${encodeURIComponent(fileName)}`,
+          downloadUrl: `/download/${vfSlug}/${encodeURIComponent(fileName)}`,
           stageText: `✅ 导出完成：${fileName}（${(sz / 1024 / 1024).toFixed(2)} MB）`,
         });
       } catch (e) {

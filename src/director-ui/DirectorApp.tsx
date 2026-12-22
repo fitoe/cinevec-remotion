@@ -9,30 +9,54 @@ import {
   ch01Timeline,
   CH01_DURATION_FRAMES,
 } from "../FullEpisodeFilm";
+import { RebirthPilotFilm, REBIRTH_PILOT_FRAMES } from "../rebirth/RebirthPilotFilm";
+import { RebirthPilotAssetBible, REBIRTH_ASSET_BIBLE_FRAMES } from "../rebirth/RebirthPilotAssetBible";
 
-type EpisodeId = "GrimmFullEp01" | "GrimmPrologue" | "GrimmChapter1";
+type EpisodeId =
+  | "RebirthPilot"
+  | "RebirthPilotAssetBible"
+  | "GrimmFullEp01"
+  | "GrimmPrologue"
+  | "GrimmChapter1";
 type ExportFmt = "html" | "vf" | "mp4" | "webm" | "gif" | "swf";
 
 const Chapter1Wrapper: React.FC = () => <ChapterPlayer timeline={ch01Timeline} />;
 
 const EPISODES: Record<
   EpisodeId,
-  { label: string; subtitle: string; frames: number; component: React.ComponentType }
+  { title: string; label: string; subtitle: string; frames: number; component: React.ComponentType }
 > = {
+  RebirthPilot: {
+    title: "重生之回到40年前做医美 · 试拍定调版",
+    label: "医美试拍定调（序幕+三镜）",
+    subtitle: "硬朗漫画线稿 × 年代单色情绪光 · 2.39:1 · 24fps 音频先行",
+    frames: REBIRTH_PILOT_FRAMES,
+    component: RebirthPilotFilm,
+  },
+  RebirthPilotAssetBible: {
+    title: "重生之回到40年前做医美 · L4.5 美术圣经",
+    label: "医美美术圣经（AssetBible）",
+    subtitle: "阿焜跨年代锁脸骨架 · 三大年代舞台 · 四大原生矢量ECU",
+    frames: REBIRTH_ASSET_BIBLE_FRAMES,
+    component: RebirthPilotAssetBible,
+  },
   GrimmFullEp01: {
-    label: "全片连播（序幕 + 第一章）",
+    title: "白雪公主 · 乌木与琉璃",
+    label: "白雪全片连播",
     subtitle: "2.39:1 琉璃宽银幕 · 24fps 原画质 · 多平面视差",
     frames: FULL_EP01_DURATION_FRAMES,
     component: FullEpisodeFilm,
   },
   GrimmPrologue: {
-    label: "序幕《乌木窗三滴血》",
+    title: "白雪公主 · 乌木与琉璃",
+    label: "白雪序幕",
     subtitle: "12 镜无声诗意蒙太奇 · 独立精绘微距特写",
     frames: PROLOGUE_DURATION_FRAMES,
     component: PrologueFilm,
   },
   GrimmChapter1: {
-    label: "第一章《魔镜与野猪心》",
+    title: "白雪公主 · 乌木与琉璃",
+    label: "白雪第一章",
     subtitle: "22 镜正反打与意象蒙太奇 · 精确 J/L-Cut 剪辑",
     frames: CH01_DURATION_FRAMES,
     component: Chapter1Wrapper,
@@ -41,7 +65,7 @@ const EPISODES: Record<
 
 const DirectorApp: React.FC = () => {
   const isStandalone = Boolean((window as any).__STANDALONE_HTML5__);
-  const initEp = ((window as any).__DEFAULT_EP__ as EpisodeId) || "GrimmFullEp01";
+  const initEp = ((window as any).__DEFAULT_EP__ as EpisodeId) || "RebirthPilot";
   const [epId, setEpId] = useState<EpisodeId>(initEp);
   const [modalOpen, setModalOpen] = useState(false);
   const [fmt, setFmt] = useState<ExportFmt>("html");
@@ -132,8 +156,8 @@ const DirectorApp: React.FC = () => {
         }}
       >
         <div>
-          <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: 1, color: "#f6d88b" }}>
-            白雪公主 · 乌木与琉璃
+          <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: 1, color: "#7DD3FC" }}>
+            {cur.title}
           </div>
           <div style={{ fontSize: 12, color: "#9da3b8", marginTop: 3 }}>
             {cur.subtitle} · 时长 {(cur.frames / 24).toFixed(1)}s

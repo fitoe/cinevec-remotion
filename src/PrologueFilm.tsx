@@ -208,7 +208,7 @@ const SubtitleOverlay: React.FC<{ speaker?: string; text: string }> = ({ speaker
     <div
       style={{
         position: "absolute",
-        bottom: 76,
+        bottom: 28,
         left: "50%",
         transform: "translateX(-50%)",
         opacity: op,
@@ -332,13 +332,10 @@ export const PrologueFilm: React.FC = () => {
         </TransitionSeries.Sequence>
       </TransitionSeries>
 
-      {/* TRACK 2: Continuous Atmospheric Snow Layer across cuts */}
+      {/* TRACK 2: Continuous Atmospheric Snow Layer across cuts (full-bleed 16:9, no black bars) */}
       <AbsoluteFill style={{ pointerEvents: "none" }}>
         <svg viewBox="0 0 1280 720" width="100%" height="100%">
           <SnowParticles frame={globalFrame} opacity={snowOp} />
-          {/* 2.39:1 Cinemascope Letterbox */}
-          <rect x={0} y={0} width={1280} height={58} fill="#040408" />
-          <rect x={0} y={662} width={1280} height={58} fill="#040408" />
         </svg>
       </AbsoluteFill>
 

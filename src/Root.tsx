@@ -5,10 +5,28 @@ import { PrologueFilm, PROLOGUE_DURATION_FRAMES } from "./PrologueFilm";
 import { FullEpisodeFilm, FULL_EP01_DURATION_FRAMES, ch01Timeline, CH01_DURATION_FRAMES } from "./FullEpisodeFilm";
 import { AssetBible, ASSET_BIBLE_FRAMES } from "./AssetBible";
 import { ChapterPlayer } from "./engine/ChapterPlayer";
+import { RebirthPilotFilm, REBIRTH_PILOT_FRAMES } from "./rebirth/RebirthPilotFilm";
+import { RebirthPilotAssetBible, REBIRTH_ASSET_BIBLE_FRAMES } from "./rebirth/RebirthPilotAssetBible";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="RebirthPilot"
+        component={RebirthPilotFilm}
+        durationInFrames={REBIRTH_PILOT_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="RebirthPilotAssetBible"
+        component={RebirthPilotAssetBible}
+        durationInFrames={REBIRTH_ASSET_BIBLE_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="GrimmFullEp01"
         component={FullEpisodeFilm}
