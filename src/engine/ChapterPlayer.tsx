@@ -31,6 +31,7 @@ import {
   evaluateCinemaCamera,
   planeTransform,
 } from "./CinemaCamera";
+import { CinemaOpticsLayer } from "@cinevec/engine";
 
 export interface ActorSpec {
   role: PuppetRole;
@@ -326,6 +327,7 @@ const SubtitlePlate: React.FC<{ speaker?: string; text: string }> = ({ speaker, 
 
 /** Universal Data-Driven Multi-Track Remotion Film Engine (Zero Custom TSX per Episode!) */
 export const ChapterPlayer: React.FC<{ timeline: ChapterTimeline }> = ({ timeline }) => {
+  const globalFrame = useCurrentFrame();
   const totalFrames = computeTimelineFrames(timeline);
 
   // Cinema Auto-Ducking: smoothly lower BGM by ~10dB whenever any voice cue is active!
@@ -344,22 +346,38 @@ export const ChapterPlayer: React.FC<{ timeline: ChapterTimeline }> = ({ timelin
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#040408" }}>
-      {/* TRACK 1: Visual & TransitionSeries Montage Track */}
-      <TransitionSeries>
-        {timeline.video_track.map((shot, idx) => (
-          <React.Fragment key={shot.id}>
-            {idx > 0 && shot.transitionFadeFrames && shot.transitionFadeFrames > 0 && (
-              <TransitionSeries.Transition
-                presentation={fade()}
-                timing={linearTiming({ durationInFrames: shot.transitionFadeFrames })}
-              />
-            )}
-            <TransitionSeries.Sequence durationInFrames={shot.durationInFrames} name={`${shot.id}_${shot.name}`}>
-              <DataShotRenderer shot={shot} />
-            </TransitionSeries.Sequence>
-          </React.Fragment>
-        ))}
-      </TransitionSeries>
+      {/* TRACK 1: Visual & TransitionSeries Montage Track wrapped in CinemaOptics Post-Processing */}
+      <CinemaOpticsLayer
+        frame={globalFrame}
+        lut="noir_gothic"
+        grain={0.075}
+        godRays={0.48}
+        lightX={640}
+        lightY={90}
+        rayColor="#8ed4ff"
+        halationColor="#ffb86c"
+        halation={0.36}
+        anamorphicFlare={0.28}
+        flareColor="#62d2ff"
+        vignette={0.52}
+        bokehCount={14}
+      >
+        <TransitionSeries>
+          {timeline.video_track.map((shot, idx) => (
+            <React.Fragment key={shot.id}>
+              {idx > 0 && shot.transitionFadeFrames && shot.transitionFadeFrames > 0 && (
+                <TransitionSeries.Transition
+                  presentation={fade()}
+                  timing={linearTiming({ durationInFrames: shot.transitionFadeFrames })}
+                />
+              )}
+              <TransitionSeries.Sequence durationInFrames={shot.durationInFrames} name={`${shot.id}_${shot.name}`}>
+                <DataShotRenderer shot={shot} />
+              </TransitionSeries.Sequence>
+            </React.Fragment>
+          ))}
+        </TransitionSeries>
+      </CinemaOpticsLayer>
 
       {/* TRACK 2: Full-bleed 16:9 production frame (no black letterbox bars) */}
 

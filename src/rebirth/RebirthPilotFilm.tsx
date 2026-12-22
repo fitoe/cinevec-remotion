@@ -133,7 +133,8 @@ const ShotP01: React.FC = () => {
 const ShotP02: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / REBIRTH_FPS;
-  const akunSpeaking = f >= 158;
+  const akunSpeaking = f >= 162 && f < 162 + timings.dialogue.rb_p02_akun.frames;
+  const supplierSpeaking = f >= 4 && f < 4 + timings.dialogue.rb_p02_supplier.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
@@ -143,7 +144,7 @@ const ShotP02: React.FC = () => {
         <rect x={120} y={505} width={760} height={155} fill="#1E2F44" stroke="#0E1A33" strokeWidth={3} />
         <rect x={120} y={505} width={760} height={18} fill="#2F4661" stroke="#0E1A33" strokeWidth={2.5} />
         {/* Incoming phone voice ink shockwaves when supplier shouts */}
-        {!akunSpeaking && (
+        {supplierSpeaking && (
           <g transform="translate(650, 290)" fill="none" stroke="#B83B3B" strokeWidth={3.5} opacity={0.75 + Math.sin(t * 28) * 0.2}>
             <path d="M 0 0 L 22 -12 L 18 4 L 38 -6" />
             <path d="M 4 22 L 28 24 L 22 36 L 44 38" />
@@ -160,6 +161,7 @@ const ShotP03: React.FC = () => {
   const t = f / REBIRTH_FPS;
   const doorOpen = interpolate(f, [0, 16], [0, 1], { extrapolateRight: "clamp" });
   const finX = interpolate(f, [0, 22], [1040, 820], { extrapolateRight: "clamp" });
+  const finSpeaking = f >= 10 && f < 10 + timings.dialogue.rb_p03_finance.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
@@ -167,7 +169,7 @@ const ShotP03: React.FC = () => {
         <AkunPuppet era="2009_night" pose="phone_hold" t={t} x={390} y={505} scale={1.25} grayTemple={0.45} />
         <rect x={120} y={505} width={520} height={155} fill="#1E2F44" stroke="#0E1A33" strokeWidth={3} />
         <rect x={120} y={505} width={520} height={18} fill="#2F4661" stroke="#0E1A33" strokeWidth={2.5} />
-        <Finance2009Puppet t={t} x={finX} y={575} scale={1.28} speaking={f > 10} />
+        <Finance2009Puppet t={t} x={finX} y={575} scale={1.28} speaking={finSpeaking} />
       </svg>
       <LetterboxOverlay badge="序幕 · 2009年 凌晨两点" eraColor="#B8D4E3" />
     </AbsoluteFill>
@@ -178,11 +180,12 @@ const ShotP04: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / REBIRTH_FPS;
   const zoom = interpolate(f, [0, D.p04], [1.0, 1.18]);
+  const akunSpeaking = f >= 18 && f < 18 + timings.dialogue.rb_p04_akun.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
         <g transform={`translate(640,360) scale(${zoom}) translate(-640,-360)`}>
-          <EcuMirrorGraying t={t} grayStart={0.2} />
+          <EcuMirrorGraying t={t} grayStart={0.2} speaking={akunSpeaking} />
         </g>
       </svg>
       <LetterboxOverlay badge="序幕 · 2009年 凌晨两点" eraColor="#B8D4E3" />
@@ -207,12 +210,13 @@ const ShotTA01: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / REBIRTH_FPS;
   const panX = interpolate(f, [0, D.tA01], [-22, 14]);
+  const akunSpeaking = f >= 12 && f < 12 + timings.dialogue.rb_tA01_akun.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
         <g transform={`translate(${panX}, 0)`}>
           <Stage1987StreetMorning t={t} />
-          <AkunPuppet era="1987" pose="confident_offer" t={t} x={430} y={585} scale={1.26} speaking={f > 12} />
+          <AkunPuppet era="1987" pose="confident_offer" t={t} x={430} y={585} scale={1.26} speaking={akunSpeaking} />
           <Auntie1987Puppet t={t} x={790} y={585} scale={1.22} waving={false} />
         </g>
       </svg>
@@ -225,12 +229,13 @@ const ShotTA02: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / REBIRTH_FPS;
   const walkAway = interpolate(f, [28, D.tA02], [0, 140], { extrapolateLeft: "clamp" });
+  const auntieSpeaking = f >= 8 && f < 8 + timings.dialogue.rb_tA02_auntie.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
         <Stage1987StreetMorning t={t + 4.8} />
         <AkunPuppet era="1987" pose="awkward_freeze" t={t} x={360} y={595} scale={1.32} />
-        <Auntie1987Puppet t={t} x={740 + walkAway} y={590} scale={1.32} waving speaking={f < 48} />
+        <Auntie1987Puppet t={t} x={740 + walkAway} y={590} scale={1.32} waving speaking={auntieSpeaking} />
       </svg>
       <LetterboxOverlay badge="测试镜 A · 1987年 清晨（镜10）" eraColor="#C8B078" />
     </AbsoluteFill>
@@ -241,12 +246,14 @@ const ShotTA03: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / REBIRTH_FPS;
   const retreat = interpolate(f, [155, D.tA03], [0, 180], { extrapolateLeft: "clamp" });
+  const akunSpeaking = f >= 6 && f < 6 + timings.dialogue.rb_tA03_akun.frames;
+  const girlSpeaking = f >= 176 && f < 176 + timings.dialogue.rb_tA03_girl.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
         <Stage1987StreetMorning t={t + 7.5} />
-        <AkunPuppet era="1987" pose="talk_urgent" t={t} x={410} y={588} scale={1.26} speaking={f < 170} />
-        <YoungWomen1987Puppet t={t} x={800 + retreat} y={588} scale={1.24} speaking={f >= 170} />
+        <AkunPuppet era="1987" pose="talk_urgent" t={t} x={410} y={588} scale={1.26} speaking={akunSpeaking} />
+        <YoungWomen1987Puppet t={t} x={800 + retreat} y={588} scale={1.24} speaking={girlSpeaking} />
       </svg>
       <LetterboxOverlay badge="测试镜 A · 1987年 清晨（镜10）" eraColor="#C8B078" />
     </AbsoluteFill>
@@ -338,11 +345,12 @@ const ShotTC02: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / REBIRTH_FPS;
   const zoom = interpolate(f, [0, D.tC02], [1.0, 1.22]);
+  const akunSpeaking = f >= 12 && f < 12 + timings.dialogue.rb_tC02_akun.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
         <g transform={`translate(640,360) scale(${zoom}) translate(-640,-360)`}>
-          <EcuMirrorGraying t={t} grayStart={0.6} />
+          <EcuMirrorGraying t={t} grayStart={0.6} speaking={akunSpeaking} />
         </g>
       </svg>
       <LetterboxOverlay badge="测试镜 C · 2009年 回到序幕（镜54）" eraColor="#B8D4E3" />
@@ -354,12 +362,13 @@ const ShotTC03: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / REBIRTH_FPS;
   const zoom = interpolate(f, [0, D.tC03], [1.14, 1.0]);
+  const akunSpeaking = f >= 8 && f < 8 + timings.dialogue.rb_tC03_akun.frames;
   return (
     <AbsoluteFill>
       <svg viewBox="0 0 1280 720" width="100%" height="100%">
         <g transform={`translate(640,360) scale(${zoom}) translate(-640,-360)`}>
           <Stage2009ClinicNight t={t + 7.2} doorOpen={0.2} />
-          <AkunPuppet era="2009_night" pose="slump_chair" t={t} x={560} y={518} scale={1.32} grayTemple={1.0} speaking={f < 98} />
+          <AkunPuppet era="2009_night" pose="slump_chair" t={t} x={560} y={518} scale={1.32} grayTemple={1.0} speaking={akunSpeaking} />
           <rect x={120} y={505} width={760} height={155} fill="#1E2F44" stroke="#0E1A33" strokeWidth={3} />
           <rect x={120} y={505} width={760} height={18} fill="#2F4661" stroke="#0E1A33" strokeWidth={2.5} />
         </g>

@@ -1,5 +1,6 @@
 import React from "react";
 import { INK_PRIMARY, INK_DARK, PAPER_LIGHT, SKIN_BASE, SKIN_SHADOW } from "./ComicPuppets";
+import { ComicMouth } from "../engine/rig/LipSync";
 
 /**
  * Hero ECU 1: Bronze Pocket Watch (fixed crack at bottom-right lid + restrained cyan glow + 3 tick pulses + Title Card)
@@ -211,7 +212,7 @@ export const EcuLandlineRefunds2009: React.FC<{ t: number }> = ({ t }) => {
 /**
  * Hero ECU 3: Wall Mirror Reflection — A-Kun's Temples Morphing to Silver-Gray
  */
-export const EcuMirrorGraying: React.FC<{ t: number; grayStart?: number }> = ({ t, grayStart = 0.25 }) => {
+export const EcuMirrorGraying: React.FC<{ t: number; grayStart?: number; speaking?: boolean }> = ({ t, grayStart = 0.25, speaking = false }) => {
   const grayProg = Math.min(1, Math.max(grayStart, grayStart + t * 0.28));
   const blink = Math.sin(t * 1.1) > 0.94 ? 0.14 : 1;
 
@@ -275,7 +276,7 @@ export const EcuMirrorGraying: React.FC<{ t: number; grayStart?: number }> = ({ 
           <circle cx={0} cy={0} r={2.2} fill={INK_DARK} />
         </g>
         <path d="M 0 -67 L -2 -49 L 5 -48" fill="none" stroke={INK_PRIMARY} strokeWidth={1.3} />
-        <path d="M -9 -36 Q 0 -39 9 -36" fill="none" stroke={INK_PRIMARY} strokeWidth={1.5} />
+        <ComicMouth x={0} y={-36} t={t} speaking={speaking} mood="worried" inkColor={INK_PRIMARY} scale={0.92} seed={5} />
       </g>
 
       {/* Diagonal Glass Glint & Vignette */}

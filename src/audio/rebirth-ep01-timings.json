@@ -1,0 +1,249 @@
+{
+  "fps": 24,
+  "dialogue": {
+    "ep1_p02_supplier": {
+      "id": "ep1_p02_supplier",
+      "speaker": "供应商（电话）",
+      "text": "焜总，老板联系上了吗？供应商说明天见不到货款，就过来搬设备！",
+      "file": "audio/rebirth_ep01/ep1_p02_supplier.mp3",
+      "durationSec": 6.43,
+      "frames": 155
+    },
+    "ep1_p02_akun": {
+      "id": "ep1_p02_akun",
+      "speaker": "阿焜",
+      "text": "什么焜总？我就是个打工的！",
+      "file": "audio/rebirth_ep01/ep1_p02_akun.mp3",
+      "durationSec": 3.36,
+      "frames": 81
+    },
+    "ep1_p03_finance": {
+      "id": "ep1_p03_finance",
+      "speaker": "财务",
+      "text": "焜总！老板出国了！公司现在归你管！",
+      "file": "audio/rebirth_ep01/ep1_p03_finance.mp3",
+      "durationSec": 4.344,
+      "frames": 105
+    },
+    "ep1_p04_akun": {
+      "id": "ep1_p04_akun",
+      "speaker": "阿焜",
+      "text": "我不是重生回来发财的吗？",
+      "file": "audio/rebirth_ep01/ep1_p04_akun.mp3",
+      "durationSec": 2.952,
+      "frames": 71
+    },
+    "ep1_s03_akun": {
+      "id": "ep1_s03_akun",
+      "speaker": "阿焜",
+      "text": "姿本论重启才一个多月，关注比以前积累的还多。这AI是真有点东西。",
+      "file": "audio/rebirth_ep01/ep1_s03_akun.mp3",
+      "durationSec": 7.272,
+      "frames": 175
+    },
+    "ep1_s04_akun": {
+      "id": "ep1_s04_akun",
+      "speaker": "阿焜",
+      "text": "说得好像回到过去，钱就会自己往口袋里钻。",
+      "file": "audio/rebirth_ep01/ep1_s04_akun.mp3",
+      "durationSec": 4.728,
+      "frames": 114
+    },
+    "ep1_s05_akun": {
+      "id": "ep1_s05_akun",
+      "speaker": "阿焜（旁白）",
+      "text": "我也想知道，带着今天的经验回到过去，医美到底有多好做。",
+      "file": "audio/rebirth_ep01/ep1_s05_akun.mp3",
+      "durationSec": 6.024,
+      "frames": 145
+    },
+    "ep1_s06_sys": {
+      "id": "ep1_s06_sys",
+      "speaker": "系统",
+      "text": "重生体验已开启。保留未来行业记忆。请选择初始年代。",
+      "file": "audio/rebirth_ep01/ep1_s06_sys.mp3",
+      "durationSec": 6.504,
+      "frames": 157
+    },
+    "ep1_s06_akun": {
+      "id": "ep1_s06_akun",
+      "speaker": "阿焜",
+      "text": "还有这好事？给我来个最早的！1987！",
+      "file": "audio/rebirth_ep01/ep1_s06_akun.mp3",
+      "durationSec": 4.968,
+      "frames": 120
+    },
+    "ep1_s09_akun": {
+      "id": "ep1_s09_akun",
+      "speaker": "阿焜（旁白）",
+      "text": "1987年。传说中遍地是机会的年代。懂点未来，应该能横着走吧？",
+      "file": "audio/rebirth_ep01/ep1_s09_akun.mp3",
+      "durationSec": 7.584,
+      "frames": 183
+    },
+    "ep1_s10_akun1": {
+      "id": "ep1_s10_akun1",
+      "speaker": "阿焜",
+      "text": "大姐，想不想让自己年轻十岁？",
+      "file": "audio/rebirth_ep01/ep1_s10_akun1.mp3",
+      "durationSec": 4.08,
+      "frames": 98
+    },
+    "ep1_s10_auntie": {
+      "id": "ep1_s10_auntie",
+      "speaker": "大姐",
+      "text": "我家有镜子。",
+      "file": "audio/rebirth_ep01/ep1_s10_auntie.mp3",
+      "durationSec": 1.824,
+      "frames": 44
+    },
+    "ep1_s10_akun2": {
+      "id": "ep1_s10_akun2",
+      "speaker": "阿焜",
+      "text": "了解一下医疗美容？双眼皮、隆鼻、面部年轻化，将来可火了！",
+      "file": "audio/rebirth_ep01/ep1_s10_akun2.mp3",
+      "durationSec": 7.008,
+      "frames": 169
+    },
+    "ep1_s10_girl": {
+      "id": "ep1_s10_girl",
+      "speaker": "姑娘",
+      "text": "医疗什么？",
+      "file": "audio/rebirth_ep01/ep1_s10_girl.mp3",
+      "durationSec": 1.392,
+      "frames": 34
+    },
+    "ep1_s11_barber": {
+      "id": "ep1_s11_barber",
+      "speaker": "理发店主",
+      "text": "我这儿剪头发两块钱，人家还嫌贵。你张嘴就要几百块？那你去以后卖吧。",
+      "file": "audio/rebirth_ep01/ep1_s11_barber.mp3",
+      "durationSec": 7.584,
+      "frames": 183
+    },
+    "ep1_s12_doc": {
+      "id": "ep1_s12_doc",
+      "speaker": "整形医生",
+      "text": "我们科室做烧伤修复和畸形重建。这是一门医学，先把能安全做什么弄清楚。",
+      "file": "audio/rebirth_ep01/ep1_s12_doc.mp3",
+      "durationSec": 7.728,
+      "frames": 186
+    },
+    "ep1_s14_akun": {
+      "id": "ep1_s14_akun",
+      "speaker": "阿焜",
+      "text": "我知道以后客户有多少，可现在上哪儿找第一个？",
+      "file": "audio/rebirth_ep01/ep1_s14_akun.mp3",
+      "durationSec": 5.16,
+      "frames": 124
+    },
+    "ep1_s15_crowd": {
+      "id": "ep1_s15_crowd",
+      "speaker": "路人",
+      "text": "看病得去医院啊，你有执照吗？这到底是医生，还是算命的？",
+      "file": "audio/rebirth_ep01/ep1_s15_crowd.mp3",
+      "durationSec": 6.336,
+      "frames": 153
+    },
+    "ep1_s16_akun": {
+      "id": "ep1_s16_akun",
+      "speaker": "阿焜",
+      "text": "这一局，市场教育期太早。往后调七年！",
+      "file": "audio/rebirth_ep01/ep1_s16_akun.mp3",
+      "durationSec": 4.992,
+      "frames": 120
+    },
+    "ep1_s17_akun": {
+      "id": "ep1_s17_akun",
+      "speaker": "阿焜",
+      "text": "这回对了！终于有人知道医美了！",
+      "file": "audio/rebirth_ep01/ep1_s17_akun.mp3",
+      "durationSec": 3.84,
+      "frames": 93
+    },
+    "ep1_s18_akun": {
+      "id": "ep1_s18_akun",
+      "speaker": "阿焜",
+      "text": "爸，把积蓄借我开医美机构，几年后咱们就翻身！原来工作？辞了。",
+      "file": "audio/rebirth_ep01/ep1_s18_akun.mp3",
+      "durationSec": 7.368,
+      "frames": 177
+    },
+    "ep1_s19_father": {
+      "id": "ep1_s19_father",
+      "speaker": "父亲",
+      "text": "辞了？你连手术都不会，还想开医院？",
+      "file": "audio/rebirth_ep01/ep1_s19_father.mp3",
+      "durationSec": 4.488,
+      "frames": 108
+    },
+    "ep1_s19_mother": {
+      "id": "ep1_s19_mother",
+      "speaker": "母亲",
+      "text": "要不先去找个正经工作？",
+      "file": "audio/rebirth_ep01/ep1_s19_mother.mp3",
+      "durationSec": 2.832,
+      "frames": 68
+    },
+    "ep1_s20_inv": {
+      "id": "ep1_s20_inv",
+      "speaker": "投资人",
+      "text": "我问三个问题：医生从哪里找？机构怎么审批？一个月能来多少付钱的客户？",
+      "file": "audio/rebirth_ep01/ep1_s20_inv.mp3",
+      "durationSec": 7.2,
+      "frames": 173
+    },
+    "ep1_s22_akun": {
+      "id": "ep1_s22_akun",
+      "speaker": "阿焜",
+      "text": "我拿着未来三十年的答案，竟然连启动资金都弄不到？",
+      "file": "audio/rebirth_ep01/ep1_s22_akun.mp3",
+      "durationSec": 5.256,
+      "frames": 127
+    },
+    "ep1_s24_akun1": {
+      "id": "ep1_s24_akun1",
+      "speaker": "阿焜",
+      "text": "不行，这一局输在起点！再往后推三年，顺便给我一笔启动资金！",
+      "file": "audio/rebirth_ep01/ep1_s24_akun1.mp3",
+      "durationSec": 6.456,
+      "frames": 155
+    },
+    "ep1_s24_sys": {
+      "id": "ep1_s24_sys",
+      "speaker": "系统",
+      "text": "新手礼包已追加。",
+      "file": "audio/rebirth_ep01/ep1_s24_sys.mp3",
+      "durationSec": 2.184,
+      "frames": 53
+    },
+    "ep1_s24_akun2": {
+      "id": "ep1_s24_akun2",
+      "speaker": "阿焜",
+      "text": "这还差不多！有了钱，我总能成功吧？",
+      "file": "audio/rebirth_ep01/ep1_s24_akun2.mp3",
+      "durationSec": 4.56,
+      "frames": 110
+    }
+  },
+  "sfx": {
+    "sfx_watch_three_ticks": {
+      "id": "sfx_watch_three_ticks",
+      "file": "audio/rebirth_ep01/sfx_watch_three_ticks.mp3",
+      "durationSec": 3.222,
+      "frames": 78
+    },
+    "sfx_landline_ring": {
+      "id": "sfx_landline_ring",
+      "file": "audio/rebirth_ep01/sfx_landline_ring.mp3",
+      "durationSec": 2.622,
+      "frames": 63
+    },
+    "sfx_bicycle_bell": {
+      "id": "sfx_bicycle_bell",
+      "file": "audio/rebirth_ep01/sfx_bicycle_bell.mp3",
+      "durationSec": 1.622,
+      "frames": 39
+    }
+  }
+}

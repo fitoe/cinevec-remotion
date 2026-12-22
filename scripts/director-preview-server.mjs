@@ -13,6 +13,7 @@ import path from "node:path";
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { resolveProjectEntry } from "./project-registry.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -213,26 +214,24 @@ const server = http.createServer(async (req, res) => {
           return;
         }
 
-        const isRebirth = epId.startsWith("Rebirth");
-        const vfScript = isRebirth ? "scripts/export-rebirth-pilot-vf.mjs" : "scripts/export-grimm-cinema-vf.mjs";
-        const vfSlug = isRebirth ? "rebirth-pilot" : "grimm-cinema-ep01";
+        const proj = resolveProjectEntry(epId, OUT_DIR);
 
         if (fmt === "vf") {
-          job.stageText = "正在编译多平面纯矢量骨骼并执行 8 重物理质检...";
-          await spawnTrackedJob("node", [vfScript], (ln) => {
+          job.stageText = "正在编译多平面纯矢量骨骼并执行 9 重物理与视觉质检...";
+          await spawnTrackedJob("node", [proj.vfScript], (ln) => {
             if (ln.includes("Wrote scene JSON")) { job.percent = 45; job.stageText = "已生成矢量工程，正在打包 VF02..."; }
-            else if (ln.includes("exported ")) { job.percent = 75; job.stageText = "已打包 VF02，正在渲染封面与质检..."; }
-            else if (ln.includes("PASSED")) { job.percent = 95; job.stageText = "8 重物理质检全项通过！"; }
+            else if (ln.includes("exported ")) { job.percent = 70; job.stageText = "已打包 VF02，正在渲染封面与 9 重质检..."; }
+            else if (ln.includes("VISUAL-QA-GATE] PASSED")) { job.percent = 95; job.stageText = "9 重物理与视觉质检全项通过！"; }
           });
-          const vfOut = path.join(OUT_DIR, vfSlug, `${vfSlug}.vf`);
+          const vfOut = proj.vfPath;
           const sz = fs.statSync(vfOut).size;
           Object.assign(job, {
             status: "done",
             percent: 100,
-            fileName: `${vfSlug}.vf`,
+            fileName: `${proj.slug}.vf`,
             sizeLabel: `${(sz / 1024 / 1024).toFixed(2)} MB`,
-            downloadUrl: `/download/${vfSlug}/${vfSlug}.vf`,
-            stageText: `✅ 导出完成：${vfSlug}.vf（${(sz / 1024 / 1024).toFixed(2)} MB）`,
+            downloadUrl: `/download/${proj.slug}/${proj.slug}.vf`,
+            stageText: `✅ 导出完成：${proj.slug}.vf（${(sz / 1024 / 1024).toFixed(2)} MB）`,
           });
           return;
         }
@@ -272,14 +271,14 @@ const server = http.createServer(async (req, res) => {
         }
 
         // Official Rust vectorfilm-cli.exe export for webm / gif / swf
-        const sceneJson = path.join(OUT_DIR, vfSlug, `${vfSlug}.json`);
+        const sceneJson = proj.sceneJson;
         if (!fs.existsSync(sceneJson)) {
           job.stageText = "正在准备矢量工程文件...";
-          await spawnTrackedJob("node", [vfScript], () => {});
+          await spawnTrackedJob("node", [proj.vfScript], () => {});
         }
         const ext = fmt === "html" ? "html" : fmt;
-        const fileName = `${vfSlug}.${ext}`;
-        const outPath = path.join(OUT_DIR, vfSlug, fileName);
+        const fileName = `${proj.slug}.${ext}`;
+        const outPath = path.join(proj.dir, fileName);
         const cliArgs = ["export", `"${sceneJson}"`, "--fps", fps, "--out", `"${outPath}"`];
         if (resOpt !== "orig" && resOpt.includes("x")) {
           const [w, h] = resOpt.split("x");
@@ -296,7 +295,7 @@ const server = http.createServer(async (req, res) => {
           percent: 100,
           fileName,
           sizeLabel: `${(sz / 1024 / 1024).toFixed(2)} MB`,
-          downloadUrl: `/download/${vfSlug}/${encodeURIComponent(fileName)}`,
+          downloadUrl: `/download/${proj.slug}/${encodeURIComponent(fileName)}`,
           stageText: `✅ 导出完成：${fileName}（${(sz / 1024 / 1024).toFixed(2)} MB）`,
         });
       } catch (e) {

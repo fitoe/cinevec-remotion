@@ -1,4 +1,6 @@
 import React from "react";
+import { solveArmPose, AKUN_IK_TARGETS, SolvedArm } from "../engine/rig/VectorRig";
+import { ComicMouth, MouthMood } from "../engine/rig/LipSync";
 
 export type AkunEra = "1987" | "2002_night" | "2009_night";
 export type AkunPose =
@@ -51,45 +53,41 @@ export const AkunPuppet: React.FC<{
           ? 6 + Math.sin(t * 2.2) * 2
           : Math.sin(t * 1.8) * 1.4;
 
-  const mouthOpen = speaking ? 2.5 + Math.abs(Math.sin(t * 11)) * 5.5 : 0;
   const blink = Math.sin(t * 0.9) > 0.96 ? 0.15 : 1;
+  const mouthMood: MouthMood =
+    pose === "confident_offer"
+      ? "smile"
+      : pose === "awkward_freeze" || pose === "slump_chair" || pose === "rub_forehead"
+        ? "worried"
+        : "neutral";
 
-  // Articulated arm angles (SVG +deg = clockwise: Left arm at x=-44 swings OUT with +deg; Right arm at x=+44 swings OUT with -deg)
-  let rShoulder = -12 - Math.sin(t * 2) * 2;
-  let rElbow = 14;
-  let lShoulder = 12 + Math.sin(t * 2) * 2;
-  let lElbow = -14;
+  const torsoTilt = pose === "slump_chair" ? -4 : pose === "confident_offer" ? 3 : 0;
+
+  // Pillar 1: Mirror-Safe Semantic Arm Solver + 2-Bone IK (zero inverted angles, zero detached joints!)
+  let leftArm: SolvedArm;
+  let rightArm: SolvedArm;
 
   if (pose === "confident_offer") {
-    rShoulder = -42 + Math.sin(t * 3.2) * 4;
-    rElbow = -28;
-    lShoulder = 14;
-    lElbow = -16;
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 14, inwardElbowDeg: 16 });
+    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.OFFER_PLAN_RIGHT.x, y: AKUN_IK_TARGETS.OFFER_PLAN_RIGHT.y + Math.sin(t * 3.2) * 5 } });
   } else if (pose === "phone_hold") {
-    rShoulder = -32 + Math.sin(t * 3.5) * 2;
-    rElbow = -126;
-    lShoulder = 18 + Math.sin(t * 4) * 4;
-    lElbow = -22;
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 16, inwardElbowDeg: 22 });
+    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.RIGHT_EAR_PHONE.x, y: AKUN_IK_TARGETS.RIGHT_EAR_PHONE.y + Math.sin(t * 3.5) * 3 } });
   } else if (pose === "talk_urgent") {
-    rShoulder = -55 + Math.sin(t * 8) * 12;
-    rElbow = -45;
-    lShoulder = 28 - Math.sin(t * 7) * 10;
-    lElbow = -30;
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 28 + Math.sin(t * 7) * 8, inwardElbowDeg: 42 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 48 + Math.sin(t * 8) * 10, inwardElbowDeg: 55 });
   } else if (pose === "awkward_freeze") {
-    rShoulder = -10;
-    rElbow = 8;
-    lShoulder = 10;
-    lElbow = -8;
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 10, inwardElbowDeg: 8 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 10, inwardElbowDeg: 8 });
   } else if (pose === "rub_forehead") {
-    rShoulder = -112 + Math.sin(t * 3.8) * 3.5;
-    rElbow = -76;
-    lShoulder = 16;
-    lElbow = -18;
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 14, inwardElbowDeg: 24 });
+    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.FOREHEAD_RUB.x + Math.sin(t * 4) * 4, y: AKUN_IK_TARGETS.FOREHEAD_RUB.y } });
   } else if (pose === "slump_chair") {
-    rShoulder = -18;
-    rElbow = 18;
-    lShoulder = 18;
-    lElbow = -18;
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 18, inwardElbowDeg: 16 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 18, inwardElbowDeg: 16 });
+  } else {
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 12 + Math.sin(t * 2) * 2, inwardElbowDeg: 14 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 12 + Math.sin(t * 2) * 2, inwardElbowDeg: 14 });
   }
 
   // Wardrobe palette by era (strict monochrome comic-ink aesthetic)
@@ -121,23 +119,51 @@ export const AkunPuppet: React.FC<{
         />
       )}
 
-      {/* Back/Left Arm */}
-      <g transform={`translate(-44, -148) rotate(${lShoulder})`}>
+      {/* Hierarchical Upper-Body Frame: torso tilt carries arms, neck, and head together! */}
+      <g transform={`rotate(${torsoTilt}, 0, -24)`}>
+      {/* LAYER 1 (BEHIND TORSO): Back/Left Arm */}
+      <g transform={`translate(${leftArm.shoulderPos.x}, ${leftArm.shoulderPos.y}) rotate(${leftArm.upperSvgDeg})`}>
+        <circle cx={0} cy={0} r={12} fill={jacketShade} stroke={INK_PRIMARY} strokeWidth={2.4} />
         <path
-          d="M -10 0 L -16 74 L 10 74 L 14 0 Z"
+          d={`M -11 0 L -12 ${leftArm.upperLen} L 11 ${leftArm.upperLen} L 12 0 Z`}
           fill={jacketShade}
           stroke={INK_PRIMARY}
-          strokeWidth={2.6}
+          strokeWidth={2.5}
         />
-        <g transform={`translate(-3, 72) rotate(${lElbow})`}>
+        <g transform={`translate(0, ${leftArm.upperLen}) rotate(${leftArm.lowerSvgDeg})`}>
+          <circle cx={0} cy={0} r={10.5} fill={jacketShade} stroke={INK_PRIMARY} strokeWidth={2.2} />
           <path
-            d="M -11 0 L -9 66 L 9 66 L 11 0 Z"
+            d={`M -10 0 L -9 ${leftArm.lowerLen} L 9 ${leftArm.lowerLen} L 10 0 Z`}
             fill={jacketShade}
             stroke={INK_PRIMARY}
             strokeWidth={2.4}
           />
-          <ellipse cx={0} cy={72} rx={11} ry={9} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.2} />
+          <ellipse cx={0} cy={leftArm.lowerLen + 6} rx={11} ry={9} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.2} />
         </g>
+      </g>
+
+      {/* LAYER 1B (BEHIND TORSO): Right Upper Arm (keeps jacket/shirt shoulder silhouette 100% clean!) */}
+      <g transform={`translate(${rightArm.shoulderPos.x}, ${rightArm.shoulderPos.y}) rotate(${rightArm.upperSvgDeg})`}>
+        <circle cx={0} cy={0} r={12} fill={jacketFill} stroke={INK_PRIMARY} strokeWidth={2.4} />
+        <path
+          d={`M -11 0 L -10 ${rightArm.upperLen} L 12 ${rightArm.upperLen} L 12 0 Z`}
+          fill={jacketFill}
+          stroke={INK_PRIMARY}
+          strokeWidth={2.5}
+        />
+        {/* If arm is resting at side, forearm also stays behind torso edge */}
+        {(pose === "calm" || pose === "awkward_freeze" || pose === "slump_chair") && (
+          <g transform={`translate(1, ${rightArm.upperLen}) rotate(${rightArm.lowerSvgDeg})`}>
+            <circle cx={0} cy={0} r={10.5} fill={jacketFill} stroke={INK_PRIMARY} strokeWidth={2.2} />
+            <path
+              d={`M -10 0 L -9 ${rightArm.lowerLen} L 9 ${rightArm.lowerLen} L 10 0 Z`}
+              fill={jacketFill}
+              stroke={INK_PRIMARY}
+              strokeWidth={2.4}
+            />
+            <ellipse cx={0} cy={rightArm.lowerLen + 6} rx={11} ry={9} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.2} />
+          </g>
+        )}
       </g>
 
       {/* Torso */}
@@ -248,57 +274,62 @@ export const AkunPuppet: React.FC<{
         {/* Nose bridge */}
         <path d="M 0 -58 L -2 -41 L 5 -40" fill="none" stroke={INK_PRIMARY} strokeWidth={2} />
 
-        {/* Mouth */}
-        {mouthOpen > 1.2 ? (
-          <ellipse cx={0} cy={-29} rx={8} ry={Math.min(6, mouthOpen * 0.65)} fill="#3A2328" stroke={INK_PRIMARY} strokeWidth={2} />
-        ) : pose === "confident_offer" ? (
-          <path d="M -10 -31 Q 0 -24 12 -32" fill="none" stroke={INK_PRIMARY} strokeWidth={2.4} />
-        ) : pose === "awkward_freeze" || pose === "slump_chair" ? (
-          <path d="M -10 -28 Q 0 -31 10 -27" fill="none" stroke={INK_PRIMARY} strokeWidth={2.4} />
-        ) : (
-          <line x1={-9} y1={-29} x2={9} y2={-29} stroke={INK_PRIMARY} strokeWidth={2.4} />
-        )}
+        {/* Mouth — 5-Viseme Comic Lip-Sync */}
+        <ComicMouth x={0} y={-29} t={t} speaking={speaking} mood={mouthMood} inkColor={INK_PRIMARY} seed={1} />
       </g>
 
-      {/* Front/Right Arm + Props */}
-      <g transform={`translate(44, -148) rotate(${rShoulder})`}>
-        <path
-          d="M -12 0 L -10 74 L 14 74 L 12 0 Z"
-          fill={jacketFill}
-          stroke={INK_PRIMARY}
-          strokeWidth={2.6}
-        />
-        <g transform={`translate(2, 72) rotate(${rElbow})`}>
+      {/* LAYER 3 (IN FRONT OF TORSO & HEAD): Active Right Forearm + Hand + Props */}
+      {!(pose === "calm" || pose === "awkward_freeze" || pose === "slump_chair") && (
+      <g transform={`translate(${rightArm.shoulderPos.x}, ${rightArm.shoulderPos.y}) rotate(${rightArm.upperSvgDeg})`}>
+        <g transform={`translate(1, ${rightArm.upperLen}) rotate(${rightArm.lowerSvgDeg})`}>
+          <circle cx={0} cy={0} r={10.5} fill={jacketFill} stroke={INK_PRIMARY} strokeWidth={2.2} />
           <path
-            d="M -10 0 L -9 66 L 9 66 L 10 0 Z"
+            d={`M -10 0 L -9 ${rightArm.lowerLen} L 9 ${rightArm.lowerLen} L 10 0 Z`}
             fill={jacketFill}
             stroke={INK_PRIMARY}
             strokeWidth={2.4}
           />
-          <ellipse cx={0} cy={72} rx={11} ry={9} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.2} />
+          {/* Prop: 2009 Black Landline Receiver — drawn BEFORE curled gripping fingers so hand visibly holds handle */}
+          {pose === "phone_hold" && (
+            <g transform={`translate(-5, ${rightArm.lowerLen + 2}) rotate(${-(rightArm.upperSvgDeg + rightArm.lowerSvgDeg) + 24})`}>
+              {/* Coiled black phone cord hanging from bottom mouthpiece */}
+              <path
+                d="M -6 26 Q -14 34 -4 42 Q -14 50 -4 58 Q -12 66 -2 74"
+                fill="none"
+                stroke={INK_DARK}
+                strokeWidth={2.4}
+              />
+              {/* Curved handset: top earpiece at ear, bottom mouthpiece angled toward mouth */}
+              <path
+                d="M 5 -30 Q 15 0 5 30 L -11 26 L -9 14 L 1 11 L 1 -11 L -9 -14 L -11 -26 Z"
+                fill={INK_DARK}
+                stroke={INK_PRIMARY}
+                strokeWidth={2.2}
+              />
+              {/* Hand & curled fingers wrapping OVER the outside of the handset handle */}
+              <ellipse cx={6} cy={2} rx={9} ry={11} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.1} />
+              <line x1={1} y1={-3} x2={11} y2={-2} stroke={INK_PRIMARY} strokeWidth={1.6} />
+              <line x1={1} y1={2} x2={12} y2={3} stroke={INK_PRIMARY} strokeWidth={1.6} />
+              <line x1={2} y1={7} x2={10} y2={8} stroke={INK_PRIMARY} strokeWidth={1.6} />
+            </g>
+          )}
+
+          {pose !== "phone_hold" && (
+            <ellipse cx={0} cy={rightArm.lowerLen + 6} rx={11} ry={9} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.2} />
+          )}
 
           {/* Prop: 1987 Handwritten Plan */}
-          {era === "1987" && (pose === "confident_offer" || pose === "awkward_freeze") && (
-            <g transform="translate(10, 62) rotate(12)">
+          {era === "1987" && pose === "confident_offer" && (
+            <g transform={`translate(10, ${rightArm.lowerLen - 4}) rotate(12)`}>
               <rect x={-16} y={-24} width={36} height={46} fill={PAPER_LIGHT} stroke={INK_PRIMARY} strokeWidth={2.2} />
               <line x1={-10} y1={-12} x2={12} y2={-12} stroke={INK_PRIMARY} strokeWidth={1.8} />
               <line x1={-10} y1={-3} x2={14} y2={-3} stroke={INK_PRIMARY} strokeWidth={1.4} opacity={0.7} />
               <line x1={-10} y1={6} x2={10} y2={6} stroke={INK_PRIMARY} strokeWidth={1.4} opacity={0.7} />
             </g>
           )}
-
-          {/* Prop: 2009 Black Landline Receiver right beside right ear */}
-          {pose === "phone_hold" && (
-            <g transform="translate(-8, 66) rotate(78)">
-              <path
-                d="M -28 -6 Q 0 -16 28 -6 L 24 8 L 12 6 L 10 -2 L -10 -2 L -12 6 L -24 8 Z"
-                fill={INK_DARK}
-                stroke={INK_PRIMARY}
-                strokeWidth={2.2}
-              />
-            </g>
-          )}
         </g>
+      </g>
+      )}
       </g>
     </g>
   );
@@ -334,8 +365,8 @@ export const Finance2009Puppet: React.FC<{
         <line x1={-5} y1={-54} x2={3} y2={-54} stroke={INK_PRIMARY} strokeWidth={1.8} />
         <circle cx={-13} cy={-53} r={2.1} fill={INK_DARK} />
         <circle cx={9} cy={-53} r={2.1} fill={INK_DARK} />
-        {/* Open alarmed mouth */}
-        <ellipse cx={-2} cy={-30} rx={7} ry={mouth} fill="#3A2328" stroke={INK_PRIMARY} strokeWidth={2} />
+        {/* 5-Viseme Lip-Sync */}
+        <ComicMouth x={-2} y={-30} t={t} speaking={speaking} mood="shock" inkColor={INK_PRIMARY} scale={0.9} seed={2} />
       </g>
 
       {/* Tall Stack of Red-Stamped Ledgers clutched in front */}
@@ -388,11 +419,7 @@ export const Auntie1987Puppet: React.FC<{
         <line x1={5} y1={-57} x2={17} y2={-60} stroke={INK_DARK} strokeWidth={2.8} />
         <circle cx={-11} cy={-51} r={2.3} fill={INK_DARK} />
         <circle cx={11} cy={-51} r={2.3} fill={INK_DARK} />
-        {mouth > 1 ? (
-          <ellipse cx={0} cy={-34} rx={6.5} ry={mouth * 0.6} fill="#3A2328" stroke={INK_PRIMARY} strokeWidth={1.8} />
-        ) : (
-          <path d="M -8 -34 Q 0 -37 8 -33" fill="none" stroke={INK_PRIMARY} strokeWidth={2.2} />
-        )}
+        <ComicMouth x={0} y={-34} t={t} speaking={speaking} mood="worried" inkColor={INK_PRIMARY} scale={0.9} seed={3} />
       </g>
 
       {/* Waving Dismissive Arm */}
@@ -427,28 +454,35 @@ export const YoungWomen1987Puppet: React.FC<{
   const step = Math.sin(t * 7.5) * 3.5;
   return (
     <g transform={`translate(${x}, ${y + step}) scale(${scale})`} strokeLinejoin="round" strokeLinecap="round">
-      {/* Companion slightly behind */}
-      <g transform="translate(56, -8) scale(0.92)" opacity={0.9}>
-        <path d="M -30 -138 L 30 -138 L 38 0 L -38 0 Z" fill="#C9C3B4" stroke={INK_PRIMARY} strokeWidth={2.4} />
-        <circle cx={0} cy={-172} r={24} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.4} />
-        <path d="M -25 -174 Q 0 -204 25 -174 L 22 -156 Q 0 -174 -22 -156 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2.2} />
+      {/* Companion slightly behind — strict BackHair -> Face -> Forehead Bangs z-order */}
+      <g transform="translate(56, -8) scale(0.92)" opacity={0.94}>
+        <path d="M -30 -130 Q -30 -142 -16 -144 L 16 -144 Q 30 -142 30 -130 L 38 0 L -38 0 Z" fill="#C9C3B4" stroke={INK_PRIMARY} strokeWidth={2.4} />
+        <path d="M -8 -140 L -7 -166 L 7 -166 L 8 -140 Z" fill={SKIN_SHADOW} stroke={INK_PRIMARY} strokeWidth={2} />
+        {/* Back hair drawn BEHIND face */}
+        <path d="M -27 -172 Q -28 -206 0 -206 Q 28 -206 27 -172 L 26 -146 L -26 -146 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2.2} />
+        <circle cx={0} cy={-172} r={23} fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.4} />
+        {/* Eyes & mouth */}
+        <circle cx={-8} cy={-172} r={2.1} fill={INK_DARK} />
+        <circle cx={8} cy={-172} r={2.1} fill={INK_DARK} />
+        <line x1={-5} y1={-158} x2={5} y2={-158} stroke={INK_PRIMARY} strokeWidth={2} />
+        {/* Forehead bangs strictly above eye line (y <= -180) */}
+        <path d="M -24 -180 Q 0 -206 24 -180 Q 10 -189 -10 -189 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2} />
       </g>
-      {/* Front Young Woman looking back warily */}
+      {/* Front Young Woman looking back warily — strict BackHair -> Face -> Forehead Bangs z-order */}
       <g>
         <path d="M -34 -134 Q -34 -146 -18 -148 L 18 -148 Q 34 -146 34 -134 L 42 0 L -42 0 Z" fill="#EDE6D6" stroke={INK_PRIMARY} strokeWidth={2.6} />
         <path d="M -34 -134 Q -34 -146 -18 -148 L -6 -148 L -12 0 L -42 0 Z" fill="#D5CCB8" opacity={0.55} />
         <path d="M -9 -144 L -8 -172 L 8 -172 L 9 -144 Z" fill={SKIN_SHADOW} stroke={INK_PRIMARY} strokeWidth={2.2} />
         {/* Head */}
         <g transform="translate(-2, -148)">
-          <path d="M -24 -76 Q 0 -92 24 -76 L 22 -30 Q 0 -16 -22 -30 Z" fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.4} />
-          <path d="M -26 -62 Q -22 -96 4 -94 Q 28 -90 26 -54 L 28 -26 L 18 -26 L 18 -64 Q 0 -76 -22 -64 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2.2} />
+          {/* Back hair drawn BEHIND face */}
+          <path d="M -27 -62 Q -28 -96 0 -96 Q 28 -96 27 -62 L 28 -24 L -26 -24 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2.2} />
+          <path d="M -24 -76 Q 0 -92 24 -76 L 22 -30 Q 0 -14 -22 -30 Z" fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.4} />
           <circle cx={-10} cy={-50} r={2.2} fill={INK_DARK} />
           <circle cx={8} cy={-50} r={2.2} fill={INK_DARK} />
-          {speaking ? (
-            <ellipse cx={-2} cy={-32} rx={5.5} ry={3.5 + Math.abs(Math.sin(t * 11)) * 2.5} fill="#3A2328" stroke={INK_PRIMARY} strokeWidth={1.8} />
-          ) : (
-            <line x1={-6} y1={-32} x2={4} y2={-32} stroke={INK_PRIMARY} strokeWidth={2} />
-          )}
+          <ComicMouth x={-2} y={-32} t={t} speaking={speaking} mood="neutral" inkColor={INK_PRIMARY} scale={0.85} seed={4} />
+          {/* Forehead bangs strictly above eye line */}
+          <path d="M -25 -64 Q -20 -94 4 -94 Q 26 -90 25 -62 Q 8 -76 -22 -64 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2} />
         </g>
       </g>
     </g>

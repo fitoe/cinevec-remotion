@@ -145,20 +145,8 @@ export const Stage1987StreetMorning: React.FC<{ t: number }> = ({ t }) => {
       {/* Layer 3: Midground Vintage Barbershop Storefront */}
       <g transform="translate(760, 290)" stroke={INK_PRIMARY} strokeWidth={2.4}>
         <rect x={0} y={0} width={330} height={230} fill="#B8A98A" />
-        {/* Hand-painted signboard */}
+        {/* Hand-painted signboard (text rendered cleanly in absolute coords below) */}
         <rect x={16} y={14} width={298} height={46} fill="#EDE6D6" />
-        <text
-          x={165}
-          y={46}
-          textAnchor="middle"
-          fill={INK_PRIMARY}
-          fontSize={26}
-          fontWeight={900}
-          fontFamily="Microsoft YaHei"
-          stroke="none"
-        >
-          红星理发店
-        </text>
         {/* Wooden glass door & window */}
         <rect x={28} y={76} width={104} height={154} fill="#6F6757" />
         <rect x={150} y={76} width={150} height={116} fill="#7B7565" />
@@ -206,11 +194,16 @@ export const Stage1987StreetMorning: React.FC<{ t: number }> = ({ t }) => {
       {/* Layer 6: Diagonal Morning Sunlight Shaft VFX */}
       <polygon points="0,0 520,0 920,720 260,720" fill="url(#sunBeam1987)" />
 
-      {/* Layer 7: Foreground Blurred Silhouette Bicycle Parallax */}
-      <g transform={`translate(${fgBikeX}, 675) scale(1.45)`} opacity={0.42} stroke={INK_DARK} strokeWidth={5} fill="none">
-        <circle cx={-36} cy={0} r={28} />
-        <circle cx={36} cy={0} r={28} />
-        <path d="M -36 0 L 0 -36 L 36 0" />
+      {/* Layer 7: Foreground Blurred Silhouette Bicycle Parallax (with seated cyclist silhouette) */}
+      <g transform={`translate(${fgBikeX}, 648) scale(1.25)`} opacity={0.44} stroke={INK_DARK} strokeWidth={4.5} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {/* Wheels & frame */}
+        <circle cx={-36} cy={0} r={26} />
+        <circle cx={36} cy={0} r={26} />
+        <path d="M -36 0 L -4 -30 L 26 -30 L 36 0 M -4 -30 L -14 -48 M 26 -30 L 22 -48 L 36 -50" />
+        {/* Seated rider silhouette: leg, leaning torso, arm gripping handlebar, head */}
+        <path d="M -12 -46 L 4 -24 L 0 -2" strokeWidth={8} stroke={INK_DARK} />
+        <path d="M -12 -46 L 4 -82 L 26 -50" strokeWidth={10} stroke={INK_DARK} />
+        <circle cx={9} cy={-98} r={13} fill={INK_DARK} stroke="none" />
       </g>
     </g>
   );

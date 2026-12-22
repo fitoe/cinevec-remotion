@@ -11,8 +11,14 @@ import {
 } from "../FullEpisodeFilm";
 import { RebirthPilotFilm, REBIRTH_PILOT_FRAMES } from "../rebirth/RebirthPilotFilm";
 import { RebirthPilotAssetBible, REBIRTH_ASSET_BIBLE_FRAMES } from "../rebirth/RebirthPilotAssetBible";
+import { RebirthEp01Film, REBIRTH_EP01_FRAMES } from "../rebirth/ep01/RebirthEp01Film";
+import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "../cinema-lab/CinemaLabOpticsDemo";
+import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "../cinema-lab/CinemaLabHD2DStage";
 
 type EpisodeId =
+  | "CinemaLabOptics"
+  | "CinemaLabHD2D"
+  | "RebirthEp01"
   | "RebirthPilot"
   | "RebirthPilotAssetBible"
   | "GrimmFullEp01"
@@ -26,6 +32,27 @@ const EPISODES: Record<
   EpisodeId,
   { title: string; label: string; subtitle: string; frames: number; component: React.ComponentType }
 > = {
+  CinemaLabOptics: {
+    title: "电影感实验 · 方案一（2D 光学后期 + 拉焦 + 动态模糊）",
+    label: "方案一：2D 光学后期",
+    subtitle: "真·拉焦景深 · 体积圣光 · 胶片溢散 · 35mm 颗粒 · 180° 快门模糊",
+    frames: CINEMA_LAB_FRAMES,
+    component: CinemaLabOpticsDemo,
+  },
+  CinemaLabHD2D: {
+    title: "电影感实验 · 方案二（Three.js HD-2D 实时 3D 光影舞台）",
+    label: "方案二：HD-2D 3D 光影",
+    subtitle: "真 3D 透视环绕运镜 · 实时点光源与体积雾 · 反射黑曜石地板",
+    frames: CINEMA_LAB_HD2D_FRAMES,
+    component: CinemaLabHD2DStage,
+  },
+  RebirthEp01: {
+    title: "重生之回到40年前做医美 · 第一集",
+    label: "第一集完整版（2009/2026/1987/1994）",
+    subtitle: "25 镜音频先行 · 5 音素口型 · 2-Bone IK 骨骼 · 2.39:1",
+    frames: REBIRTH_EP01_FRAMES,
+    component: RebirthEp01Film,
+  },
   RebirthPilot: {
     title: "重生之回到40年前做医美 · 试拍定调版",
     label: "医美试拍定调（序幕+三镜）",
@@ -65,7 +92,7 @@ const EPISODES: Record<
 
 const DirectorApp: React.FC = () => {
   const isStandalone = Boolean((window as any).__STANDALONE_HTML5__);
-  const initEp = ((window as any).__DEFAULT_EP__ as EpisodeId) || "RebirthPilot";
+  const initEp = ((window as any).__DEFAULT_EP__ as EpisodeId) || "RebirthEp01";
   const [epId, setEpId] = useState<EpisodeId>(initEp);
   const [modalOpen, setModalOpen] = useState(false);
   const [fmt, setFmt] = useState<ExportFmt>("html");

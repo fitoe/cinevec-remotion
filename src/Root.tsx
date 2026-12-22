@@ -7,10 +7,37 @@ import { AssetBible, ASSET_BIBLE_FRAMES } from "./AssetBible";
 import { ChapterPlayer } from "./engine/ChapterPlayer";
 import { RebirthPilotFilm, REBIRTH_PILOT_FRAMES } from "./rebirth/RebirthPilotFilm";
 import { RebirthPilotAssetBible, REBIRTH_ASSET_BIBLE_FRAMES } from "./rebirth/RebirthPilotAssetBible";
+import { RebirthEp01Film, REBIRTH_EP01_FRAMES } from "./rebirth/ep01/RebirthEp01Film";
+import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "./cinema-lab/CinemaLabOpticsDemo";
+import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "./cinema-lab/CinemaLabHD2DStage";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="CinemaLabOptics"
+        component={CinemaLabOpticsDemo}
+        durationInFrames={CINEMA_LAB_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="CinemaLabHD2D"
+        component={CinemaLabHD2DStage}
+        durationInFrames={CINEMA_LAB_HD2D_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="RebirthEp01"
+        component={RebirthEp01Film}
+        durationInFrames={REBIRTH_EP01_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="RebirthPilot"
         component={RebirthPilotFilm}

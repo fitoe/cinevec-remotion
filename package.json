@@ -20,14 +20,20 @@
     "publish:vf": "node scripts/publish-guarded.mjs"
   },
   "dependencies": {
+    "@cinevec/engine": "file:../cinevec-engine",
+    "@react-three/fiber": "^8.17.10",
     "@remotion/cli": "^4.0.240",
+    "@remotion/motion-blur": "^4.0.551",
     "@remotion/noise": "4.0.551",
     "@remotion/paths": "4.0.551",
     "@remotion/player": "4.0.551",
+    "@remotion/three": "^4.0.551",
     "@remotion/transitions": "^4.0.240",
+    "@types/three": "^0.170.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.240"
+    "remotion": "^4.0.240",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

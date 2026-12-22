@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { runVisualQaContactSheet } from "./visual-qa-contact-sheet.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -376,8 +377,12 @@ outBuf.set(body, off);
 fs.writeFileSync(vfPath, outBuf);
 console.log(`[export-rebirth-pilot] Embedded ${mime} cover (${(coverBuf.length / 1024).toFixed(1)} KB) -> ${vfPath} (${(outBuf.length / 1024).toFixed(1)} KB)`);
 
-// 7. Run mandatory 8-lock physical quality gate!
+// 7. Run mandatory 8-lock physical quality gate + 9th-lock Visual Contact Sheet QA!
 const qg = spawnSync("node", [path.join(ROOT, "scripts", "vf-quality-gate.mjs"), vfPath], { stdio: "inherit" });
 if (qg.status !== 0) {
+  process.exit(1);
+}
+const vqa = runVisualQaContactSheet(sceneJsonPath, { minPngKB: 12 });
+if (!vqa.passed) {
   process.exit(1);
 }
