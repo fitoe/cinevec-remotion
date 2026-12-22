@@ -128,8 +128,6 @@ const SHOTS = [
 ];
 
 const fullRectD = "M 0 0 L 1280 0 L 1280 720 L 0 720 Z";
-const barTopD = "M 0 0 L 1280 0 L 1280 82 L 0 82 Z";
-const barBotD = "M 0 638 L 1280 638 L 1280 720 L 0 720 Z";
 
 const vfShots = [];
 const startMap = {};
@@ -144,10 +142,9 @@ for (let i = 0; i < SHOTS.length; i++) {
     { id: `${sh.id}_bg`, symbol_instance: { symbol: sh.id }, transform: { position: [640, 360], scale: [1, 1], rotation: { keyframes: [[0, -0.15], [dur, 0.15]] }, opacity: 1, z: 10 } },
     { id: `${sh.id}_vfx_glow`, blend_mode: "screen", vector_shape: { d: fullRectD, fill: { kind: "radial_gradient", center: [640, 280], radius: 640, color_inner: [er, eg, eb, 60], color_outer: [er, eg, eb, 0] } }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: { keyframes: [[0, 0.72], [+(dur * 0.5).toFixed(2), 0.94, "ease_in_out"], [dur, 0.75]] }, z: 35 } },
     { id: `${sh.id}_vfx_particles`, particles: { seed: 300 + i * 23, rate: 12, lifetime: 5.0, spread: [1240, 540], velocity: [6, -10], velocity_jitter: [9, 9], gravity: [0, -2], color: [er, eg, eb, 130], size: 1.9 }, transform: { position: [640, 360], scale: [1, 1], rotation: 0, opacity: 0.62, z: 45 } },
+    { id: `${sh.id}_vfx_rim`, blend_mode: "screen", vector_shape: { d: fullRectD, fill: { kind: "radial_gradient", center: [640, 120], radius: 520, color_inner: [142, 212, 255, 28], color_outer: [142, 212, 255, 0] } }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 0.85, z: 60 } },
     { id: `${sh.id}_vfx_vig`, screen_space: true, vector_shape: { d: fullRectD, fill: { kind: "radial_gradient", center: [640, 360], radius: 760, color_inner: [5, 8, 15, 0], color_outer: [5, 8, 15, 165] } }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 80 } },
-    { id: `${sh.id}_bt`, screen_space: true, vector_shape: { d: barTopD, fill: { kind: "solid", color: [5, 8, 15, 255] } }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 88 } },
-    { id: `${sh.id}_bb`, screen_space: true, vector_shape: { d: barBotD, fill: { kind: "solid", color: [5, 8, 15, 255] } }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 88 } },
-    { id: `${sh.id}_badge`, screen_space: true, text: { content: sh.badge, font_size: 16, max_width: 680, line_height: 1.2, color: [226, 232, 240, 235], align: "left" }, transform: { position: [38, 28], scale: [1, 1], rotation: 0, opacity: 0.92, z: 92 } },
+    { id: `${sh.id}_vfx_hal`, screen_space: true, blend_mode: "screen", vector_shape: { d: fullRectD, fill: { kind: "radial_gradient", center: [640, 360], radius: 680, color_inner: [255, 184, 108, 14], color_outer: [5, 8, 15, 0] } }, transform: { position: [0, 0], scale: [1, 1], rotation: 0, opacity: 1, z: 84 } },
   ];
   if (sh.id === "s23") {
     layers.push({ id: "s23_note", anchor: "center", text: { content: "工作辞了也别怕，先回来吃饭。", font_size: 24, max_width: 340, line_height: 1.35, color: [14, 26, 51, 255], align: "center" }, transform: { position: [445, 360], scale: [1, 1], rotation: -5, opacity: 1, z: 50 } });

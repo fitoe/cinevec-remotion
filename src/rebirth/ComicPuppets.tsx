@@ -1,6 +1,8 @@
 import React from "react";
 import { solveArmPose, AKUN_IK_TARGETS, SolvedArm } from "../engine/rig/VectorRig";
 import { ComicMouth, MouthMood } from "../engine/rig/LipSync";
+import { evalOrganicMotion } from "../engine/rig/OrganicMotion";
+import { sampleMocapClip } from "../engine/rig/MocapSampler";
 
 export type AkunEra = "1987" | "2002_night" | "2009_night";
 export type AkunPose =
@@ -43,17 +45,30 @@ export const AkunPuppet: React.FC<{
   grayTemple = 0,
   speaking = false,
 }) => {
-  const breathe = Math.sin(t * 2.4) * 2.2;
+  const org = evalOrganicMotion(t, speaking, 1);
+  const mocapClip =
+    pose === "talk_urgent"
+      ? "talk_expressive"
+      : pose === "confident_offer"
+        ? "offer_gift"
+        : pose === "slump_chair"
+          ? "bow_respect"
+          : speaking
+            ? "talk_expressive"
+            : "idle_breathe";
+  const mc = sampleMocapClip(mocapClip, t);
+
+  const breathe = org.bodyY * 0.5 + mc.bodyY * 0.35;
   const headNod =
     pose === "talk_urgent"
-      ? Math.sin(t * 7.5) * 3.5
+      ? mc.headA * 0.55 + org.headTiltDeg * 0.6
       : pose === "slump_chair"
-        ? 8 + Math.sin(t * 1.4) * 1.5
+        ? 6.5 + mc.headA * 0.25 + org.headTiltDeg * 0.4
         : pose === "rub_forehead"
-          ? 6 + Math.sin(t * 2.2) * 2
-          : Math.sin(t * 1.8) * 1.4;
+          ? 5.5 + org.headTiltDeg * 0.6
+          : mc.headA * 0.4 + org.headTiltDeg * 0.5;
 
-  const blink = Math.sin(t * 0.9) > 0.96 ? 0.15 : 1;
+  const blink = org.blinkScaleY;
   const mouthMood: MouthMood =
     pose === "confident_offer"
       ? "smile"
@@ -61,33 +76,34 @@ export const AkunPuppet: React.FC<{
         ? "worried"
         : "neutral";
 
-  const torsoTilt = pose === "slump_chair" ? -4 : pose === "confident_offer" ? 3 : 0;
+  const baseTorsoTilt = pose === "slump_chair" ? -3 : pose === "confident_offer" ? 2 : 0;
+  const torsoTilt = baseTorsoTilt + mc.torsoA * 0.25 + org.torsoLeanDeg * 0.5;
 
-  // Pillar 1: Mirror-Safe Semantic Arm Solver + 2-Bone IK (zero inverted angles, zero detached joints!)
+  // Pillar 1: Real BVH Mocap Curves + Mirror-Safe Semantic Arm Solver + 2-Bone IK
   let leftArm: SolvedArm;
   let rightArm: SolvedArm;
 
   if (pose === "confident_offer") {
-    leftArm = solveArmPose("left", { outwardShoulderDeg: 14, inwardElbowDeg: 16 });
-    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.OFFER_PLAN_RIGHT.x, y: AKUN_IK_TARGETS.OFFER_PLAN_RIGHT.y + Math.sin(t * 3.2) * 5 } });
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 14 + Math.abs(mc.lShA) * 0.25, inwardElbowDeg: 16 + Math.abs(mc.lElA) * 0.2 });
+    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.OFFER_PLAN_RIGHT.x + mc.rShA * 0.2, y: AKUN_IK_TARGETS.OFFER_PLAN_RIGHT.y + mc.bodyY * 0.8 } });
   } else if (pose === "phone_hold") {
-    leftArm = solveArmPose("left", { outwardShoulderDeg: 16, inwardElbowDeg: 22 });
-    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.RIGHT_EAR_PHONE.x, y: AKUN_IK_TARGETS.RIGHT_EAR_PHONE.y + Math.sin(t * 3.5) * 3 } });
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 14 + Math.abs(mc.lShA) * 0.2, inwardElbowDeg: 20 });
+    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.RIGHT_EAR_PHONE.x, y: AKUN_IK_TARGETS.RIGHT_EAR_PHONE.y + org.headY * 0.8 } });
   } else if (pose === "talk_urgent") {
-    leftArm = solveArmPose("left", { outwardShoulderDeg: 28 + Math.sin(t * 7) * 8, inwardElbowDeg: 42 });
-    rightArm = solveArmPose("right", { outwardShoulderDeg: 48 + Math.sin(t * 8) * 10, inwardElbowDeg: 55 });
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 22 + Math.abs(mc.lShA) * 0.45, inwardElbowDeg: 32 + Math.abs(mc.lElA) * 0.4 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 34 + Math.abs(mc.rShA) * 0.55, inwardElbowDeg: 40 + Math.abs(mc.rElA) * 0.45 });
   } else if (pose === "awkward_freeze") {
-    leftArm = solveArmPose("left", { outwardShoulderDeg: 10, inwardElbowDeg: 8 });
-    rightArm = solveArmPose("right", { outwardShoulderDeg: 10, inwardElbowDeg: 8 });
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 10 + Math.abs(mc.lShA) * 0.15, inwardElbowDeg: 8 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 10 + Math.abs(mc.rShA) * 0.15, inwardElbowDeg: 8 });
   } else if (pose === "rub_forehead") {
-    leftArm = solveArmPose("left", { outwardShoulderDeg: 14, inwardElbowDeg: 24 });
-    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.FOREHEAD_RUB.x + Math.sin(t * 4) * 4, y: AKUN_IK_TARGETS.FOREHEAD_RUB.y } });
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 14 + Math.abs(mc.lShA) * 0.15, inwardElbowDeg: 24 });
+    rightArm = solveArmPose("right", { ikTarget: { x: AKUN_IK_TARGETS.FOREHEAD_RUB.x + org.armLagRight * 0.9, y: AKUN_IK_TARGETS.FOREHEAD_RUB.y + org.headY } });
   } else if (pose === "slump_chair") {
-    leftArm = solveArmPose("left", { outwardShoulderDeg: 18, inwardElbowDeg: 16 });
-    rightArm = solveArmPose("right", { outwardShoulderDeg: 18, inwardElbowDeg: 16 });
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 18 + Math.abs(mc.lShA) * 0.1, inwardElbowDeg: 16 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 18 + Math.abs(mc.rShA) * 0.1, inwardElbowDeg: 16 });
   } else {
-    leftArm = solveArmPose("left", { outwardShoulderDeg: 12 + Math.sin(t * 2) * 2, inwardElbowDeg: 14 });
-    rightArm = solveArmPose("right", { outwardShoulderDeg: 12 + Math.sin(t * 2) * 2, inwardElbowDeg: 14 });
+    leftArm = solveArmPose("left", { outwardShoulderDeg: 12 + Math.abs(mc.lShA) * 0.25, inwardElbowDeg: 14 + Math.abs(mc.lElA) * 0.2 });
+    rightArm = solveArmPose("right", { outwardShoulderDeg: 12 + Math.abs(mc.rShA) * 0.25, inwardElbowDeg: 14 + Math.abs(mc.rElA) * 0.2 });
   }
 
   // Wardrobe palette by era (strict monochrome comic-ink aesthetic)
@@ -105,7 +121,7 @@ export const AkunPuppet: React.FC<{
 
   return (
     <g
-      transform={`translate(${x}, ${y + breathe}) scale(${flipX ? -scale : scale}, ${scale})`}
+      transform={`translate(${x + org.bodyX}, ${y + breathe}) scale(${flipX ? -scale : scale}, ${scale})`}
       strokeLinejoin="round"
       strokeLinecap="round"
     >
@@ -205,8 +221,8 @@ export const AkunPuppet: React.FC<{
         )}
       </g>
 
-      {/* Neck & Locked Square-Lean Head */}
-      <g transform={`translate(0, -172) rotate(${headNod})`}>
+      {/* Neck & Locked Square-Lean Head with delayed follow-through & expressive brow lift */}
+      <g transform={`translate(0, ${-172 + org.headY}) rotate(${headNod})`}>
         {/* Neck */}
         <path d="M -14 4 L -13 -22 L 13 -22 L 14 4 Z" fill={SKIN_SHADOW} stroke={INK_PRIMARY} strokeWidth={2.4} />
 
@@ -244,15 +260,15 @@ export const AkunPuppet: React.FC<{
           </g>
         )}
 
-        {/* Eyebrows */}
+        {/* Eyebrows with subtle speech lift */}
         <path
-          d={`M -23 ${-68 + browTilt * 0.4} L -7 ${-70 - browTilt * 0.5}`}
+          d={`M -23 ${-68 + browTilt * 0.4 + org.browLift} L -7 ${-70 - browTilt * 0.5 + org.browLift}`}
           stroke={INK_DARK}
           strokeWidth={3.2}
           fill="none"
         />
         <path
-          d={`M 7 ${-70 - browTilt * 0.5} L 23 ${-68 + browTilt * 0.4}`}
+          d={`M 7 ${-70 - browTilt * 0.5 + org.browLift} L 23 ${-68 + browTilt * 0.4 + org.browLift}`}
           stroke={INK_DARK}
           strokeWidth={3.2}
           fill="none"
@@ -345,17 +361,18 @@ export const Finance2009Puppet: React.FC<{
   scale?: number;
   speaking?: boolean;
 }> = ({ t, x = 0, y = 0, scale = 1, speaking = false }) => {
-  const pant = Math.sin(t * 7) * 3.5;
-  const mouth = speaking ? 4 + Math.abs(Math.sin(t * 12)) * 4 : 2;
+  const org = evalOrganicMotion(t, speaking, 2);
+  const mc = sampleMocapClip("gasp_recoil", t);
   return (
-    <g transform={`translate(${x}, ${y + pant}) scale(${scale})`} strokeLinejoin="round" strokeLinecap="round">
+    <g transform={`translate(${x + org.bodyX}, ${y + org.bodyY * 0.6 + mc.bodyY * 0.4}) scale(${scale})`} strokeLinejoin="round" strokeLinecap="round">
+      <g transform={`rotate(${org.torsoLeanDeg * 0.5 + mc.torsoA * 0.25}, 0, -24)`}>
       {/* Blazer Torso with rounded shoulders & neck */}
       <path d="M -42 -140 Q -44 -152 -24 -154 L 24 -154 Q 44 -152 42 -140 L 48 0 L -48 0 Z" fill="#32435C" stroke={INK_PRIMARY} strokeWidth={2.6} />
       <polygon points="-16,-154 0,-114 16,-154" fill={PAPER_LIGHT} stroke={INK_PRIMARY} strokeWidth={2} />
       <path d="M -11 -150 L -10 -174 L 10 -174 L 11 -150 Z" fill={SKIN_SHADOW} stroke={INK_PRIMARY} strokeWidth={2.2} />
 
       {/* Head */}
-      <g transform={`translate(-2, -154) rotate(${Math.sin(t * 8) * 3})`}>
+      <g transform={`translate(-2, ${-154 + org.headY}) rotate(${org.headTiltDeg})`}>
         <circle cx={18} cy={-78} r={14} fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2.2} />
         <path d="M -26 -80 Q 0 -92 26 -80 L 24 -32 Q 0 -14 -24 -32 Z" fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.6} />
         <path d="M -28 -64 Q -24 -94 4 -92 Q 26 -90 28 -60 Q 12 -78 -20 -72 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2.2} />
@@ -385,6 +402,7 @@ export const Finance2009Puppet: React.FC<{
           strokeWidth={1.8}
         />
       </g>
+      </g>
     </g>
   );
 };
@@ -400,10 +418,12 @@ export const Auntie1987Puppet: React.FC<{
   waving?: boolean;
   speaking?: boolean;
 }> = ({ t, x = 0, y = 0, scale = 1, waving = true, speaking = false }) => {
-  const waveAngle = waving ? -40 + Math.sin(t * 10) * 18 : 10;
-  const mouth = speaking ? 3.5 + Math.abs(Math.sin(t * 10)) * 3.5 : 0;
+  const org = evalOrganicMotion(t, speaking, 3);
+  const mc = sampleMocapClip(waving ? "wave_greet" : "idle_breathe", t);
+  const waveAngle = waving ? 38 + Math.abs(mc.lShA) * 0.65 : 12 + Math.abs(mc.lShA) * 0.2;
   return (
-    <g transform={`translate(${x}, ${y + Math.sin(t * 3) * 2}) scale(${scale})`} strokeLinejoin="round" strokeLinecap="round">
+    <g transform={`translate(${x + org.bodyX}, ${y + org.bodyY}) scale(${scale})`} strokeLinejoin="round" strokeLinecap="round">
+      <g transform={`rotate(${org.torsoLeanDeg}, 0, -24)`}>
       {/* 1987 Patterned Blouse with rounded shoulders & proper neck */}
       <path d="M -44 -138 Q -44 -150 -24 -152 L 24 -152 Q 44 -150 44 -138 L 52 0 L -52 0 Z" fill="#A69573" stroke={INK_PRIMARY} strokeWidth={2.6} />
       <path d="M -44 -138 Q -44 -150 -24 -152 L 0 -152 L -6 0 L -52 0 Z" fill="#8B7B5C" opacity={0.45} />
@@ -411,7 +431,7 @@ export const Auntie1987Puppet: React.FC<{
       <path d="M -11 -148 L -10 -176 L 10 -176 L 11 -148 Z" fill={SKIN_SHADOW} stroke={INK_PRIMARY} strokeWidth={2.2} />
 
       {/* Head (short wavy 80s bob) */}
-      <g transform="translate(0, -152)">
+      <g transform={`translate(0, ${-152 + org.headY}) rotate(${org.headTiltDeg})`}>
         <path d="M -30 -56 Q -34 -96 0 -98 Q 34 -96 30 -56 Q 34 -36 22 -32 L -22 -32 Q -34 -36 -30 -56 Z" fill={INK_DARK} stroke={INK_PRIMARY} strokeWidth={2.4} />
         <path d="M -24 -76 L 24 -76 L 23 -34 Q 0 -18 -23 -34 Z" fill={SKIN_BASE} stroke={INK_PRIMARY} strokeWidth={2.4} />
         {/* Wary slanted brows & eyes */}
@@ -436,6 +456,7 @@ export const Auntie1987Puppet: React.FC<{
         <line x1={-20} y1={24} x2={20} y2={24} stroke={INK_PRIMARY} strokeWidth={1.4} />
         {/* Green scallions */}
         <path d="M -12 0 L -18 -24 M -4 0 L -6 -26 M 6 0 L 12 -22" stroke="#4D6B4A" strokeWidth={3.2} />
+      </g>
       </g>
     </g>
   );

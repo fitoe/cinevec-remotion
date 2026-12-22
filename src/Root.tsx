@@ -10,10 +10,19 @@ import { RebirthPilotAssetBible, REBIRTH_ASSET_BIBLE_FRAMES } from "./rebirth/Re
 import { RebirthEp01Film, REBIRTH_EP01_FRAMES } from "./rebirth/ep01/RebirthEp01Film";
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "./cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "./cinema-lab/CinemaLabHD2DStage";
+import { FullBodyRigDemo, FULLBODY_RIG_DEMO_FRAMES } from "./cinema-lab/FullBodyRigDemo";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="FullBodyRigDemo"
+        component={FullBodyRigDemo}
+        durationInFrames={FULLBODY_RIG_DEMO_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="CinemaLabOptics"
         component={CinemaLabOpticsDemo}

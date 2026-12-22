@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
+import { CinemaOpticsLayer } from "@cinevec/engine";
 import timings from "../../audio/rebirth-ep01-timings.json";
 import { AkunPuppet, Finance2009Puppet, Auntie1987Puppet, YoungWomen1987Puppet } from "../ComicPuppets";
 import { Stage2009ClinicNight, Stage1987StreetMorning } from "../ComicStages";
@@ -77,32 +78,25 @@ const START: Record<string, number> = {};
   }
 }
 
-const Letterbox: React.FC<{ badge: string; color: string; fact?: string }> = ({ badge, color, fact }) => (
-  <>
-    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 82, background: "#05080F", zIndex: 20 }} />
-    <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 82, background: "#05080F", zIndex: 20 }} />
-    <div style={{ position: "absolute", top: 24, left: 36, zIndex: 25, display: "flex", alignItems: "center", gap: 10, fontFamily: "Microsoft YaHei" }}>
-      <span style={{ width: 8, height: 8, borderRadius: "50%", background: color }} />
-      <span style={{ color: "#E2E8F0", fontSize: 15, fontWeight: 700, letterSpacing: 1.2 }}>{badge}</span>
+// Full-bleed 16:9 production framing (no black letterbox bars or corner scene labels per @cinevec/engine v1.1.0)
+const Letterbox: React.FC<{ badge?: string; color?: string; fact?: string }> = ({ fact }) =>
+  fact ? (
+    <div style={{ position: "absolute", top: 18, right: 28, zIndex: 25, background: "rgba(5,8,15,0.68)", padding: "4px 12px", borderRadius: 4, color: "#CBD5E1", fontSize: 12, fontFamily: "Microsoft YaHei" }}>
+      {fact}
     </div>
-    {fact && (
-      <div style={{ position: "absolute", top: 26, right: 36, zIndex: 25, color: "#94A3B8", fontSize: 12, fontFamily: "Microsoft YaHei" }}>
-        {fact}
-      </div>
-    )}
-  </>
-);
+  ) : null;
 
 const SubBar: React.FC<{ speaker: string; text: string }> = ({ speaker, text }) => (
-  <div style={{ position: "absolute", bottom: 20, left: 72, right: 72, zIndex: 30, textAlign: "center", fontFamily: "Microsoft YaHei", pointerEvents: "none" }}>
-    <span style={{ display: "inline-block", background: "rgba(5,8,15,0.82)", borderLeft: "3px solid #38BDF8", padding: "6px 18px", borderRadius: 4, color: "#F8FAFC", fontSize: 21, fontWeight: 700 }}>
-      <span style={{ color: "#7DD3FC", marginRight: 10, fontSize: 17 }}>{speaker}</span>
+  <div style={{ position: "absolute", bottom: 22, left: 72, right: 72, zIndex: 30, textAlign: "center", fontFamily: "Microsoft YaHei", pointerEvents: "none" }}>
+    <span style={{ display: "inline-block", padding: "4px 14px", color: "#F8FAFC", fontSize: 23, fontWeight: 700, letterSpacing: 0.6, textShadow: "0 2px 8px rgba(0,0,0,0.96), 0 0 3px rgba(0,0,0,0.95)" }}>
+      <span style={{ color: "#7DD3FC", marginRight: 10, fontSize: 18 }}>{speaker}</span>
       {text}
     </span>
   </div>
 );
 
 export const RebirthEp01Film: React.FC = () => {
+  const globalFrame = useCurrentFrame();
   const mkShot = (key: keyof typeof EP01_SHOT_DURS, node: (f: number, t: number) => React.ReactNode) => {
     const Comp: React.FC = () => {
       const f = useCurrentFrame();
@@ -153,7 +147,22 @@ export const RebirthEp01Film: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "#05080F" }}>
-      <TransitionSeries>
+      <CinemaOpticsLayer
+        frame={globalFrame}
+        lut="noir_gothic"
+        grain={0.055}
+        godRays={0.32}
+        lightX={640}
+        lightY={90}
+        rayColor="#8ed4ff"
+        halationColor="#ffb86c"
+        halation={0.26}
+        anamorphicFlare={0.18}
+        flareColor="#62d2ff"
+        vignette={0.44}
+        bokehCount={10}
+      >
+        <TransitionSeries>
         {/* ACT 00 · PROLOGUE (2009) */}
         {mkShot("s01", (_, t) => <><svg viewBox="0 0 1280 720" width="100%" height="100%"><EcuLandlineRefunds2009 t={t} /></svg><Letterbox badge="序幕 · 2009年 凌晨两点" color="#B8D4E3" /></>)}
         {mkShot("s02_phone", (f, t) => <><svg viewBox="0 0 1280 720" width="100%" height="100%"><Stage2009ClinicNight t={t} /><AkunPuppet era="2009_night" pose="phone_hold" t={t} x={540} y={505} scale={1.36} grayTemple={0.35} speaking={f > dl.ep1_p02_supplier.frames + 8} /><rect x={120} y={505} width={760} height={155} fill="#1E2F44" stroke="#0E1A33" strokeWidth={3} /><rect x={120} y={505} width={760} height={18} fill="#2F4661" stroke="#0E1A33" strokeWidth={2.5} /></svg><Letterbox badge="序幕 · 2009年 凌晨两点" color="#B8D4E3" /></>)}
@@ -192,7 +201,8 @@ export const RebirthEp01Film: React.FC = () => {
         {mkShot("s22", (f, t) => <><svg viewBox="0 0 1280 720" width="100%" height="100%"><Stage1994Park t={t} /><AkunPuppet era="2009_night" pose="slump_chair" t={t} x={640} y={520} scale={1.28} speaking={f > 8} /></svg><Letterbox badge="第三幕 · 1994年 清晨公园" color="#C9A660" /></>)}
         {mkShot("s23", (_, t) => <><svg viewBox="0 0 1280 720" width="100%" height="100%"><EcuFatherNoteColdRice t={t} /><text x={445} y={325} textAnchor="middle" fill="#0E1A33" fontSize={26} fontWeight={800} fontFamily="Microsoft YaHei">工作辞了也别怕，</text><text x={445} y={375} textAnchor="middle" fill="#0E1A33" fontSize={26} fontWeight={800} fontFamily="Microsoft YaHei">先回来吃饭。</text></svg><Letterbox badge="第三幕 · 深夜静默" color="#5C6C7D" /></>)}
         {mkShot("s24", (_, t) => <><svg viewBox="0 0 1280 720" width="100%" height="100%"><Stage1994HallwayMidnight t={t} /><EcuPocketWatch t={t} showTitle={false} /><text x={640} y={145} textAnchor="middle" fill="#7DD3FC" fontSize={30} fontWeight={900} fontFamily="Microsoft YaHei" letterSpacing={4}>1994  →  1997 · 已追加启动资金</text><text x={640} y={592} textAnchor="middle" fill="#E2E8F0" fontSize={22} fontWeight={700} fontFamily="Microsoft YaHei" letterSpacing={2}>第一集 完 · 下集：《1997年，有钱也未必开得成》</text></svg><Letterbox badge="第一集片尾悬念 · 前往 1997" color="#38BDF8" /></>)}
-      </TransitionSeries>
+        </TransitionSeries>
+      </CinemaOpticsLayer>
 
       {dialogueTracks.map((tr) => (
         <Sequence key={tr.cue.id} from={tr.from} durationInFrames={tr.cue.frames + 6}>

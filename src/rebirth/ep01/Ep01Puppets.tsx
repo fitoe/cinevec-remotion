@@ -1,6 +1,8 @@
 import React from "react";
 import { INK_PRIMARY, INK_DARK, PAPER_LIGHT, SKIN_BASE, SKIN_SHADOW } from "../ComicPuppets";
 import { ComicMouth, MouthMood } from "../../engine/rig/LipSync";
+import { evalOrganicMotion } from "../../engine/rig/OrganicMotion";
+import { sampleMocapClip } from "../../engine/rig/MocapSampler";
 
 /**
  * Shared reusable helper for EP1 supporting characters — built with proper neck, rounded shoulders,
@@ -17,7 +19,9 @@ export const SupportPuppet: React.FC<{
   seed?: number;
   threeFingers?: boolean;
 }> = ({ role, t, x = 0, y = 0, scale = 1, speaking = false, mood = "neutral", seed = 7, threeFingers = false }) => {
-  const breathe = Math.sin(t * 2.2 + seed) * 2;
+  const org = evalOrganicMotion(t, speaking, seed);
+  const mc = sampleMocapClip(speaking ? "talk_expressive" : "idle_breathe", t + seed * 0.3);
+  const breathe = org.bodyY * 0.5 + mc.bodyY * 0.3;
   const isDoc = role === "doctor_1987";
   const isBarber = role === "barber_1987";
   const isFather = role === "father_1994";
@@ -38,7 +42,8 @@ export const SupportPuppet: React.FC<{
   const coatShade = isDoc ? "#CBD5E1" : isInv ? "#1B2230" : "#5B6470";
 
   return (
-    <g transform={`translate(${x}, ${y + breathe}) scale(${scale})`} strokeLinejoin="round" strokeLinecap="round">
+    <g transform={`translate(${x + org.bodyX}, ${y + breathe}) scale(${scale})`} strokeLinejoin="round" strokeLinecap="round">
+      <g transform={`rotate(${org.torsoLeanDeg}, 0, -24)`}>
       {/* Shoulders & Torso */}
       <path d="M -46 -138 Q -48 -154 -26 -156 L 26 -156 Q 48 -154 46 -138 L 48 0 L -48 0 Z" fill={coat} stroke={INK_PRIMARY} strokeWidth={2.6} />
       <path d="M -46 -138 Q -48 -154 -26 -156 L 0 -156 L -8 0 L -48 0 Z" fill={coatShade} opacity={0.32} />
@@ -63,7 +68,7 @@ export const SupportPuppet: React.FC<{
       <path d="M -12 -152 L -11 -176 L 11 -176 L 12 -152 Z" fill={SKIN_SHADOW} stroke={INK_PRIMARY} strokeWidth={2.2} />
 
       {/* Head */}
-      <g transform={`translate(0, -152) rotate(${Math.sin(t * 1.6 + seed) * 1.5})`}>
+      <g transform={`translate(0, ${-152 + org.headY}) rotate(${org.headTiltDeg * 0.5 + mc.headA * 0.35})`}>
         {/* Mother's back bob hair drawn BEHIND face & ears */}
         {isMother && (
           <path
@@ -112,6 +117,7 @@ export const SupportPuppet: React.FC<{
 
         {/* 5-Viseme Lip-Sync */}
         <ComicMouth x={0} y={-36} t={t} speaking={speaking} mood={mood} inkColor={INK_PRIMARY} scale={0.95} seed={seed} />
+      </g>
       </g>
     </g>
   );

@@ -39,6 +39,7 @@ async function buildUiBundle() {
     platform: "browser",
     outfile: bundlePath,
     jsx: "automatic",
+    nodePaths: [path.join(ROOT, "node_modules")],
     define: { "process.env.NODE_ENV": '"production"' },
     minify: true,
   });

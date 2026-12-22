@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, interpolate } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
+import { CinemaOpticsLayer } from "@cinevec/engine";
 import timings from "../audio/rebirth-pilot-timings.json";
 import {
   AkunPuppet,
@@ -381,6 +382,7 @@ const ShotTC03: React.FC = () => {
 /* ==================== MAIN MULTI-TRACK FILM ==================== */
 
 export const RebirthPilotFilm: React.FC = () => {
+  const globalFrame = useCurrentFrame();
   const dl = timings.dialogue;
   const sx = timings.sfx;
 
@@ -409,8 +411,23 @@ export const RebirthPilotFilm: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: "#05080F" }}>
-      {/* Visual Multi-Shot Track with Cinema Cross-Dissolves between Eras */}
-      <TransitionSeries>
+      <CinemaOpticsLayer
+        frame={globalFrame}
+        lut="noir_gothic"
+        grain={0.055}
+        godRays={0.32}
+        lightX={640}
+        lightY={90}
+        rayColor="#8ed4ff"
+        halationColor="#ffb86c"
+        halation={0.26}
+        anamorphicFlare={0.18}
+        flareColor="#62d2ff"
+        vignette={0.44}
+        bokehCount={10}
+      >
+        {/* Visual Multi-Shot Track with Cinema Cross-Dissolves between Eras */}
+        <TransitionSeries>
         <TransitionSeries.Sequence durationInFrames={D.p01}><ShotP01 /></TransitionSeries.Sequence>
         <TransitionSeries.Sequence durationInFrames={D.p02}><ShotP02 /></TransitionSeries.Sequence>
         <TransitionSeries.Sequence durationInFrames={D.p03}><ShotP03 /></TransitionSeries.Sequence>
@@ -435,7 +452,8 @@ export const RebirthPilotFilm: React.FC = () => {
         <TransitionSeries.Sequence durationInFrames={D.tC01}><ShotTC01 /></TransitionSeries.Sequence>
         <TransitionSeries.Sequence durationInFrames={D.tC02}><ShotTC02 /></TransitionSeries.Sequence>
         <TransitionSeries.Sequence durationInFrames={D.tC03}><ShotTC03 /></TransitionSeries.Sequence>
-      </TransitionSeries>
+        </TransitionSeries>
+      </CinemaOpticsLayer>
 
       {/* Decoupled Audio-First Dialogue & Subtitle Tracks */}
       {dialogueTracks.map((tr) => (
