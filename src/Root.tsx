@@ -11,10 +11,19 @@ import { RebirthEp01Film, REBIRTH_EP01_FRAMES } from "./rebirth/ep01/RebirthEp01
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "./cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "./cinema-lab/CinemaLabHD2DStage";
 import { FullBodyRigDemo, FULLBODY_RIG_DEMO_FRAMES } from "./cinema-lab/FullBodyRigDemo";
+import { CinemaStorytellingDemo, STORYTELLING_DEMO_FRAMES } from "./cinema-lab/CinemaStorytellingDemo";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="CinemaStorytellingDemo"
+        component={CinemaStorytellingDemo}
+        durationInFrames={STORYTELLING_DEMO_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="FullBodyRigDemo"
         component={FullBodyRigDemo}
