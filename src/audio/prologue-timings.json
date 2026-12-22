@@ -1,0 +1,56 @@
+{
+  "fps": 24,
+  "totalEndFrame": 784,
+  "cues": [
+    {
+      "id": "dlg_01",
+      "speaker": "生母王后",
+      "text": "但愿我能有一个孩子……",
+      "audioFile": "audio/dlg_01.mp3",
+      "startFrame": 264,
+      "durationSec": 2.712,
+      "durationInFrames": 65,
+      "words": []
+    },
+    {
+      "id": "dlg_02",
+      "speaker": "",
+      "text": "肌肤如雪一般洁白，",
+      "audioFile": "audio/dlg_02.mp3",
+      "startFrame": 333,
+      "durationSec": 2.904,
+      "durationInFrames": 70,
+      "words": []
+    },
+    {
+      "id": "dlg_03",
+      "speaker": "",
+      "text": "双唇如血一般鲜红，",
+      "audioFile": "audio/dlg_03.mp3",
+      "startFrame": 407,
+      "durationSec": 3.096,
+      "durationInFrames": 74,
+      "words": []
+    },
+    {
+      "id": "dlg_04",
+      "speaker": "",
+      "text": "乌发如这窗框的乌木一般漆黑。",
+      "audioFile": "audio/dlg_04.mp3",
+      "startFrame": 485,
+      "durationSec": 3.984,
+      "durationInFrames": 96,
+      "words": []
+    },
+    {
+      "id": "nar_01",
+      "speaker": "",
+      "text": "白雪如愿降生，王后却随冬雪消逝。一年后，王宫迎来了新的女主人。",
+      "audioFile": "audio/nar_01.mp3",
+      "startFrame": 585,
+      "durationSec": 8.304,
+      "durationInFrames": 199,
+      "words": []
+    }
+  ]
+}

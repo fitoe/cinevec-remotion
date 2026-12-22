@@ -1,0 +1,36 @@
+{
+  "name": "cinevec-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CineVec × Remotion — Multi-Track Pure-Vector Silhouette Cinema Engine",
+  "scripts": {
+    "preview": "node scripts/director-preview-server.mjs 7879",
+    "studio": "remotion studio --port 7920",
+    "render": "remotion render GrimmPrologue out/prologue.mp4",
+    "render:ch1": "remotion render GrimmChapter1 out/ch01.mp4",
+    "export:vf": "node scripts/export-grimm-cinema-vf.mjs",
+    "bake:mocap": "node scripts/bvh-to-2d-retarget.mjs",
+    "synth:audio": "python scripts/synth-soundscape.py",
+    "import:svg": "node scripts/import-svg-asset.mjs",
+    "sync:assets": "node scripts/sync-svg-inbox.mjs --palette storybook",
+    "harvest:assets": "node scripts/auto-harvest-svg.mjs",
+    "ingest:novel": "node scripts/ingest-novel.mjs",
+    "qa": "node scripts/qa-check.mjs",
+    "qa:vf": "node scripts/vf-quality-gate.mjs",
+    "publish:vf": "node scripts/publish-guarded.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.240",
+    "@remotion/noise": "4.0.551",
+    "@remotion/paths": "4.0.551",
+    "@remotion/player": "4.0.551",
+    "@remotion/transitions": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

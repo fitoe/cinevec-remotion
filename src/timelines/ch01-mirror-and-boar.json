@@ -1,0 +1,323 @@
+{
+  "id": "grimm_ch01_mirror_and_boar",
+  "title": "白雪公主 · 第一章《魔镜与野猪心》（数据驱动全音景版 · 15 镜）",
+  "fps": 24,
+  "bgm": {
+    "audioFile": "audio/bgm/fairytale_cello_noir.mp3",
+    "baseVolume": 0.42,
+    "duckVolume": 0.14
+  },
+  "video_track": [
+    {
+      "id": "S01",
+      "name": "魔镜殿无声逼近",
+      "durationInFrames": 66,
+      "stage": "mirror_hall",
+      "zoom": [0.94, 1.06],
+      "actors": [
+        { "role": "queen", "action": "walk", "x": 380, "moveX": [320, 445], "facingRight": true }
+      ]
+    },
+    {
+      "id": "S02a",
+      "name": "魔镜殿质询",
+      "durationInFrames": 150,
+      "transitionFadeFrames": 12,
+      "stage": "mirror_hall",
+      "zoom": [1.06, 1.22],
+      "actors": [
+        {
+          "role": "queen",
+          "action": "command",
+          "x": 445,
+          "facingRight": true
+        }
+      ]
+    },
+    {
+      "id": "S02b",
+      "name": "ECU_魔镜显灵白雪剪影",
+      "durationInFrames": 110,
+      "insert": "mirror_oracle"
+    },
+    {
+      "id": "S02c",
+      "name": "真相刺痛震骇",
+      "durationInFrames": 52,
+      "stage": "mirror_hall",
+      "zoom": [1.22, 1.34],
+      "panX": [-10, 10],
+      "handheld": 0.32,
+      "actors": [
+        {
+          "role": "queen",
+          "action": "gasp",
+          "x": 445,
+          "facingRight": true
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "ECU_皇后攥皱披风",
+      "durationInFrames": 40,
+      "insert": "queen_hand"
+    },
+    {
+      "id": "S04",
+      "name": "ECU_王后冷眸金冠妒火",
+      "durationInFrames": 44,
+      "insert": "queen_crown_eye"
+    },
+    {
+      "id": "S05a",
+      "name": "转身敕令_驱入密林",
+      "durationInFrames": 115,
+      "stage": "mirror_hall",
+      "zoom": [1.14, 1.24],
+      "panX": [-18, 8],
+      "actors": [
+        { "role": "queen", "action": "command", "x": 430, "facingRight": true },
+        { "role": "huntsman", "action": "kneel", "x": 700, "facingRight": false }
+      ]
+    },
+    {
+      "id": "S05b",
+      "name": "紧逼下令_取肺与心",
+      "durationInFrames": 177,
+      "stage": "mirror_hall",
+      "zoom": [1.28, 1.44],
+      "panX": [-32, -8],
+      "handheld": 0.55,
+      "actors": [
+        { "role": "queen", "action": "command", "x": 445, "facingRight": true },
+        { "role": "huntsman", "action": "kneel", "x": 700, "facingRight": false, "holdPose": true }
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "无声反应_猎人握柄颔首",
+      "durationInFrames": 48,
+      "transitionFadeFrames": 16,
+      "stage": "mirror_hall",
+      "zoom": [1.45, 1.52],
+      "actors": [
+        { "role": "huntsman", "action": "kneel", "x": 660, "facingRight": false, "propInHand": "dagger", "holdPose": true }
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "无声行进_幽暗密林",
+      "durationInFrames": 80,
+      "transitionFadeFrames": 16,
+      "stage": "deep_forest",
+      "zoom": [0.98, 1.08],
+      "panX": [-48, 48],
+      "handheld": 0.42,
+      "actors": [
+        { "role": "snow_white", "action": "walk", "x": 430, "moveX": [340, 510], "facingRight": true },
+        { "role": "huntsman", "action": "walk", "x": 680, "moveX": [590, 770], "facingRight": true }
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "ECU_猎人缓抽寒光匕首",
+      "durationInFrames": 50,
+      "insert": "dagger_draw"
+    },
+    {
+      "id": "S09a",
+      "name": "密林疑惧发问",
+      "durationInFrames": 122,
+      "stage": "deep_forest",
+      "zoom": [1.06, 1.16],
+      "panX": [-18, 6],
+      "handheld": 0.25,
+      "actors": [
+        { "role": "snow_white", "action": "talk", "x": 455, "facingRight": true },
+        { "role": "huntsman", "action": "idle", "x": 805, "facingRight": false, "propInHand": "dagger" }
+      ]
+    },
+    {
+      "id": "S09b",
+      "name": "空镜_寒月枯枝飞雪",
+      "durationInFrames": 44,
+      "insert": "forest_moon"
+    },
+    {
+      "id": "S09c",
+      "name": "举刃对峙与跪地哀求",
+      "durationInFrames": 166,
+      "stage": "deep_forest",
+      "zoom": [1.18, 1.30],
+      "panX": [6, -14],
+      "handheld": 0.36,
+      "actors": [
+        { "role": "snow_white", "action": "plead", "x": 465, "facingRight": true },
+        { "role": "huntsman", "action": "raise_dagger", "x": 795, "facingRight": false, "propInHand": "dagger" }
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "决断放生_指引七座山",
+      "durationInFrames": 162,
+      "stage": "deep_forest",
+      "zoom": [1.18, 1.26],
+      "actors": [
+        { "role": "snow_white", "action": "bow", "x": 465, "facingRight": true },
+        { "role": "huntsman", "action": "command", "x": 795, "facingRight": false }
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "无声奔逃_红蝴蝶结渐远",
+      "durationInFrames": 92,
+      "transitionFadeFrames": 16,
+      "stage": "deep_forest",
+      "zoom": [0.92, 0.98],
+      "actors": [
+        { "role": "snow_white", "action": "flee", "x": 640, "moveX": [340, 960], "facingRight": true }
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "无声惊变_野猪窜出切黑",
+      "durationInFrames": 84,
+      "stage": "deep_forest",
+      "zoom": [1.05, 1.28],
+      "panX": [-28, 36],
+      "handheld": 0.92,
+      "impulse": { "at": 0.58, "strength": 20, "decaySec": 0.4 },
+      "cutBlackAt": 0.78,
+      "actors": [
+        { "role": "huntsman", "action": "lunge", "x": 460, "moveX": [420, 595], "facingRight": true, "propInHand": "dagger" },
+        { "role": "boar", "action": "charge", "x": 920, "moveX": [990, 670], "facingRight": false }
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "ECU_红绒漆黑木匣微启",
+      "durationInFrames": 70,
+      "transitionFadeFrames": 12,
+      "insert": "velvet_box"
+    },
+    {
+      "id": "S14a",
+      "name": "猎人跪呈血色木匣",
+      "durationInFrames": 96,
+      "transitionFadeFrames": 12,
+      "stage": "mirror_hall",
+      "zoom": [1.08, 1.18],
+      "panX": [-14, 10],
+      "handheld": 0.22,
+      "actors": [
+        { "role": "huntsman", "action": "kneel", "x": 445, "facingRight": true, "propInHand": "velvet_box", "holdPose": true },
+        { "role": "queen", "action": "talk", "x": 695, "facingRight": false }
+      ]
+    },
+    {
+      "id": "S14b",
+      "name": "ECU_猩红炉火与盐晶隐喻",
+      "durationInFrames": 76,
+      "insert": "salt_cauldron"
+    },
+    {
+      "id": "S14c",
+      "name": "皇后冷笑定格",
+      "durationInFrames": 62,
+      "stage": "mirror_hall",
+      "zoom": [1.22, 1.32],
+      "panX": [10, 24],
+      "handheld": 0.25,
+      "actors": [
+        { "role": "huntsman", "action": "kneel", "x": 445, "facingRight": true, "propInHand": "velvet_box", "holdPose": true },
+        { "role": "queen", "action": "command", "x": 695, "facingRight": false }
+      ]
+    },
+    {
+      "id": "S15",
+      "name": "无声章尾_月夜七山微光",
+      "durationInFrames": 106,
+      "transitionFadeFrames": 20,
+      "stage": "mirror_hall_horizon",
+      "zoom": [1.04, 0.92],
+      "actors": [
+        { "role": "queen", "action": "command", "x": 420, "facingRight": false }
+      ]
+    }
+  ],
+  "voice_track": [
+    {
+      "id": "c1_q1",
+      "speaker": "继母皇后",
+      "text": "魔镜啊魔镜，告诉我——这片国度里，最美的女人是谁？",
+      "audioFile": "audio/ch01/c1_q1.mp3",
+      "startFrame": 68,
+      "durationInFrames": 132
+    },
+    {
+      "id": "c1_m1",
+      "speaker": "魔镜",
+      "text": "王后啊，您固然美艳动人——可七岁的白雪公主，比您美上一千倍。",
+      "audioFile": "audio/ch01/c1_m1.mp3",
+      "startFrame": 214,
+      "durationInFrames": 143
+    },
+    {
+      "id": "c1_q2",
+      "speaker": "继母皇后",
+      "text": "带那个女孩进幽暗密林——我再也不想看见她。",
+      "audioFile": "audio/ch01/c1_q2.mp3",
+      "startFrame": 456,
+      "durationInFrames": 103
+    },
+    {
+      "id": "c1_q3",
+      "speaker": "继母皇后",
+      "text": "杀了她。把她的肺与心装进木匣带回来，我要亲眼验明正身。",
+      "audioFile": "audio/ch01/c1_q3.mp3",
+      "startFrame": 572,
+      "durationInFrames": 163
+    },
+    {
+      "id": "c1_sw1",
+      "speaker": "白雪公主",
+      "text": "猎人叔叔，林子越来越暗了……我们为什么不走了？",
+      "audioFile": "audio/ch01/c1_sw1.mp3",
+      "startFrame": 896,
+      "durationInFrames": 119
+    },
+    {
+      "id": "c1_sw2",
+      "speaker": "白雪公主",
+      "text": "求求你，好心的猎人，饶了我吧！我会跑进荒野深处，永远不再回王宫！",
+      "audioFile": "audio/ch01/c1_sw2.mp3",
+      "startFrame": 1032,
+      "durationInFrames": 174
+    },
+    {
+      "id": "c1_h1",
+      "speaker": "皇家猎人",
+      "text": "……去吧，可怜的孩子。快往七座山那边跑，别回头！",
+      "audioFile": "audio/ch01/c1_h1.mp3",
+      "startFrame": 1228,
+      "durationInFrames": 145
+    },
+    {
+      "id": "c1_q4",
+      "speaker": "继母皇后",
+      "text": "很好。把这副心肝交给御厨，加盐煮熟——今晚，我要亲口尝尝世间最美的滋味。",
+      "audioFile": "audio/ch01/c1_q4.mp3",
+      "startFrame": 1608,
+      "durationInFrames": 213
+    }
+  ],
+  "sfx_track": [
+    { "id": "mirror_hum_1", "audioFile": "audio/sfx/mirror_shimmer.mp3", "startFrame": 46, "durationInFrames": 52, "volume": 0.55 },
+    { "id": "mirror_hum_2", "audioFile": "audio/sfx/mirror_shimmer.mp3", "startFrame": 200, "durationInFrames": 52, "volume": 0.65 },
+    { "id": "forest_wind", "audioFile": "audio/sfx/winter_wind.mp3", "startFrame": 760, "durationInFrames": 84, "volume": 0.50 },
+    { "id": "dagger_qiang", "audioFile": "audio/sfx/dagger_draw.mp3", "startFrame": 842, "durationInFrames": 38, "volume": 0.85 },
+    { "id": "boar_impact", "audioFile": "audio/sfx/dramatic_impact.mp3", "startFrame": 1518, "durationInFrames": 24, "volume": 0.90 },
+    { "id": "casket_click", "audioFile": "audio/sfx/box_latch.mp3", "startFrame": 1558, "durationInFrames": 20, "volume": 0.80 }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "cinevec.asset-manifest/v2",
+  "production": "白雪公主 · 乌木与琉璃 V2（1857 格林原版完整 8 章）",
+  "art_style": "Paper-Cut Filigree & Stained-Glass Silhouette 2.0",
+  "gate": "L4.5_ASSET_LOCK",
+  "status": "READY_FOR_DIRECTOR_REVIEW",
+  "characters": [
+    { "id": "mother_queen", "name": "生母王后", "scale": 1.0, "lining": "#7fb8e8", "chapters": ["Prologue"], "signature": "柔和珍珠发冠、半透明月蓝垂纱、镂空蕾丝袖口" },
+    { "id": "wicked_queen", "name": "继母皇后", "scale": 1.06, "lining": "#7a2c9e", "chapters": ["Prologue", "Ch1", "Ch3", "Ch4", "Ch5", "Ch7"], "signature": "哥特镂空高王冠、紫琉璃透光大披风、锐利立领与长拖尾" },
+    { "id": "peddler_queen", "name": "乔装老货郎（皇后变装）", "scale": 0.96, "lining": "#9e2a47", "chapters": ["Ch3", "Ch4", "Ch5"], "signature": "佝偻兜帽斗篷、藤编货篮、枯瘦鹰钩指影" },
+    { "id": "snow_white", "name": "白雪公主", "scale": 0.90, "lining": "#e63956", "chapters": ["Ch1", "Ch2", "Ch3", "Ch4", "Ch5", "Ch6", "Ch7"], "signature": "娇俏微卷乌发、透光红琉璃蝴蝶结、镂空泡泡袖与花边钟形裙" },
+    { "id": "huntsman", "name": "皇家猎人", "scale": 1.04, "lining": "#3e8c74", "chapters": ["Ch1"], "signature": "阔檐羽翎猎帽、透光墨绿斗篷、长弓箭袋与腰间银刃" },
+    { "id": "dwarf", "name": "小矮人（七人基准型）", "scale": 0.72, "lining": "#4ca864", "chapters": ["Ch2", "Ch3", "Ch4", "Ch5", "Ch6", "Ch7"], "signature": "弯尖流苏软帽、波浪雕花长须、暖光矿工提灯与镐头" },
+    { "id": "prince", "name": "骑士王子", "scale": 1.06, "lining": "#4a8fe7", "chapters": ["Ch6", "Ch7"], "signature": "羽饰金冠、蓝琉璃透光骑士披风、雕花长剑" }
+  ],
+  "stages": [
+    { "id": "ebony_window", "name": "① 冬日乌木窗寝宫", "chapters": ["Prologue"] },
+    { "id": "mirror_hall", "name": "② 哥特玫瑰花窗魔镜殿", "chapters": ["Prologue", "Ch1", "Ch3", "Ch4", "Ch5"] },
+    { "id": "deep_forest", "name": "③ 翡翠暮光幽暗密林", "chapters": ["Ch1", "Ch2"] },
+    { "id": "dwarf_cottage", "name": "④ 七山暖灯小矮人木屋", "chapters": ["Ch2", "Ch3", "Ch4", "Ch5"] },
+    { "id": "mountain_sanctuary", "name": "⑤ 山巅极光水晶棺圣地", "chapters": ["Ch6", "Ch7"] },
+    { "id": "royal_wedding_hall", "name": "⑥ 鎏金彩窗王宫婚宴殿", "chapters": ["Ch7"] }
+  ],
+  "hero_props": [
+    { "id": "three_blood_drops", "name": "三滴血落雪（序幕）" },
+    { "id": "magic_mirror_spirit", "name": "巴洛克发光魔镜（第1/3/4/5章）" },
+    { "id": "velvet_boar_casket", "name": "红绒漆黑木匣（第1章）" },
+    { "id": "silk_laces", "name": "彩色琉璃紧身丝带（第3章）" },
+    { "id": "poisoned_comb", "name": "淬毒翠绿雕花发梳（第4章）" },
+    { "id": "half_red_apple", "name": "切开的半白半红毒苹果（第5章）" },
+    { "id": "gold_glass_coffin", "name": "鎏金刻字全透明水晶棺（第6/7章）" },
+    { "id": "red_hot_iron_shoes", "name": "炙热暗红雕花铁鞋（第7章）" }
+  ]
+}

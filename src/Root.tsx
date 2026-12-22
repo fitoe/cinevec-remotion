@@ -1,0 +1,54 @@
+import React from "react";
+import { Composition } from "remotion";
+import { AssetBibleV2, ASSET_BIBLE_V2_FRAMES } from "./v2/AssetBibleV2";
+import { PrologueFilm, PROLOGUE_DURATION_FRAMES } from "./PrologueFilm";
+import { FullEpisodeFilm, FULL_EP01_DURATION_FRAMES, ch01Timeline, CH01_DURATION_FRAMES } from "./FullEpisodeFilm";
+import { AssetBible, ASSET_BIBLE_FRAMES } from "./AssetBible";
+import { ChapterPlayer } from "./engine/ChapterPlayer";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      <Composition
+        id="GrimmFullEp01"
+        component={FullEpisodeFilm}
+        durationInFrames={FULL_EP01_DURATION_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="AssetBibleV2"
+        component={AssetBibleV2}
+        durationInFrames={ASSET_BIBLE_V2_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="GrimmPrologue"
+        component={PrologueFilm}
+        durationInFrames={PROLOGUE_DURATION_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="GrimmChapter1"
+        component={() => <ChapterPlayer timeline={ch01Timeline} />}
+        durationInFrames={CH01_DURATION_FRAMES}
+        fps={ch01Timeline.fps}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="AssetBible"
+        component={AssetBible}
+        durationInFrames={ASSET_BIBLE_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+    </>
+  );
+};

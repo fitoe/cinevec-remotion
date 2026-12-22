@@ -1,0 +1,11 @@
+{
+  "schema": "filmos.continuity-ledger/v1",
+  "slug": "grimm-ingest-test",
+  "last_completed_episode": null,
+  "world_state": {
+    "time_of_day": "day",
+    "active_props": {},
+    "character_status": {}
+  },
+  "history": []
+}

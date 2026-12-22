@@ -1,0 +1,82 @@
+{
+  "schema": "filmos.series-bible/v1",
+  "slug": "grimm-ingest-test",
+  "source_file": "C:\\Users\\imjzq\\Projects\\cinevec-remotion\\productions\\grimm-snowwhite\\01-prologue-ch1-screenplay.md",
+  "total_chars": 4966,
+  "total_episodes": 8,
+  "visual_style": "CineVec Pure-Vector Silhouette & Stained-Glass Theatre (Remotion + VF02)",
+  "episodes": [
+    {
+      "episode_id": "ep01",
+      "title": "《白雪公主 · 乌木与琉璃》（1857 格林原版忠实改编）",
+      "source_shard": "00-shards/ep01.txt",
+      "char_count": 591,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    },
+    {
+      "episode_id": "ep02",
+      "title": "| 镜号 | 时长 | 景别 / 运镜 | 画面与剪影表演调度 | 对白 / 声音（含 J/L-",
+      "source_shard": "00-shards/ep02.txt",
+      "char_count": 853,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    },
+    {
+      "episode_id": "ep03",
+      "title": "第一章：魔镜与野猪心（Chapter 1 · 约 1 分 41 秒）",
+      "source_shard": "00-shards/ep03.txt",
+      "char_count": 174,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    },
+    {
+      "episode_id": "ep04",
+      "title": "| 镜号 | 时长 | 景别 / 运镜 | 画面与剪影表演调度 | 对白 / 声音（含停顿与转折",
+      "source_shard": "00-shards/ep04.txt",
+      "char_count": 1046,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    },
+    {
+      "episode_id": "ep05",
+      "title": "场次 03 · 幽暗密林：良知与野猪心（`deep_forest`，暮色，翡翠冷雾 × 丁达尔金",
+      "source_shard": "00-shards/ep05.txt",
+      "char_count": 150,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    },
+    {
+      "episode_id": "ep06",
+      "title": "| 镜号 | 时长 | 景别 / 运镜 | 画面与剪影表演调度 | 对白 / 声音 |",
+      "source_shard": "00-shards/ep06.txt",
+      "char_count": 1031,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    },
+    {
+      "episode_id": "ep07",
+      "title": "场次 04 · 魔镜宫殿：血色木匣（`mirror_hall`，深夜，暗红烛火 × 冷黑阴影）",
+      "source_shard": "00-shards/ep07.txt",
+      "char_count": 616,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    },
+    {
+      "episode_id": "ep08",
+      "title": "导演确认清单（审阅通过后即进入资产制作与渲染）",
+      "source_shard": "00-shards/ep08.txt",
+      "char_count": 505,
+      "estimated_scenes": 2,
+      "estimated_duration_min": 1.5,
+      "status": "READY_FOR_L3_SCENE_WRITER"
+    }
+  ]
+}

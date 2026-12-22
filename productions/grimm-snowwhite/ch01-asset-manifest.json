@@ -1,0 +1,81 @@
+{
+  "production": "白雪公主 · 乌木与琉璃（1857 格林原版）",
+  "chapter": "Chapter 1 · 魔镜与野猪心",
+  "gate": "L4.5_ASSET_BREAKDOWN_AND_LOCK",
+  "status": "PENDING_DIRECTOR_APPROVAL",
+  "characters": [
+    {
+      "id": "queen",
+      "name": "继母皇后",
+      "source": "REUSE_FROM_PROLOGUE",
+      "silhouette_signature": "三尖金边高王冠、立领拖尾披风、修长锐利侧影",
+      "required_actions": ["walk", "command", "idle", "gasp", "talk"],
+      "voice_preset": "zh-CN-XiaoxiaoNeural (cold, commanding)"
+    },
+    {
+      "id": "snow_white",
+      "name": "白雪公主（七岁少女）",
+      "source": "DELTA_NEW",
+      "silhouette_signature": "娇小灵动轮廓、蓬蓬袖公主裙、头顶猩红蝴蝶结",
+      "required_actions": ["walk", "talk", "gasp", "kneel", "plead", "bow", "flee"],
+      "voice_preset": "zh-CN-XiaoyiNeural (innocent, bright)"
+    },
+    {
+      "id": "huntsman",
+      "name": "皇家猎人",
+      "source": "DELTA_NEW",
+      "silhouette_signature": "宽肩猎人披风、羽翎猎帽、腰间银色匕首",
+      "required_actions": ["kneel", "walk", "idle", "raise_dagger", "bow", "command", "lunge"],
+      "voice_preset": "zh-CN-YunxiNeural (deep, conflicted)"
+    },
+    {
+      "id": "boar",
+      "name": "幽林小野猪",
+      "source": "DELTA_NEW",
+      "silhouette_signature": "弯牙鬃毛冲锋剪影、粗壮短腿动态奔跑",
+      "required_actions": ["charge"],
+      "voice_preset": "foley_boar_grunt"
+    }
+  ],
+  "stages": [
+    {
+      "id": "mirror_hall",
+      "name": "魔镜宫殿（玫瑰花窗 + 发光巴洛克魔镜）",
+      "source": "REUSE_AND_EXTEND",
+      "palette": ["#120a29", "#2c1759", "#48d1ff", "#f4c96b"]
+    },
+    {
+      "id": "deep_forest",
+      "name": "幽暗密林（翡翠冷雾 + 丁达尔金光 + 扭曲古树）",
+      "source": "DELTA_NEW",
+      "palette": ["#0b2236", "#194d5c", "#488b76", "#fff4b8"]
+    },
+    {
+      "id": "mirror_hall_horizon",
+      "name": "魔镜宫殿 · 远眺七山（月夜七座山峰 + 远方暖光）",
+      "source": "DELTA_NEW",
+      "palette": ["#120a29", "#2c1759", "#eef6ff", "#ffd97d"]
+    }
+  ],
+  "props_and_ecus": [
+    {
+      "id": "ecu_queen_hand",
+      "name": "ECU · 皇后攥皱披风金边",
+      "source": "DELTA_NEW",
+      "usage": "S03 无声嫉妒爆发反应特写"
+    },
+    {
+      "id": "ecu_dagger_draw",
+      "name": "ECU · 猎人缓抽寒光匕首",
+      "source": "DELTA_NEW",
+      "usage": "S08 密林停步拔刃特写"
+    },
+    {
+      "id": "ecu_velvet_box",
+      "name": "ECU · 红绒漆黑木匣微启",
+      "source": "DELTA_NEW",
+      "usage": "S13 野猪心交差诗意暗黑隐喻"
+    }
+  ],
+  "reuse_ratio": "2/10 reused, 8/10 delta built (will be reused across Ch2–Ch7)"
+}

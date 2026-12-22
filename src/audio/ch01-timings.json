@@ -1,0 +1,66 @@
+{
+  "c1_q1": {
+    "id": "c1_q1",
+    "speaker": "继母皇后",
+    "text": "魔镜啊魔镜，告诉我——这片国度里，最美的女人是谁？",
+    "audioFile": "audio/ch01/c1_q1.mp3",
+    "durationSec": 5.52,
+    "durationInFrames": 132
+  },
+  "c1_m1": {
+    "id": "c1_m1",
+    "speaker": "魔镜",
+    "text": "王后啊，您固然美艳动人——可七岁的白雪公主，比您美上一千倍。",
+    "audioFile": "audio/ch01/c1_m1.mp3",
+    "durationSec": 5.952,
+    "durationInFrames": 143
+  },
+  "c1_q2": {
+    "id": "c1_q2",
+    "speaker": "继母皇后",
+    "text": "带那个女孩进幽暗密林——我再也不想看见她。",
+    "audioFile": "audio/ch01/c1_q2.mp3",
+    "durationSec": 4.272,
+    "durationInFrames": 103
+  },
+  "c1_q3": {
+    "id": "c1_q3",
+    "speaker": "继母皇后",
+    "text": "杀了她。把她的肺与心装进木匣带回来，我要亲眼验明正身。",
+    "audioFile": "audio/ch01/c1_q3.mp3",
+    "durationSec": 6.792,
+    "durationInFrames": 163
+  },
+  "c1_sw1": {
+    "id": "c1_sw1",
+    "speaker": "白雪公主",
+    "text": "猎人叔叔，林子越来越暗了……我们为什么不走了？",
+    "audioFile": "audio/ch01/c1_sw1.mp3",
+    "durationSec": 4.944,
+    "durationInFrames": 119
+  },
+  "c1_sw2": {
+    "id": "c1_sw2",
+    "speaker": "白雪公主",
+    "text": "求求你，好心的猎人，饶了我吧！我会跑进荒野深处，永远不再回王宫！",
+    "audioFile": "audio/ch01/c1_sw2.mp3",
+    "durationSec": 7.248,
+    "durationInFrames": 174
+  },
+  "c1_h1": {
+    "id": "c1_h1",
+    "speaker": "皇家猎人",
+    "text": "……去吧，可怜的孩子。快往七座山那边跑，别回头！",
+    "audioFile": "audio/ch01/c1_h1.mp3",
+    "durationSec": 6.048,
+    "durationInFrames": 145
+  },
+  "c1_q4": {
+    "id": "c1_q4",
+    "speaker": "继母皇后",
+    "text": "很好。把这副心肝交给御厨，加盐煮熟——今晚，我要亲口尝尝世间最美的滋味。",
+    "audioFile": "audio/ch01/c1_q4.mp3",
+    "durationSec": 8.88,
+    "durationInFrames": 213
+  }
+}

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "v2_p1",
+    "chapter": 0,
+    "speaker": "生母王后",
+    "text": "但愿我能有一个孩子，肌肤如雪一般洁白，双唇如血一般鲜红，乌发如这乌木窗框一般漆黑。",
+    "audioFile": "audio/v2/v2_p1.mp3",
+    "durationSec": 9.984,
+    "durationInFrames": 240
+  },
+  {
+    "id": "v2_p2",
+    "chapter": 0,
+    "speaker": "旁白",
+    "text": "白雪如愿降生，生母却随冬雪消逝。一年后，虚荣的新皇后踏入了王宫。",
+    "audioFile": "audio/v2/v2_p2.mp3",
+    "durationSec": 8.616,
+    "durationInFrames": 207
+  },
+  {
+    "id": "v2_c1_q1",
+    "chapter": 1,
+    "speaker": "继母皇后",
+    "text": "魔镜啊魔镜，告诉我，这片国度里最美的女人是谁？",
+    "audioFile": "audio/v2/v2_c1_q1.mp3",
+    "durationSec": 5.328,
+    "durationInFrames": 128
+  },
+  {
+    "id": "v2_c1_m1",
+    "chapter": 1,
+    "speaker": "魔镜",
+    "text": "王后啊，您固然美艳动人，可七岁的白雪公主，比您美上一千倍。",
+    "audioFile": "audio/v2/v2_c1_m1.mp3",
+    "durationSec": 5.952,
+    "durationInFrames": 143
+  },
+  {
+    "id": "v2_c1_q2",
+    "chapter": 1,
+    "speaker": "继母皇后",
+    "text": "猎人，把她带进幽暗密林处决，把她的肺与心装进木匣带回来！",
+    "audioFile": "audio/v2/v2_c1_q2.mp3",
+    "durationSec": 6.168,
+    "durationInFrames": 148
+  },
+  {
+    "id": "v2_c1_sw1",
+    "chapter": 1,
+    "speaker": "白雪公主",
+    "text": "求求你，好心的猎人，饶了我吧！我会跑进荒野，永远不再回王宫！",
+    "audioFile": "audio/v2/v2_c1_sw1.mp3",
+    "durationSec": 6.912,
+    "durationInFrames": 166
+  },
+  {
+    "id": "v2_c1_h1",
+    "chapter": 1,
+    "speaker": "皇家猎人",
+    "text": "快往七座山那边跑吧，可怜的孩子！我猎一头野猪取心去向皇后交差。",
+    "audioFile": "audio/v2/v2_c1_h1.mp3",
+    "durationSec": 7.344,
+    "durationInFrames": 176
+  },
+  {
+    "id": "v2_c1_q3",
+    "chapter": 1,
+    "speaker": "继母皇后",
+    "text": "很好。把这副心肝交给御厨加盐煮熟，世间最美的宝座永远属于我。",
+    "audioFile": "audio/v2/v2_c1_q3.mp3",
+    "durationSec": 7.728,
+    "durationInFrames": 185
+  },
+  {
+    "id": "v2_c2_n1",
+    "chapter": 2,
+    "speaker": "旁白",
+    "text": "白雪公主翻越七座高山，在林间发现一座亮着暖灯的小木屋，精疲力竭地睡在了第七张小床上。",
+    "audioFile": "audio/v2/v2_c2_n1.mp3",
+    "durationSec": 9.816,
+    "durationInFrames": 236
+  },
+  {
+    "id": "v2_c2_d1",
+    "chapter": 2,
+    "speaker": "小矮人",
+    "text": "天哪，谁坐了我的小椅子，谁吃了我的小面包？快看，床上睡着一位美丽的姑娘！",
+    "audioFile": "audio/v2/v2_c2_d1.mp3",
+    "durationSec": 8.088,
+    "durationInFrames": 194
+  },
+  {
+    "id": "v2_c2_d2",
+    "chapter": 2,
+    "speaker": "小矮人",
+    "text": "你安心住下吧！但切记——我们去山里挖矿时，千万不要给任何陌生人开门！",
+    "audioFile": "audio/v2/v2_c2_d2.mp3",
+    "durationSec": 7.248,
+    "durationInFrames": 174
+  },
+  {
+    "id": "v2_c3_m1",
+    "chapter": 3,
+    "speaker": "魔镜",
+    "text": "王后啊，七座山那头的小矮人家中，白雪公主依然比您美上一千倍。",
+    "audioFile": "audio/v2/v2_c3_m1.mp3",
+    "durationSec": 6.24,
+    "durationInFrames": 150
+  },
+  {
+    "id": "v2_c3_p1",
+    "chapter": 3,
+    "speaker": "乔装老货郎",
+    "text": "漂亮的姑娘，看看这五彩缤纷的丝带吧！来，婆婆帮你把胸衣系得漂漂亮亮的……",
+    "audioFile": "audio/v2/v2_c3_p1.mp3",
+    "durationSec": 8.592,
+    "durationInFrames": 206
+  },
+  {
+    "id": "v2_c3_d1",
+    "chapter": 3,
+    "speaker": "小矮人",
+    "text": "不好！是继母皇后的毒计！快剪断这勒得死紧的丝带——公主终于喘过气来了！",
+    "audioFile": "audio/v2/v2_c3_d1.mp3",
+    "durationSec": 7.176,
+    "durationInFrames": 172
+  },
+  {
+    "id": "v2_c4_p1",
+    "chapter": 4,
+    "speaker": "乔装老货郎",
+    "text": "再看这把翠绿雕花的发梳呀，我只给你理一理乌发——",
+    "audioFile": "audio/v2/v2_c4_p1.mp3",
+    "durationSec": 5.304,
+    "durationInFrames": 127
+  },
+  {
+    "id": "v2_c4_d1",
+    "chapter": 4,
+    "speaker": "小矮人",
+    "text": "毒梳刚一拔出，公主就醒了。下次无论谁敲门，都绝对不能开！",
+    "audioFile": "audio/v2/v2_c4_d1.mp3",
+    "durationSec": 6.144,
+    "durationInFrames": 147
+  },
+  {
+    "id": "v2_c5_p1",
+    "chapter": 5,
+    "speaker": "乔装老货郎",
+    "text": "怕有毒？你看，我把苹果切开，自己吃掉白色这半——红色这半送给你，多诱人啊！",
+    "audioFile": "audio/v2/v2_c5_p1.mp3",
+    "durationSec": 8.832,
+    "durationInFrames": 212
+  },
+  {
+    "id": "v2_c5_n1",
+    "chapter": 5,
+    "speaker": "旁白",
+    "text": "白雪刚咬下那半红苹果，便悄然倒下。小矮人们搜遍全身再无丝带与毒梳，痛哭三日无力回天。",
+    "audioFile": "audio/v2/v2_c5_n1.mp3",
+    "durationSec": 10.944,
+    "durationInFrames": 263
+  },
+  {
+    "id": "v2_c6_n1",
+    "chapter": 6,
+    "speaker": "旁白",
+    "text": "因她容颜宛若安睡，小矮人们打造了一座全透明鎏金刻字水晶棺，安放在山巅日夜守候。",
+    "audioFile": "audio/v2/v2_c6_n1.mp3",
+    "durationSec": 9.024,
+    "durationInFrames": 217
+  },
+  {
+    "id": "v2_c7_pr1",
+    "chapter": 7,
+    "speaker": "骑士王子",
+    "text": "小矮人们，请把这水晶棺交给我吧，我发誓会像爱护生命一样珍重她。",
+    "audioFile": "audio/v2/v2_c7_pr1.mp3",
+    "durationSec": 6.504,
+    "durationInFrames": 156
+  },
+  {
+    "id": "v2_c7_n1",
+    "chapter": 7,
+    "speaker": "旁白",
+    "text": "侍从抬棺行进时被树根猛然绊倒！剧烈一震，卡在公主喉间的毒苹果块骤然吐出，白雪睁眼苏醒！",
+    "audioFile": "audio/v2/v2_c7_n1.mp3",
+    "durationSec": 11.28,
+    "durationInFrames": 271
+  },
+  {
+    "id": "v2_c7_sw1",
+    "chapter": 7,
+    "speaker": "白雪公主",
+    "text": "我这是在哪里？谢谢你，善良的王子，还有一直守护我的小矮人们！",
+    "audioFile": "audio/v2/v2_c7_sw1.mp3",
+    "durationSec": 6.768,
+    "durationInFrames": 162
+  },
+  {
+    "id": "v2_c7_n2",
+    "chapter": 7,
+    "speaker": "旁白",
+    "text": "盛大的阳光婚宴上，恶毒的继母被识破，踏上炽热的红铁鞋不停狂舞，终至力竭消散。从此，白雪与王子幸福相伴。",
+    "audioFile": "audio/v2/v2_c7_n2.mp3",
+    "durationSec": 13.248,
+    "durationInFrames": 318
+  }
+]

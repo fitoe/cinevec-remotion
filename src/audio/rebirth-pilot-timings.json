@@ -1,0 +1,130 @@
+{
+  "fps": 24,
+  "dialogue": {
+    "rb_p02_supplier": {
+      "id": "rb_p02_supplier",
+      "scene": "sc00_prologue_2009",
+      "speaker": "供应商（电话）",
+      "text": "焜总，老板联系上了吗？供应商说明天见不到货款，就过来搬设备！",
+      "file": "audio/rebirth/rb_p02_supplier.mp3",
+      "durationSec": 6.43,
+      "frames": 155
+    },
+    "rb_p02_akun": {
+      "id": "rb_p02_akun",
+      "scene": "sc00_prologue_2009",
+      "speaker": "阿焜",
+      "text": "什么焜总？我就是个打工的！",
+      "file": "audio/rebirth/rb_p02_akun.mp3",
+      "durationSec": 3.36,
+      "frames": 81
+    },
+    "rb_p03_finance": {
+      "id": "rb_p03_finance",
+      "scene": "sc00_prologue_2009",
+      "speaker": "财务",
+      "text": "焜总！老板出国了！公司现在归你管！",
+      "file": "audio/rebirth/rb_p03_finance.mp3",
+      "durationSec": 4.344,
+      "frames": 105
+    },
+    "rb_p04_akun": {
+      "id": "rb_p04_akun",
+      "scene": "sc00_prologue_2009",
+      "speaker": "阿焜",
+      "text": "我不是重生回来发财的吗？",
+      "file": "audio/rebirth/rb_p04_akun.mp3",
+      "durationSec": 2.952,
+      "frames": 71
+    },
+    "rb_tA01_akun": {
+      "id": "rb_tA01_akun",
+      "scene": "sc02_testA_1987_street",
+      "speaker": "阿焜",
+      "text": "大姐，想不想让自己年轻十岁？",
+      "file": "audio/rebirth/rb_tA01_akun.mp3",
+      "durationSec": 4.08,
+      "frames": 98
+    },
+    "rb_tA02_auntie": {
+      "id": "rb_tA02_auntie",
+      "scene": "sc02_testA_1987_street",
+      "speaker": "大姐",
+      "text": "我家有镜子。",
+      "file": "audio/rebirth/rb_tA02_auntie.mp3",
+      "durationSec": 1.824,
+      "frames": 44
+    },
+    "rb_tA03_akun": {
+      "id": "rb_tA03_akun",
+      "scene": "sc02_testA_1987_street",
+      "speaker": "阿焜",
+      "text": "了解一下医疗美容？双眼皮、隆鼻、面部年轻化，将来可火了！",
+      "file": "audio/rebirth/rb_tA03_akun.mp3",
+      "durationSec": 7.008,
+      "frames": 169
+    },
+    "rb_tA03_girl": {
+      "id": "rb_tA03_girl",
+      "scene": "sc02_testA_1987_street",
+      "speaker": "姑娘",
+      "text": "医疗什么？",
+      "file": "audio/rebirth/rb_tA03_girl.mp3",
+      "durationSec": 1.392,
+      "frames": 34
+    },
+    "rb_tB02_akun": {
+      "id": "rb_tB02_akun",
+      "scene": "sc05_testB_2002_crt_night",
+      "speaker": "阿焜",
+      "text": "这个不够吸引人。那个又怕太夸张。",
+      "file": "audio/rebirth/rb_tB02_akun.mp3",
+      "durationSec": 4.344,
+      "frames": 105
+    },
+    "rb_tC02_akun": {
+      "id": "rb_tC02_akun",
+      "scene": "sc06_testC_2009_collapse",
+      "speaker": "阿焜",
+      "text": "我带着四十年后的经验回来……",
+      "file": "audio/rebirth/rb_tC02_akun.mp3",
+      "durationSec": 3.024,
+      "frames": 73
+    },
+    "rb_tC03_akun": {
+      "id": "rb_tC03_akun",
+      "scene": "sc06_testC_2009_collapse",
+      "speaker": "阿焜",
+      "text": "市场是做起来了，账却没看明白。",
+      "file": "audio/rebirth/rb_tC03_akun.mp3",
+      "durationSec": 4.008,
+      "frames": 97
+    }
+  },
+  "sfx": {
+    "sfx_watch_three_ticks": {
+      "id": "sfx_watch_three_ticks",
+      "file": "audio/rebirth/sfx_watch_three_ticks.mp3",
+      "durationSec": 3.222,
+      "frames": 78
+    },
+    "sfx_landline_ring": {
+      "id": "sfx_landline_ring",
+      "file": "audio/rebirth/sfx_landline_ring.mp3",
+      "durationSec": 2.622,
+      "frames": 63
+    },
+    "sfx_bicycle_bell": {
+      "id": "sfx_bicycle_bell",
+      "file": "audio/rebirth/sfx_bicycle_bell.mp3",
+      "durationSec": 1.622,
+      "frames": 39
+    },
+    "sfx_crt_keys_clock": {
+      "id": "sfx_crt_keys_clock",
+      "file": "audio/rebirth/sfx_crt_keys_clock.mp3",
+      "durationSec": 4.022,
+      "frames": 97
+    }
+  }
+}
