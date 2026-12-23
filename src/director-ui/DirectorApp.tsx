@@ -76,8 +76,8 @@ const EPISODES: Record<EpisodeId, EpisodeMeta> = {
   SnowWhiteV4: {
     projectId: "grimm",
     title: "白雪公主 · 乌木与琉璃（v4 完整院线版）",
-    label: "v4 完整院线版（38 镜 · v8.0 电影全栈）",
-    subtitle: "多画幅智能构图 · 动态字幕 · 天光色彩渐变 · 多口型音素 · 绘本材质 · OTS 过肩",
+    label: "v4 完整院线版（38 镜 · v9.0 电影全栈）",
+    subtitle: "多画幅实时预览 · 8 角色原型库 · 剧情张力曲线 · 多口型音素 · 绘本材质 · OTS 过肩",
     frames: SNOW_WHITE_V4_FRAMES,
     component: SnowWhiteV4Film,
   },
@@ -188,6 +188,14 @@ const DirectorApp: React.FC = () => {
     keyframes: Array<{ shot: string; frame: number; url: string }>;
   } | null>(null);
   const [cyclesIdx, setCyclesIdx] = useState(0);
+  const [aspectMode, setAspectMode] = useState<"16:9" | "9:16" | "4:5" | "1:1">("16:9");
+  const ASPECT_OPTIONS: Array<{ id: "16:9" | "9:16" | "4:5" | "1:1"; label: string; ratio: string; maxW: number }> = [
+    { id: "16:9", label: "16:9 院线", ratio: "16 / 9", maxW: 1120 },
+    { id: "9:16", label: "9:16 竖屏", ratio: "9 / 16", maxW: 360 },
+    { id: "4:5", label: "4:5 小红书", ratio: "4 / 5", maxW: 510 },
+    { id: "1:1", label: "1:1 方形", ratio: "1 / 1", maxW: 620 },
+  ];
+  const curAspect = ASPECT_OPTIONS.find((a) => a.id === aspectMode) || ASPECT_OPTIONS[0];
 
   useEffect(() => {
     fetch("/cycles_preview/manifest.json", { cache: "no-store" })
@@ -458,20 +466,50 @@ const DirectorApp: React.FC = () => {
           userSelect: "none",
         }}
       >
-        <Player
-          ref={playerRef}
-          key={epId}
-          component={cur.component}
-          durationInFrames={cur.frames}
-          compositionWidth={1280}
-          compositionHeight={720}
-          fps={24}
-          playbackRate={effectiveRate}
-          controls
-          spaceKeyToPlayOrPause
-          doubleClickToFullscreen
-          style={{ width: "100%", height: "100%" }}
-        />
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            overflow: "hidden",
+          }}
+        >
+          <div
+            style={{
+              width: aspectMode === "16:9" ? "100%" : `${curAspect.maxW}px`,
+              height: "100%",
+              aspectRatio: curAspect.ratio,
+              overflow: "hidden",
+              position: "relative",
+              borderRadius: aspectMode === "16:9" ? 0 : 12,
+              boxShadow: aspectMode === "16:9" ? "none" : "0 0 0 1px rgba(244,201,107,0.35)",
+            }}
+          >
+            <Player
+              ref={playerRef}
+              key={epId}
+              component={cur.component}
+              durationInFrames={cur.frames}
+              compositionWidth={1280}
+              compositionHeight={720}
+              fps={24}
+              playbackRate={effectiveRate}
+              controls
+              spaceKeyToPlayOrPause
+              doubleClickToFullscreen
+              style={{
+                width: aspectMode === "16:9" ? "100%" : "auto",
+                height: "100%",
+                minWidth: "100%",
+                position: "relative",
+                left: "50%",
+                transform: "translateX(-50%)",
+              }}
+            />
+          </div>
+        </div>
 
         {/* Right-Side Hold-to-Fast-Play Zone (leaves bottom 56px free for timeline controls) */}
         <div
@@ -535,7 +573,7 @@ const DirectorApp: React.FC = () => {
           padding: "0 4px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <span style={{ fontSize: 12.5, color: "#8e96ad" }}>倍速</span>
           {SPEED_OPTIONS.map((rate) => {
             const active = baseRate === rate;
@@ -555,6 +593,28 @@ const DirectorApp: React.FC = () => {
                 }}
               >
                 {rate}×
+              </button>
+            );
+          })}
+          <span style={{ fontSize: 12.5, color: "#8e96ad", marginLeft: 10 }}>画幅</span>
+          {ASPECT_OPTIONS.map((opt) => {
+            const active = aspectMode === opt.id;
+            return (
+              <button
+                key={opt.id}
+                onClick={() => setAspectMode(opt.id)}
+                style={{
+                  padding: "5px 12px",
+                  borderRadius: 999,
+                  border: active ? "1px solid #f4c96b" : "1px solid rgba(255,255,255,0.14)",
+                  background: active ? "rgba(244, 201, 107, 0.2)" : "rgba(255,255,255,0.04)",
+                  color: active ? "#fde7ad" : "#b8bfd4",
+                  fontSize: 12.5,
+                  fontWeight: active ? 700 : 500,
+                  cursor: "pointer",
+                }}
+              >
+                {opt.label}
               </button>
             );
           })}
