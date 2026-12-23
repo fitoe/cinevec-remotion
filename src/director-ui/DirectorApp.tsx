@@ -15,9 +15,11 @@ import { HuobaoAiEp01Film, HUOBAO_AI_EP01_FRAMES } from "../huobao_ep01/HuobaoAi
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "../cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "../cinema-lab/CinemaLabHD2DStage";
 import { SnowWhiteV3Film, SNOW_WHITE_V3_FRAMES } from "../snow-white-v3/SnowWhiteV3Film";
+import { SnowWhiteV3Act2Film, SNOW_WHITE_V3_ACT2_FRAMES } from "../snow-white-v3/SnowWhiteV3Act2Film";
 
 type EpisodeId =
   | "SnowWhiteV3"
+  | "SnowWhiteV3Act2"
   | "HuobaoAiEp01"
   | "Rebirth3DEp01"
   | "RebirthV2Ep01"
@@ -59,7 +61,7 @@ const PROJECTS: Array<{ id: ProjectId; name: string; episodes: EpisodeId[] }> = 
   {
     id: "grimm",
     name: "白雪公主 · 乌木与琉璃",
-    episodes: ["SnowWhiteV3", "GrimmFullEp01", "GrimmPrologue", "GrimmChapter1"],
+    episodes: ["SnowWhiteV3", "SnowWhiteV3Act2", "GrimmFullEp01", "GrimmPrologue", "GrimmChapter1"],
   },
   {
     id: "lab",
@@ -71,11 +73,19 @@ const PROJECTS: Array<{ id: ProjectId; name: string; episodes: EpisodeId[] }> = 
 const EPISODES: Record<EpisodeId, EpisodeMeta> = {
   SnowWhiteV3: {
     projectId: "grimm",
-    title: "白雪公主 · 乌木与琉璃（v3 全新重制版）",
-    label: "v3 全新重制（最新全栈）",
-    subtitle: "16:9 全画幅 · HD-2D 3D 魔镜殿 · 拉焦景深 · 全身 IK 骨架 · 群像与空镜",
+    title: "白雪公主 · 乌木与琉璃（v3 第一幕：序幕与密林）",
+    label: "v3 第一幕（25 镜）",
+    subtitle: "16:9 全画幅 · HD-2D 3D 魔镜殿 · 拉焦景深 · 4 视图无缝骨架 · 蒙太奇与空镜",
     frames: SNOW_WHITE_V3_FRAMES,
     component: SnowWhiteV3Film,
+  },
+  SnowWhiteV3Act2: {
+    projectId: "grimm",
+    title: "白雪公主 · 乌木与琉璃（v3 第二幕与终章：木屋/毒果/水晶棺/婚宴）",
+    label: "v3 第二幕与终章（17 镜）",
+    subtitle: "七矮人木屋 · 红白毒苹果 · 山巅水晶棺 · 32 人阳光婚宴大场面",
+    frames: SNOW_WHITE_V3_ACT2_FRAMES,
+    component: SnowWhiteV3Act2Film,
   },
   HuobaoAiEp01: {
     projectId: "huobao_ai",

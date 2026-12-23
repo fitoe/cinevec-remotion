@@ -14,10 +14,19 @@ import { FullBodyRigDemo, FULLBODY_RIG_DEMO_FRAMES } from "./cinema-lab/FullBody
 import { CinemaStorytellingDemo, STORYTELLING_DEMO_FRAMES } from "./cinema-lab/CinemaStorytellingDemo";
 import { SnowWhiteV3Film, SNOW_WHITE_V3_FRAMES } from "./snow-white-v3/SnowWhiteV3Film";
 import { TurnaroundSheetDemo, TURNAROUND_FRAMES } from "./cinema-lab/TurnaroundSheetDemo";
+import { SnowWhiteV3Act2Film, SNOW_WHITE_V3_ACT2_FRAMES } from "./snow-white-v3/SnowWhiteV3Act2Film";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SnowWhiteV3Act2"
+        component={SnowWhiteV3Act2Film}
+        durationInFrames={SNOW_WHITE_V3_ACT2_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="TurnaroundSheet"
         component={TurnaroundSheetDemo}
