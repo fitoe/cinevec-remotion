@@ -15,10 +15,19 @@ import { CinemaStorytellingDemo, STORYTELLING_DEMO_FRAMES } from "./cinema-lab/C
 import { SnowWhiteV3Film, SNOW_WHITE_V3_FRAMES } from "./snow-white-v3/SnowWhiteV3Film";
 import { TurnaroundSheetDemo, TURNAROUND_FRAMES } from "./cinema-lab/TurnaroundSheetDemo";
 import { SnowWhiteV3Act2Film, SNOW_WHITE_V3_ACT2_FRAMES } from "./snow-white-v3/SnowWhiteV3Act2Film";
+import { SnowWhiteV4Film, SNOW_WHITE_V4_FRAMES } from "./snow-white-v4/SnowWhiteV4Film";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SnowWhiteV4"
+        component={SnowWhiteV4Film}
+        durationInFrames={SNOW_WHITE_V4_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="SnowWhiteV3Act2"
         component={SnowWhiteV3Act2Film}

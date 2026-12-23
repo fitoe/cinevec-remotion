@@ -16,8 +16,10 @@ import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "../cinema-lab/CinemaLabO
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "../cinema-lab/CinemaLabHD2DStage";
 import { SnowWhiteV3Film, SNOW_WHITE_V3_FRAMES } from "../snow-white-v3/SnowWhiteV3Film";
 import { SnowWhiteV3Act2Film, SNOW_WHITE_V3_ACT2_FRAMES } from "../snow-white-v3/SnowWhiteV3Act2Film";
+import { SnowWhiteV4Film, SNOW_WHITE_V4_FRAMES } from "../snow-white-v4/SnowWhiteV4Film";
 
 type EpisodeId =
+  | "SnowWhiteV4"
   | "SnowWhiteV3"
   | "SnowWhiteV3Act2"
   | "HuobaoAiEp01"
@@ -61,7 +63,7 @@ const PROJECTS: Array<{ id: ProjectId; name: string; episodes: EpisodeId[] }> = 
   {
     id: "grimm",
     name: "白雪公主 · 乌木与琉璃",
-    episodes: ["SnowWhiteV3", "SnowWhiteV3Act2", "GrimmFullEp01", "GrimmPrologue", "GrimmChapter1"],
+    episodes: ["SnowWhiteV4", "SnowWhiteV3", "SnowWhiteV3Act2", "GrimmFullEp01", "GrimmPrologue", "GrimmChapter1"],
   },
   {
     id: "lab",
@@ -71,6 +73,14 @@ const PROJECTS: Array<{ id: ProjectId; name: string; episodes: EpisodeId[] }> = 
 ];
 
 const EPISODES: Record<EpisodeId, EpisodeMeta> = {
+  SnowWhiteV4: {
+    projectId: "grimm",
+    title: "白雪公主 · 乌木与琉璃（v4 完整院线版）",
+    label: "v4 完整院线版（38 镜 · v2.3 全栈）",
+    subtitle: "片头片名卡 · 9 套色彩脚本 · 自动口型/走位 · 4 视图渐细骨架 · 片尾字幕",
+    frames: SNOW_WHITE_V4_FRAMES,
+    component: SnowWhiteV4Film,
+  },
   SnowWhiteV3: {
     projectId: "grimm",
     title: "白雪公主 · 乌木与琉璃（v3 第一幕：序幕与密林）",
