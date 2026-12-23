@@ -76,8 +76,8 @@ const EPISODES: Record<EpisodeId, EpisodeMeta> = {
   SnowWhiteV4: {
     projectId: "grimm",
     title: "白雪公主 · 乌木与琉璃（v4 完整院线版）",
-    label: "v4 完整院线版（38 镜 · v9.0 电影全栈）",
-    subtitle: "多画幅实时预览 · 8 角色原型库 · 剧情张力曲线 · 多口型音素 · 绘本材质 · OTS 过肩",
+    label: "v4 完整院线版（38 镜 · v10.0 全栈发布版）",
+    subtitle: "剧本解析管线 · 多画幅实时预览 · 8 角色原型库 · 多口型音素 · 绘本材质 · OTS 过肩",
     frames: SNOW_WHITE_V4_FRAMES,
     component: SnowWhiteV4Film,
   },
@@ -230,11 +230,23 @@ const DirectorApp: React.FC = () => {
 
   useEffect(() => {
     const onGlobalUp = () => stopHoldBoost();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === "1") setBaseRate(1);
+      else if (e.key === "2") setBaseRate(2);
+      else if (e.key === "3") setBaseRate(3);
+      else if (e.key === "4") setBaseRate(4);
+      else if (e.key === "a" || e.key === "A") {
+        setAspectMode((prev) => (prev === "16:9" ? "9:16" : prev === "9:16" ? "4:5" : prev === "4:5" ? "1:1" : "16:9"));
+      }
+    };
     window.addEventListener("pointerup", onGlobalUp);
     window.addEventListener("blur", onGlobalUp);
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("pointerup", onGlobalUp);
       window.removeEventListener("blur", onGlobalUp);
+      window.removeEventListener("keydown", onKeyDown);
       if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
     };
   }, []);
@@ -620,7 +632,7 @@ const DirectorApp: React.FC = () => {
           })}
         </div>
         <div style={{ fontSize: 12, color: "#7f879e" }}>
-          提示：按住播放器右侧区域可临时切换为 <span style={{ color: "#7DD3FC" }}>{baseRate >= 3 ? 4 : 3}×</span> 快进，松开恢复
+          快捷键：<span style={{ color: "#7DD3FC" }}>1-4</span> 倍速 · <span style={{ color: "#f4c96b" }}>A</span> 切换画幅 · 按住右侧临时快进
         </div>
       </div>
 
