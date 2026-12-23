@@ -323,11 +323,13 @@ export const V2Bicycles1987Layer: React.FC<{ t: number; count?: number }> = ({ t
       const dir = i % 2 === 0 ? 1 : -1;
       const laneY = 538 + (i % 3) * 19;
       const speed = 64 + (i % 4) * 16;
-      const rawX = (i * 195 + t * speed * dir) % 1560;
-      const x = dir === 1 ? ((rawX + 1560) % 1560) - 140 : 1420 - ((rawX + 1560) % 1560);
+      // 物理不变量：pos 随时间严格单调递增，避免 dir=-1 时双重取负导致倒车；
+      // 且车轮角位移由线位移 pos / radius(16) 直接推导，保证零打滑！
+      const pos = (i * 195 + t * speed) % 1560;
+      const x = dir === 1 ? pos - 140 : 1420 - pos;
       const scale = 0.72 + (i % 3) * 0.11;
       const jacket = i % 3 === 0 ? "#3E5266" : i % 3 === 1 ? "#53644B" : "#6B4F3B";
-      const wheelRot = (t * 240) % 360;
+      const wheelRot = ((pos / 16) * (180 / Math.PI)) % 360;
       return (
         <g key={i} transform={`translate(${x.toFixed(1)}, ${laneY}) scale(${dir * scale}, ${scale})`} opacity={0.9}>
           <ellipse cx={0} cy={18} rx={38} ry={6} fill="#0E1218" opacity={0.32} />

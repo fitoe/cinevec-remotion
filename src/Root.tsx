@@ -7,6 +7,7 @@ import { AssetBible, ASSET_BIBLE_FRAMES } from "./AssetBible";
 import { ChapterPlayer } from "./engine/ChapterPlayer";
 import { RebirthV2Ep01Film, REBIRTH_V2_EP01_FRAMES } from "./rebirth_v2/RebirthV2Ep01Film";
 import { Rebirth3DEp01Film, REBIRTH_3D_EP01_FRAMES } from "./rebirth_3d/Rebirth3DEp01Film";
+import { HuobaoAiEp01Film, HUOBAO_AI_EP01_FRAMES } from "./huobao_ep01/HuobaoAiEp01Film";
 import { RiveActorPoCDemo, RIVE_POC_FRAMES } from "./cinema-lab/RiveActorPoCDemo";
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "./cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "./cinema-lab/CinemaLabHD2DStage";
@@ -52,6 +53,14 @@ export const RemotionRoot: React.FC = () => {
         id="RivePoCDemo"
         component={RiveActorPoCDemo}
         durationInFrames={RIVE_POC_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="HuobaoAiEp01"
+        component={HuobaoAiEp01Film}
+        durationInFrames={HUOBAO_AI_EP01_FRAMES}
         fps={24}
         width={1280}
         height={720}

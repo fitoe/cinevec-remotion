@@ -78,19 +78,9 @@ export const ParameterizedHalfBodyRig: React.FC<ParameterizedHalfBodyRigProps> =
   const blinkPhase = (t + seed * 0.67) % 3.8;
   const isBlinking = blinkPhase > 3.66;
 
-  // Calm grounded arm posture (strictly obeys [NO-WAVY-ARM])
-  const leftArmRot =
-    pose === "awkward_freeze"
-      ? 3
-      : speaking || pose === "talk"
-        ? 4 + Math.sin(t * 1.1) * 1.2
-        : 3;
-  const rightArmRot =
-    pose === "awkward_freeze"
-      ? -3
-      : speaking || pose === "talk"
-        ? -6 + Math.sin(t * 1.4) * 2.0
-        : -3;
+  // Calm grounded arm posture (zero continuous sine-wave arm swinging)
+  const leftArmRot = 3;
+  const rightArmRot = -3;
 
   const dir = flipX ? -1 : 1;
   const worried = activeMood === "worried" || activeMood === "shock";
@@ -107,18 +97,18 @@ export const ParameterizedHalfBodyRig: React.FC<ParameterizedHalfBodyRigProps> =
         {/* 1. LEFT ARM (Seamless two-pass stroke-under-fill — ZERO elbow seam!) */}
         <g data-limb="arm_left">
           {pose === "three_fingers" ? (
-            <g transform={`translate(-50, -142) rotate(${10 + Math.sin(t * 2.4) * 2.2})`}>
+            <g transform={`translate(-50, -142) rotate(10)`}>
               {/* Pass 1: Continuous outer ink silhouette */}
               <path d="M -9 -2 C -14 18 -13 38 -11 54 L 10 54 C 12 36 12 16 10 -2 Z" fill={ink} stroke={ink} strokeWidth={4.8} />
               <circle cx={-1} cy={50} r={10.5} fill={ink} stroke={ink} strokeWidth={4.4} />
-              <g transform={`translate(-2, 48) rotate(${158 + Math.sin(t * 2.4) * 2.2})`}>
+              <g transform={`translate(-2, 48) rotate(158)`}>
                 <path d="M -10 -4 C -11 16 -9 34 -8 48 L 8 48 C 10 34 10 16 10 -4 Z" fill={ink} stroke={ink} strokeWidth={4.8} />
               </g>
               {/* Pass 2: Seamless interior fill (zero elbow cut line!) */}
               <path d="M -9 -2 C -14 18 -13 38 -11 54 L 10 54 C 12 36 12 16 10 -2 Z" fill={skin.coatColor} />
               <circle cx={-1} cy={50} r={10.5} fill={skin.coatColor} />
               <path d="M -11 2 L -2 2 L -3 52 L -11 52 Z" fill={skin.coatShade} opacity={0.38} />
-              <g transform={`translate(-2, 48) rotate(${158 + Math.sin(t * 2.4) * 2.2})`}>
+              <g transform={`translate(-2, 48) rotate(158)`}>
                 <path d="M -10 -4 C -11 16 -9 34 -8 48 L 8 48 C 10 34 10 16 10 -4 Z" fill={skin.coatColor} />
                 <path d="M -7 48 C -10 54 -8 60 0 60 C 8 60 10 54 7 48 Z" fill={skinBase} stroke={ink} strokeWidth={2.1} />
                 <line x1={-5} y1={58} x2={-8} y2={74} stroke={ink} strokeWidth={3.4} />
@@ -131,14 +121,14 @@ export const ParameterizedHalfBodyRig: React.FC<ParameterizedHalfBodyRigProps> =
               {/* Pass 1: Continuous outer ink silhouette */}
               <path d="M -11 -4 C -16 20 -15 48 -11 70 L 10 70 C 12 46 12 20 9 -4 Z" fill={ink} stroke={ink} strokeWidth={4.8} />
               <circle cx={-1} cy={68} r={10} fill={ink} stroke={ink} strokeWidth={4.4} />
-              <g transform={`translate(-1, 68) rotate(${speaking ? -6 + Math.sin(t * 1.1) * 0.8 : -4})`}>
+              <g transform={`translate(-1, 68) rotate(-4)`}>
                 <path d="M -10 -2 C -11 22 -9 44 -7 62 L 7 62 C 9 44 10 22 10 -2 Z" fill={ink} stroke={ink} strokeWidth={4.6} />
               </g>
               {/* Pass 2: Seamless interior fill */}
               <path d="M -11 -4 C -16 20 -15 48 -11 70 L 10 70 C 12 46 12 20 9 -4 Z" fill={skin.coatColor} />
               <circle cx={-1} cy={68} r={10} fill={skin.coatColor} />
               <path d="M -13 4 C -14 26 -13 48 -11 70 L -2 70 C -3 46 -3 24 -2 4 Z" fill={skin.coatShade} opacity={0.38} />
-              <g transform={`translate(-1, 68) rotate(${speaking ? -6 + Math.sin(t * 1.1) * 0.8 : -4})`}>
+              <g transform={`translate(-1, 68) rotate(-4)`}>
                 <path d="M -10 -2 C -11 22 -9 44 -7 62 L 7 62 C 9 44 10 22 10 -2 Z" fill={skin.coatColor} />
                 <path d="M -10 2 C -10 22 -9 42 -7 60 L -2 60 C -3 42 -3 22 -3 2 Z" fill={skin.coatShade} opacity={0.35} />
                 <path d="M -8 58 L 8 58 L 7 64 L -7 64 Z" fill={skin.collarColor} stroke={ink} strokeWidth={1.6} />
@@ -180,14 +170,14 @@ export const ParameterizedHalfBodyRig: React.FC<ParameterizedHalfBodyRigProps> =
               {/* Pass 1: Continuous outer ink silhouette */}
               <path d="M -9 -4 C -12 20 -12 46 -10 70 L 11 70 C 15 48 16 20 11 -4 Z" fill={ink} stroke={ink} strokeWidth={4.8} />
               <circle cx={1} cy={68} r={10} fill={ink} stroke={ink} strokeWidth={4.4} />
-              <g transform={`translate(1, 68) rotate(${speaking ? 14 + Math.sin(t * 1.4) * 1.5 : 4})`}>
+              <g transform={`translate(1, 68) rotate(4)`}>
                 <path d="M -10 -2 C -10 22 -9 44 -7 62 L 7 62 C 9 44 11 22 10 -2 Z" fill={ink} stroke={ink} strokeWidth={4.6} />
               </g>
               {/* Pass 2: Seamless interior fill */}
               <path d="M -9 -4 C -12 20 -12 46 -10 70 L 11 70 C 15 48 16 20 11 -4 Z" fill={skin.coatColor} />
               <circle cx={1} cy={68} r={10} fill={skin.coatColor} />
               <path d="M 5 4 C 8 26 9 48 9 70 L 11 70 C 13 48 14 26 10 4 Z" fill="#FFFFFF" opacity={0.14} />
-              <g transform={`translate(1, 68) rotate(${speaking ? 14 + Math.sin(t * 1.4) * 1.5 : 4})`}>
+              <g transform={`translate(1, 68) rotate(4)`}>
                 <path d="M -10 -2 C -10 22 -9 44 -7 62 L 7 62 C 9 44 11 22 10 -2 Z" fill={skin.coatColor} />
                 <path d="M -7 58 L 7 58 L 7 64 L -7 64 Z" fill={skin.collarColor} stroke={ink} strokeWidth={1.6} />
                 {/* Sculpted hand with thumb & tapered fingers */}

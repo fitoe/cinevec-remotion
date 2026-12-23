@@ -7,6 +7,11 @@
 import path from "node:path";
 
 export const PROJECT_REGISTRY = {
+  HuobaoAiEp01: {
+    slug: "huobao-ai-ep01",
+    title: "重生之回到40年前做医美 · 火宝AI分镜 × 纯矢量",
+    vfScript: "scripts/export-rebirth-v2-ep01-vf.mjs",
+  },
   RebirthV2Ep01: {
     slug: "rebirth-v2-ep01",
     title: "重生之回到40年前做医美（V2）· 第一集完整版",

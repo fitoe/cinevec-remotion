@@ -11,10 +11,12 @@ import {
 } from "../FullEpisodeFilm";
 import { RebirthV2Ep01Film, REBIRTH_V2_EP01_FRAMES } from "../rebirth_v2/RebirthV2Ep01Film";
 import { Rebirth3DEp01Film, REBIRTH_3D_EP01_FRAMES } from "../rebirth_3d/Rebirth3DEp01Film";
+import { HuobaoAiEp01Film, HUOBAO_AI_EP01_FRAMES } from "../huobao_ep01/HuobaoAiEp01Film";
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "../cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "../cinema-lab/CinemaLabHD2DStage";
 
 type EpisodeId =
+  | "HuobaoAiEp01"
   | "Rebirth3DEp01"
   | "RebirthV2Ep01"
   | "GrimmFullEp01"
@@ -22,7 +24,7 @@ type EpisodeId =
   | "GrimmChapter1"
   | "CinemaLabOptics"
   | "CinemaLabHD2D";
-type ProjectId = "rebirth_3d" | "rebirth_v2" | "grimm" | "lab";
+type ProjectId = "huobao_ai" | "rebirth_3d" | "rebirth_v2" | "grimm" | "lab";
 type ExportFmt = "html" | "vf" | "mp4" | "webm" | "gif" | "swf";
 
 const Chapter1Wrapper: React.FC = () => <ChapterPlayer timeline={ch01Timeline} />;
@@ -37,6 +39,11 @@ interface EpisodeMeta {
 }
 
 const PROJECTS: Array<{ id: ProjectId; name: string; episodes: EpisodeId[] }> = [
+  {
+    id: "huobao_ai",
+    name: "重生之回到40年前做医美（火宝AI分镜 × 纯矢量）",
+    episodes: ["HuobaoAiEp01"],
+  },
   {
     id: "rebirth_3d",
     name: "重生之回到40年前做医美（3D 电影版 · Cine3D）",
@@ -60,6 +67,14 @@ const PROJECTS: Array<{ id: ProjectId; name: string; episodes: EpisodeId[] }> = 
 ];
 
 const EPISODES: Record<EpisodeId, EpisodeMeta> = {
+  HuobaoAiEp01: {
+    projectId: "huobao_ai",
+    title: "重生之回到40年前做医美 · 火宝AI分镜 × 纯矢量",
+    label: "火宝AI 第一集（21 镜）",
+    subtitle: "Huobao Mastra + DeepSeek-V4.1-Flash 分镜（0-3s/3-6s/6-9s 三段蒙太奇）× CineVec 纯矢量资产",
+    frames: HUOBAO_AI_EP01_FRAMES,
+    component: HuobaoAiEp01Film,
+  },
   Rebirth3DEp01: {
     projectId: "rebirth_3d",
     title: "重生之回到40年前做医美（3D 电影版）· 第一集完整版",

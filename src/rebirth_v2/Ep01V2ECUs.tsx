@@ -81,16 +81,68 @@ export const V2EcuPocketWatch: React.FC<{ t: number; years?: boolean }> = ({ t, 
   );
 };
 
-export const V2EcuWechat2026: React.FC = () => (
-  <g>
-    <rect x={0} y={0} width={1280} height={720} fill="#0D192B" />
-    <rect x={440} y={76} width={400} height={568} rx={28} fill="#1E293B" stroke={INK} strokeWidth={5} />
-    <rect x={464} y={120} width={352} height={476} rx={12} fill="#F1F5F9" stroke={INK} strokeWidth={3} />
-    <rect x={486} y={208} width={286} height={68} rx={10} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={2} />
-    <rect x={486} y={308} width={296} height={68} rx={10} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={2} />
-    <rect x={486} y={408} width={306} height={68} rx={10} fill="#FFFFFF" stroke="#CBD5E1" strokeWidth={2} />
-  </g>
-);
+export const V2EcuWechat2026: React.FC<{ t?: number }> = ({ t = 10 }) => {
+  const msgs = [
+    { avatar: "#3B82F6", name: "老陈", text: "今年医美太难做了", w: 236, y: 204, delay: 0.05 },
+    { avatar: "#10B981", name: "林姐", text: "客户一个比一个精", w: 244, y: 298, delay: 0.55 },
+    { avatar: "#F59E0B", name: "周总", text: "早十年入行早自由了", w: 254, y: 392, delay: 1.05 },
+  ];
+  return (
+    <g>
+      <rect x={0} y={0} width={1280} height={720} fill="#0B1524" />
+      {/* Soft ambient phone glow */}
+      <ellipse cx={640} cy={360} rx={360} ry={290} fill="#38BDF8" opacity={0.1} />
+      {/* Phone chassis */}
+      <rect x={440} y={66} width={400} height={588} rx={32} fill="#1E293B" stroke={INK} strokeWidth={5} />
+      <rect x={585} y={80} width={110} height={14} rx={7} fill="#0F172A" />
+      {/* Screen */}
+      <rect x={464} y={108} width={352} height={496} rx={12} fill="#EDEDED" stroke={INK} strokeWidth={3} />
+      {/* Top WeChat bar */}
+      <rect x={464} y={108} width={352} height={58} rx={12} fill="#E2E5E9" />
+      <rect x={464} y={146} width={352} height={20} fill="#E2E5E9" />
+      <text x={486} y={144} fill="#111827" fontSize={18} fontWeight={700}>‹</text>
+      <text x={640} y={143} textAnchor="middle" fill="#111827" fontSize={17} fontWeight={700}>
+        医美老友群 (128)
+      </text>
+      <text x={792} y={143} textAnchor="middle" fill="#475569" fontSize={18}>···</text>
+      {/* Time pill */}
+      <rect x={604} y={176} width={72} height={20} rx={10} fill="#CBD5E1" opacity={0.75} />
+      <text x={640} y={190} textAnchor="middle" fill="#475569" fontSize={11} fontWeight={600}>
+        23:28
+      </text>
+      {/* Real animated chat bubbles */}
+      {msgs.map((m, i) => {
+        const p = Math.max(0, Math.min(1, (t - m.delay) / 0.32));
+        const dy = (1 - p) * 14;
+        return (
+          <g key={i} opacity={p} transform={`translate(0, ${dy.toFixed(1)})`}>
+            <rect x={482} y={m.y} width={38} height={38} rx={7} fill={m.avatar} />
+            <text x={501} y={m.y + 25} textAnchor="middle" fill="#FFFFFF" fontSize={16} fontWeight={700}>
+              {m.name[0]}
+            </text>
+            <text x={532} y={m.y + 10} fill="#64748B" fontSize={11} fontWeight={600}>
+              {m.name}
+            </text>
+            <rect x={530} y={m.y + 16} width={m.w} height={46} rx={9} fill="#FFFFFF" stroke="#D1D5DB" strokeWidth={1.5} />
+            <polygon points={`530,${m.y + 28} 522,${m.y + 34} 530,${m.y + 40}`} fill="#FFFFFF" />
+            <text x={546} y={m.y + 45} fill="#111827" fontSize={17} fontWeight={600}>
+              {m.text}
+            </text>
+          </g>
+        );
+      })}
+      {/* Bottom input bar */}
+      <rect x={464} y={548} width={352} height={56} rx={12} fill="#F7F7F7" />
+      <rect x={464} y={548} width={352} height={14} fill="#F7F7F7" />
+      <line x1={464} y1={548} x2={816} y2={548} stroke="#D1D5DB" strokeWidth={1.5} />
+      <rect x={510} y={559} width={250} height={34} rx={6} fill="#FFFFFF" stroke="#E2E8F0" strokeWidth={1.5} />
+      <circle cx={487} cy={576} r={11} fill="none" stroke="#475569" strokeWidth={2} />
+      <circle cx={788} cy={576} r={11} fill="none" stroke="#475569" strokeWidth={2} />
+      {/* Home indicator */}
+      <rect x={582} y={622} width={116} height={5} rx={3} fill="#64748B" opacity={0.7} />
+    </g>
+  );
+};
 
 export const V2EcuBrokenPencilChart: React.FC<{ t: number }> = ({ t }) => (
   <g>
