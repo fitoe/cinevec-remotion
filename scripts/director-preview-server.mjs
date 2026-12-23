@@ -30,6 +30,8 @@ const esbuildPkg = path.join(ROOT, "node_modules", "esbuild", "lib", "main.js");
 const { build } = await import(pathToFileURL(esbuildPkg).href);
 const bundlePath = path.join(DIST_DIR, "director-app.js");
 
+let BUILD_VERSION = Date.now();
+
 async function buildUiBundle() {
   const t0 = Date.now();
   await build({
@@ -43,7 +45,8 @@ async function buildUiBundle() {
     define: { "process.env.NODE_ENV": '"production"' },
     minify: true,
   });
-  console.log(`[DirectorPreview] Built clean cinema UI bundle in ${Date.now() - t0}ms`);
+  BUILD_VERSION = Date.now();
+  console.log(`[DirectorPreview] Built clean cinema UI bundle (v=${BUILD_VERSION}) in ${Date.now() - t0}ms`);
 }
 
 await buildUiBundle();
@@ -83,7 +86,7 @@ window.__INLINE_AUDIO__=${inlineAudioJson || "{}"};
 </head>
 <body>
   <div id="root"></div>
-  ${standalone ? `<script>${inlineScript}</script>` : `<script src="./director-app.js"></script>`}
+  ${standalone ? `<script>${inlineScript}</script>` : `<script src="./director-app.js?v=${BUILD_VERSION}"></script>`}
 </body>
 </html>`;
 
@@ -99,6 +102,9 @@ const MIME = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".vf": "application/octet-stream",
+  ".glb": "model/gltf-binary",
+  ".vrm": "model/gltf-binary",
+  ".wasm": "application/wasm",
 };
 
 function spawnTrackedJob(cmd, args, onLine) {
@@ -331,14 +337,19 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Serve Main UI
+  // Serve Main UI (strict no-store so browser NEVER plays a stale cached bundle)
+  const NO_CACHE = {
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+    Pragma: "no-cache",
+    Expires: "0",
+  };
   if (pathname === "/" || pathname === "/index.html") {
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", ...NO_CACHE });
     res.end(INDEX_HTML(false));
     return;
   }
   if (pathname === "/director-app.js") {
-    res.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8" });
+    res.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", ...NO_CACHE });
     fs.createReadStream(bundlePath).pipe(res);
     return;
   }

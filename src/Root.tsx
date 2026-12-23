@@ -5,9 +5,9 @@ import { PrologueFilm, PROLOGUE_DURATION_FRAMES } from "./PrologueFilm";
 import { FullEpisodeFilm, FULL_EP01_DURATION_FRAMES, ch01Timeline, CH01_DURATION_FRAMES } from "./FullEpisodeFilm";
 import { AssetBible, ASSET_BIBLE_FRAMES } from "./AssetBible";
 import { ChapterPlayer } from "./engine/ChapterPlayer";
-import { RebirthPilotFilm, REBIRTH_PILOT_FRAMES } from "./rebirth/RebirthPilotFilm";
-import { RebirthPilotAssetBible, REBIRTH_ASSET_BIBLE_FRAMES } from "./rebirth/RebirthPilotAssetBible";
-import { RebirthEp01Film, REBIRTH_EP01_FRAMES } from "./rebirth/ep01/RebirthEp01Film";
+import { RebirthV2Ep01Film, REBIRTH_V2_EP01_FRAMES } from "./rebirth_v2/RebirthV2Ep01Film";
+import { Rebirth3DEp01Film, REBIRTH_3D_EP01_FRAMES } from "./rebirth_3d/Rebirth3DEp01Film";
+import { RiveActorPoCDemo, RIVE_POC_FRAMES } from "./cinema-lab/RiveActorPoCDemo";
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "./cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "./cinema-lab/CinemaLabHD2DStage";
 import { FullBodyRigDemo, FULLBODY_RIG_DEMO_FRAMES } from "./cinema-lab/FullBodyRigDemo";
@@ -49,25 +49,25 @@ export const RemotionRoot: React.FC = () => {
         height={720}
       />
       <Composition
-        id="RebirthEp01"
-        component={RebirthEp01Film}
-        durationInFrames={REBIRTH_EP01_FRAMES}
+        id="RivePoCDemo"
+        component={RiveActorPoCDemo}
+        durationInFrames={RIVE_POC_FRAMES}
         fps={24}
         width={1280}
         height={720}
       />
       <Composition
-        id="RebirthPilot"
-        component={RebirthPilotFilm}
-        durationInFrames={REBIRTH_PILOT_FRAMES}
+        id="Rebirth3DEp01"
+        component={Rebirth3DEp01Film}
+        durationInFrames={REBIRTH_3D_EP01_FRAMES}
         fps={24}
         width={1280}
         height={720}
       />
       <Composition
-        id="RebirthPilotAssetBible"
-        component={RebirthPilotAssetBible}
-        durationInFrames={REBIRTH_ASSET_BIBLE_FRAMES}
+        id="RebirthV2Ep01"
+        component={RebirthV2Ep01Film}
+        durationInFrames={REBIRTH_V2_EP01_FRAMES}
         fps={24}
         width={1280}
         height={720}

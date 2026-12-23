@@ -1,0 +1,53 @@
+{
+  "engine": "Blender 5.4 Cycles Path Tracing (Random Walk SSS + AgX + OIDN)",
+  "samples": 28,
+  "resolution": "1280x720",
+  "updatedAt": "2026-12-22T14:26:06.025Z",
+  "keyframes": [
+    {
+      "shot": "照片级单帧 1080p 特写",
+      "frame": 1,
+      "url": "/cycles_preview/photoreal_hero_1080p.jpg"
+    },
+    {
+      "shot": "s01",
+      "frame": 110,
+      "url": "/cycles_preview/keyframes/kf_01_2009_clinic_akun.jpg"
+    },
+    {
+      "shot": "s02",
+      "frame": 322,
+      "url": "/cycles_preview/keyframes/kf_02_2009_clinic_finance.jpg"
+    },
+    {
+      "shot": "s03",
+      "frame": 608,
+      "url": "/cycles_preview/keyframes/kf_03_2026_ceo_office.jpg"
+    },
+    {
+      "shot": "s11",
+      "frame": 2148,
+      "url": "/cycles_preview/keyframes/kf_04_1987_street_barber.jpg"
+    },
+    {
+      "shot": "s12",
+      "frame": 2606,
+      "url": "/cycles_preview/keyframes/kf_05_1987_hospital_doctor.jpg"
+    },
+    {
+      "shot": "s14",
+      "frame": 3160,
+      "url": "/cycles_preview/keyframes/kf_06_1987_rental_night.jpg"
+    },
+    {
+      "shot": "s18",
+      "frame": 3811,
+      "url": "/cycles_preview/keyframes/kf_07_1994_home_dinner.jpg"
+    },
+    {
+      "shot": "s20",
+      "frame": 4573,
+      "url": "/cycles_preview/keyframes/kf_08_1994_teahouse_investor.jpg"
+    }
+  ]
+}

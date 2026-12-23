@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Player } from "@remotion/player";
+import { Player, PlayerRef } from "@remotion/player";
 import { PrologueFilm, PROLOGUE_DURATION_FRAMES } from "../PrologueFilm";
 import { ChapterPlayer } from "../engine/ChapterPlayer";
 import {
@@ -9,91 +9,124 @@ import {
   ch01Timeline,
   CH01_DURATION_FRAMES,
 } from "../FullEpisodeFilm";
-import { RebirthPilotFilm, REBIRTH_PILOT_FRAMES } from "../rebirth/RebirthPilotFilm";
-import { RebirthPilotAssetBible, REBIRTH_ASSET_BIBLE_FRAMES } from "../rebirth/RebirthPilotAssetBible";
-import { RebirthEp01Film, REBIRTH_EP01_FRAMES } from "../rebirth/ep01/RebirthEp01Film";
+import { RebirthV2Ep01Film, REBIRTH_V2_EP01_FRAMES } from "../rebirth_v2/RebirthV2Ep01Film";
+import { Rebirth3DEp01Film, REBIRTH_3D_EP01_FRAMES } from "../rebirth_3d/Rebirth3DEp01Film";
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "../cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "../cinema-lab/CinemaLabHD2DStage";
 
 type EpisodeId =
-  | "CinemaLabOptics"
-  | "CinemaLabHD2D"
-  | "RebirthEp01"
-  | "RebirthPilot"
-  | "RebirthPilotAssetBible"
+  | "Rebirth3DEp01"
+  | "RebirthV2Ep01"
   | "GrimmFullEp01"
   | "GrimmPrologue"
-  | "GrimmChapter1";
+  | "GrimmChapter1"
+  | "CinemaLabOptics"
+  | "CinemaLabHD2D";
+type ProjectId = "rebirth_3d" | "rebirth_v2" | "grimm" | "lab";
 type ExportFmt = "html" | "vf" | "mp4" | "webm" | "gif" | "swf";
 
 const Chapter1Wrapper: React.FC = () => <ChapterPlayer timeline={ch01Timeline} />;
 
-const EPISODES: Record<
-  EpisodeId,
-  { title: string; label: string; subtitle: string; frames: number; component: React.ComponentType }
-> = {
-  CinemaLabOptics: {
-    title: "电影感实验 · 方案一（2D 光学后期 + 拉焦 + 动态模糊）",
-    label: "方案一：2D 光学后期",
-    subtitle: "真·拉焦景深 · 体积圣光 · 胶片溢散 · 35mm 颗粒 · 180° 快门模糊",
-    frames: CINEMA_LAB_FRAMES,
-    component: CinemaLabOpticsDemo,
+interface EpisodeMeta {
+  projectId: ProjectId;
+  title: string;
+  label: string;
+  subtitle: string;
+  frames: number;
+  component: React.ComponentType;
+}
+
+const PROJECTS: Array<{ id: ProjectId; name: string; episodes: EpisodeId[] }> = [
+  {
+    id: "rebirth_3d",
+    name: "重生之回到40年前做医美（3D 电影版 · Cine3D）",
+    episodes: ["Rebirth3DEp01"],
   },
-  CinemaLabHD2D: {
-    title: "电影感实验 · 方案二（Three.js HD-2D 实时 3D 光影舞台）",
-    label: "方案二：HD-2D 3D 光影",
-    subtitle: "真 3D 透视环绕运镜 · 实时点光源与体积雾 · 反射黑曜石地板",
-    frames: CINEMA_LAB_HD2D_FRAMES,
-    component: CinemaLabHD2DStage,
+  {
+    id: "rebirth_v2",
+    name: "重生之回到40年前做医美（2D 纯矢量 V2）",
+    episodes: ["RebirthV2Ep01"],
   },
-  RebirthEp01: {
-    title: "重生之回到40年前做医美 · 第一集",
-    label: "第一集完整版（2009/2026/1987/1994）",
-    subtitle: "25 镜音频先行 · 5 音素口型 · 2-Bone IK 骨骼 · 2.39:1",
-    frames: REBIRTH_EP01_FRAMES,
-    component: RebirthEp01Film,
+  {
+    id: "grimm",
+    name: "白雪公主 · 乌木与琉璃",
+    episodes: ["GrimmFullEp01", "GrimmPrologue", "GrimmChapter1"],
   },
-  RebirthPilot: {
-    title: "重生之回到40年前做医美 · 试拍定调版",
-    label: "医美试拍定调（序幕+三镜）",
-    subtitle: "硬朗漫画线稿 × 年代单色情绪光 · 2.39:1 · 24fps 音频先行",
-    frames: REBIRTH_PILOT_FRAMES,
-    component: RebirthPilotFilm,
+  {
+    id: "lab",
+    name: "引擎实验室（Demo）",
+    episodes: ["CinemaLabOptics", "CinemaLabHD2D"],
   },
-  RebirthPilotAssetBible: {
-    title: "重生之回到40年前做医美 · L4.5 美术圣经",
-    label: "医美美术圣经（AssetBible）",
-    subtitle: "阿焜跨年代锁脸骨架 · 三大年代舞台 · 四大原生矢量ECU",
-    frames: REBIRTH_ASSET_BIBLE_FRAMES,
-    component: RebirthPilotAssetBible,
+];
+
+const EPISODES: Record<EpisodeId, EpisodeMeta> = {
+  Rebirth3DEp01: {
+    projectId: "rebirth_3d",
+    title: "重生之回到40年前做医美（3D 电影版）· 第一集完整版",
+    label: "3D 第一集（镜 01–24）",
+    subtitle: "Blender 5.4 + MPFB2 + Draco 52 骨角色 · 6 轨动作 + 3 面部表情 · 42 句全对白 · 16:9",
+    frames: REBIRTH_3D_EP01_FRAMES,
+    component: Rebirth3DEp01Film,
+  },
+  RebirthV2Ep01: {
+    projectId: "rebirth_v2",
+    title: "重生之回到40年前做医美（V2）· 第一集完整版",
+    label: "第一集（镜 01–24 零删减）",
+    subtitle: "忠实原剧本 42 句全对白 · Route 3 双母版 Rig · V2 10 锁门禁 · 16:9 全画幅",
+    frames: REBIRTH_V2_EP01_FRAMES,
+    component: RebirthV2Ep01Film,
   },
   GrimmFullEp01: {
+    projectId: "grimm",
     title: "白雪公主 · 乌木与琉璃",
-    label: "白雪全片连播",
-    subtitle: "2.39:1 琉璃宽银幕 · 24fps 原画质 · 多平面视差",
+    label: "全片连播",
+    subtitle: "琉璃宽银幕 · 24fps 原画质 · 多平面视差",
     frames: FULL_EP01_DURATION_FRAMES,
     component: FullEpisodeFilm,
   },
   GrimmPrologue: {
-    title: "白雪公主 · 乌木与琉璃",
-    label: "白雪序幕",
+    projectId: "grimm",
+    title: "白雪公主 · 序幕",
+    label: "序幕",
     subtitle: "12 镜无声诗意蒙太奇 · 独立精绘微距特写",
     frames: PROLOGUE_DURATION_FRAMES,
     component: PrologueFilm,
   },
   GrimmChapter1: {
-    title: "白雪公主 · 乌木与琉璃",
-    label: "白雪第一章",
+    projectId: "grimm",
+    title: "白雪公主 · 第一章",
+    label: "第一章",
     subtitle: "22 镜正反打与意象蒙太奇 · 精确 J/L-Cut 剪辑",
     frames: CH01_DURATION_FRAMES,
     component: Chapter1Wrapper,
+  },
+  CinemaLabOptics: {
+    projectId: "lab",
+    title: "引擎实验室 · 2D 光学后期",
+    label: "2D 光学后期",
+    subtitle: "拉焦景深 · 体积圣光 · 胶片溢散 · 35mm 颗粒",
+    frames: CINEMA_LAB_FRAMES,
+    component: CinemaLabOpticsDemo,
+  },
+  CinemaLabHD2D: {
+    projectId: "lab",
+    title: "引擎实验室 · HD-2D 3D 光影",
+    label: "HD-2D 光影舞台",
+    subtitle: "3D 透视环绕运镜 · 实时点光源与体积雾 · 反射地板",
+    frames: CINEMA_LAB_HD2D_FRAMES,
+    component: CinemaLabHD2DStage,
   },
 };
 
 const DirectorApp: React.FC = () => {
   const isStandalone = Boolean((window as any).__STANDALONE_HTML5__);
-  const initEp = ((window as any).__DEFAULT_EP__ as EpisodeId) || "RebirthEp01";
+  const rawInitEp = (window as any).__DEFAULT_EP__ as EpisodeId | undefined;
+  const initEp: EpisodeId = rawInitEp && rawInitEp in EPISODES ? rawInitEp : "Rebirth3DEp01";
   const [epId, setEpId] = useState<EpisodeId>(initEp);
+  const [baseRate, setBaseRate] = useState<number>(1);
+  const [holdBoost, setHoldBoost] = useState<boolean>(false);
+  const holdTimerRef = useRef<number | null>(null);
+  const playerRef = useRef<PlayerRef | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [fmt, setFmt] = useState<ExportFmt>("html");
   const [resOpt, setResOpt] = useState<string>("orig");
@@ -102,8 +135,66 @@ const DirectorApp: React.FC = () => {
   const [progress, setProgress] = useState(0);
   const [modalMsg, setModalMsg] = useState("");
   const [lastDownload, setLastDownload] = useState<{ url: string; name: string } | null>(null);
+  const [cyclesOpen, setCyclesOpen] = useState(false);
+  const [cyclesManifest, setCyclesManifest] = useState<{
+    engine: string;
+    samples: number;
+    resolution: string;
+    keyframes: Array<{ shot: string; frame: number; url: string }>;
+  } | null>(null);
+  const [cyclesIdx, setCyclesIdx] = useState(0);
+
+  useEffect(() => {
+    fetch("/cycles_preview/manifest.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.keyframes) && d.keyframes.length > 0) setCyclesManifest(d);
+      })
+      .catch(() => {});
+  }, []);
+
+  const SPEED_OPTIONS = [1, 2, 3, 4] as const;
+  const effectiveRate = holdBoost ? (baseRate >= 3 ? 4 : 3) : baseRate;
+
+  const stopHoldBoost = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setHoldBoost(false);
+  };
+
+  const startHoldBoost = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    stopHoldBoost();
+    holdTimerRef.current = window.setTimeout(() => {
+      setHoldBoost(true);
+      if (playerRef.current && !playerRef.current.isPlaying()) {
+        playerRef.current.play();
+      }
+    }, 180);
+  };
+
+  useEffect(() => {
+    const onGlobalUp = () => stopHoldBoost();
+    window.addEventListener("pointerup", onGlobalUp);
+    window.addEventListener("blur", onGlobalUp);
+    return () => {
+      window.removeEventListener("pointerup", onGlobalUp);
+      window.removeEventListener("blur", onGlobalUp);
+      if (holdTimerRef.current !== null) window.clearTimeout(holdTimerRef.current);
+    };
+  }, []);
 
   const cur = EPISODES[epId];
+  const curProject = PROJECTS.find((p) => p.id === cur.projectId) || PROJECTS[0];
+
+  const handleProjectChange = (nextProjectId: ProjectId) => {
+    const proj = PROJECTS.find((p) => p.id === nextProjectId);
+    if (proj && proj.episodes.length > 0) {
+      setEpId(proj.episodes[0]);
+    }
+  };
 
   const triggerBrowserDownload = (url: string, name: string) => {
     const a = document.createElement("a");
@@ -175,73 +266,142 @@ const DirectorApp: React.FC = () => {
           width: "100%",
           maxWidth: 1120,
           display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 16,
-          flexWrap: "wrap",
+          flexDirection: "column",
           gap: 12,
+          marginBottom: 16,
         }}
       >
-        <div>
-          <div style={{ fontSize: 20, fontWeight: 700, letterSpacing: 1, color: "#7DD3FC" }}>
-            {cur.title}
-          </div>
-          <div style={{ fontSize: 12, color: "#9da3b8", marginTop: 3 }}>
-            {cur.subtitle} · 时长 {(cur.frames / 24).toFixed(1)}s
-          </div>
-        </div>
+        {/* Row 1: Project Selector + Episode Tabs + Export */}
+        {!isStandalone && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 12,
+              flexWrap: "wrap",
+              padding: "10px 14px",
+              borderRadius: 12,
+              background: "rgba(255,255,255,0.035)",
+              border: "1px solid rgba(255,255,255,0.09)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              {/* Project Dropdown */}
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span style={{ fontSize: 12, color: "#8e96ad", fontWeight: 500 }}>项目</span>
+                <select
+                  value={curProject.id}
+                  onChange={(e) => handleProjectChange(e.target.value as ProjectId)}
+                  style={{
+                    background: "#0d0f1a",
+                    color: "#f4f1ea",
+                    border: "1px solid rgba(125, 211, 252, 0.35)",
+                    borderRadius: 8,
+                    padding: "6px 12px",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    outline: "none",
+                  }}
+                >
+                  {PROJECTS.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-        {/* Episode Switcher + Unified Export Button */}
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-          {(Object.keys(EPISODES) as EpisodeId[]).map((id) => {
-            const active = id === epId;
-            return (
+              <div style={{ width: 1, height: 20, background: "rgba(255,255,255,0.12)" }} />
+
+              {/* Episode Tabs (Current Project Only) */}
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                {curProject.episodes.map((id) => {
+                  const active = id === epId;
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => setEpId(id)}
+                      style={{
+                        padding: "6px 14px",
+                        borderRadius: 999,
+                        border: active ? "1px solid #f4c96b" : "1px solid rgba(255,255,255,0.12)",
+                        background: active ? "rgba(244, 201, 107, 0.18)" : "transparent",
+                        color: active ? "#ffe8a3" : "#b8bfd4",
+                        fontSize: 13,
+                        cursor: "pointer",
+                        fontWeight: active ? 600 : 400,
+                      }}
+                    >
+                      {EPISODES[id].label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              {cyclesManifest && epId === "Rebirth3DEp01" && (
+                <button
+                  onClick={() => {
+                    setCyclesIdx(0);
+                    setCyclesOpen(true);
+                  }}
+                  style={{
+                    padding: "7px 14px",
+                    borderRadius: 8,
+                    border: "1px solid rgba(56, 189, 248, 0.55)",
+                    background: "rgba(56, 189, 248, 0.16)",
+                    color: "#bae6fd",
+                    fontWeight: 600,
+                    fontSize: 13,
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Cycles 路径追踪剧照 ({cyclesManifest.keyframes.length})
+                </button>
+              )}
               <button
-                key={id}
-                onClick={() => setEpId(id)}
+                onClick={() => {
+                  setModalMsg("");
+                  setProgress(0);
+                  setModalOpen(true);
+                }}
                 style={{
-                  padding: "7px 14px",
-                  borderRadius: 999,
-                  border: active ? "1px solid #f4c96b" : "1px solid rgba(255,255,255,0.14)",
-                  background: active ? "rgba(244, 201, 107, 0.18)" : "rgba(255,255,255,0.04)",
-                  color: active ? "#ffe8a3" : "#c6cad8",
+                  padding: "7px 18px",
+                  borderRadius: 8,
+                  border: "none",
+                  background: "linear-gradient(135deg, #e5b858, #c98b2c)",
+                  color: "#0c0a06",
+                  fontWeight: 700,
                   fontSize: 13,
                   cursor: "pointer",
-                  fontWeight: active ? 600 : 400,
+                  whiteSpace: "nowrap",
                 }}
               >
-                {EPISODES[id].label}
+                导出 / 下载
               </button>
-            );
-          })}
-          {!isStandalone && (
-            <button
-              onClick={() => {
-                setModalMsg("");
-                setProgress(0);
-                setModalOpen(true);
-              }}
-              style={{
-                marginLeft: 6,
-                padding: "8px 18px",
-                borderRadius: 8,
-                border: "none",
-                background: "linear-gradient(135deg, #e5b858, #c98b2c)",
-                color: "#0c0a06",
-                fontWeight: 700,
-                fontSize: 13,
-                cursor: "pointer",
-              }}
-            >
-              导出 / 下载
-            </button>
-          )}
+            </div>
+          </div>
+        )}
+
+        {/* Row 2: Active Title & Metadata */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, flexWrap: "wrap", padding: "0 2px" }}>
+          <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: 0.6, color: "#7DD3FC" }}>
+            {cur.title}
+          </div>
+          <div style={{ fontSize: 12.5, color: "#9da3b8" }}>
+            {cur.subtitle} · 时长 {(cur.frames / 24).toFixed(1)}s
+          </div>
         </div>
       </div>
 
       {/* Main Cinema Player */}
       <div
         style={{
+          position: "relative",
           width: "100%",
           maxWidth: 1120,
           aspectRatio: "16 / 9",
@@ -250,20 +410,113 @@ const DirectorApp: React.FC = () => {
           border: "1px solid rgba(244, 201, 107, 0.25)",
           boxShadow: "0 24px 70px rgba(0, 0, 0, 0.72)",
           background: "#040408",
+          userSelect: "none",
         }}
       >
         <Player
+          ref={playerRef}
           key={epId}
           component={cur.component}
           durationInFrames={cur.frames}
           compositionWidth={1280}
           compositionHeight={720}
           fps={24}
+          playbackRate={effectiveRate}
           controls
           spaceKeyToPlayOrPause
           doubleClickToFullscreen
           style={{ width: "100%", height: "100%" }}
         />
+
+        {/* Right-Side Hold-to-Fast-Play Zone (leaves bottom 56px free for timeline controls) */}
+        <div
+          title="按住右侧区域快进播放"
+          onPointerDown={startHoldBoost}
+          onPointerUp={stopHoldBoost}
+          onPointerLeave={stopHoldBoost}
+          onPointerCancel={stopHoldBoost}
+          onContextMenu={(e) => e.preventDefault()}
+          style={{
+            position: "absolute",
+            top: 0,
+            right: 0,
+            bottom: 56,
+            width: "28%",
+            zIndex: 10,
+            cursor: holdBoost ? "ew-resize" : "pointer",
+            background: holdBoost ? "linear-gradient(270deg, rgba(125,211,252,0.18), transparent)" : "transparent",
+            transition: "background 0.15s ease",
+            touchAction: "none",
+          }}
+        />
+
+        {/* Active Speed Boost Indicator Pill */}
+        {holdBoost && (
+          <div
+            style={{
+              position: "absolute",
+              top: 18,
+              left: "50%",
+              transform: "translateX(-50%)",
+              zIndex: 20,
+              padding: "6px 16px",
+              borderRadius: 999,
+              background: "rgba(7, 10, 20, 0.82)",
+              border: "1px solid rgba(125, 211, 252, 0.5)",
+              color: "#7DD3FC",
+              fontSize: 13.5,
+              fontWeight: 700,
+              letterSpacing: 0.5,
+              pointerEvents: "none",
+              boxShadow: "0 6px 24px rgba(0,0,0,0.45)",
+            }}
+          >
+            {effectiveRate}× 快速播放中 · 松开恢复 {baseRate}×
+          </div>
+        )}
+      </div>
+
+      {/* Speed Selector Bar */}
+      <div
+        style={{
+          width: "100%",
+          maxWidth: 1120,
+          marginTop: 12,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 12,
+          flexWrap: "wrap",
+          padding: "0 4px",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={{ fontSize: 12.5, color: "#8e96ad" }}>倍速</span>
+          {SPEED_OPTIONS.map((rate) => {
+            const active = baseRate === rate;
+            return (
+              <button
+                key={rate}
+                onClick={() => setBaseRate(rate)}
+                style={{
+                  padding: "5px 13px",
+                  borderRadius: 999,
+                  border: active ? "1px solid #7DD3FC" : "1px solid rgba(255,255,255,0.14)",
+                  background: active ? "rgba(125, 211, 252, 0.2)" : "rgba(255,255,255,0.04)",
+                  color: active ? "#E0F2FE" : "#b8bfd4",
+                  fontSize: 12.5,
+                  fontWeight: active ? 700 : 500,
+                  cursor: "pointer",
+                }}
+              >
+                {rate}×
+              </button>
+            );
+          })}
+        </div>
+        <div style={{ fontSize: 12, color: "#7f879e" }}>
+          提示：按住播放器右侧区域可临时切换为 <span style={{ color: "#7DD3FC" }}>{baseRate >= 3 ? 4 : 3}×</span> 快进，松开恢复
+        </div>
       </div>
 
       {/* Unified Export Modal Dialog (7879 Studio Style) */}
@@ -439,6 +692,79 @@ const DirectorApp: React.FC = () => {
                   {exporting ? "导出中..." : "开始导出并下载"}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {cyclesOpen && cyclesManifest && (
+        <div
+          onClick={() => setCyclesOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(4, 5, 10, 0.88)",
+            backdropFilter: "blur(8px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 9998,
+            padding: 20,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "100%",
+              maxWidth: 1080,
+              background: "#0f121d",
+              border: "1px solid rgba(56, 189, 248, 0.35)",
+              borderRadius: 14,
+              padding: 18,
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div>
+                <div style={{ fontSize: 16, fontWeight: 700, color: "#7dd3fc" }}>
+                  Blender 5.4 Cycles 路径追踪电影级样片（Random Walk SSS · AgX · OIDN）
+                </div>
+                <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 2 }}>
+                  当前镜头：{cyclesManifest.keyframes[cyclesIdx]?.shot}（第 {cyclesManifest.keyframes[cyclesIdx]?.frame} 帧） · {cyclesManifest.resolution} · {cyclesManifest.samples} Samples
+                </div>
+              </div>
+              <button
+                onClick={() => setCyclesOpen(false)}
+                style={{ background: "transparent", border: "none", color: "#cbd5e1", fontSize: 22, cursor: "pointer" }}
+              >
+                ×
+              </button>
+            </div>
+            <img
+              src={`${cyclesManifest.keyframes[cyclesIdx]?.url}?t=${Date.now()}`}
+              alt="Cycles Path Traced Cinema Frame"
+              style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 10, background: "#05070d" }}
+            />
+            <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 }}>
+              {cyclesManifest.keyframes.map((kf, i) => (
+                <button
+                  key={kf.shot + kf.frame}
+                  onClick={() => setCyclesIdx(i)}
+                  style={{
+                    flex: "0 0 auto",
+                    padding: "6px 12px",
+                    borderRadius: 8,
+                    border: i === cyclesIdx ? "1px solid #38bdf8" : "1px solid rgba(255,255,255,0.12)",
+                    background: i === cyclesIdx ? "rgba(56, 189, 248, 0.2)" : "rgba(255,255,255,0.04)",
+                    color: i === cyclesIdx ? "#e0f2fe" : "#94a3b8",
+                    fontSize: 12,
+                    cursor: "pointer",
+                  }}
+                >
+                  {kf.shot}
+                </button>
+              ))}
             </div>
           </div>
         </div>

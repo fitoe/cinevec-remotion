@@ -7,20 +7,10 @@
 import path from "node:path";
 
 export const PROJECT_REGISTRY = {
-  RebirthPilot: {
-    slug: "rebirth-pilot",
-    title: "重生之回到40年前做医美 · 试拍定调版",
-    vfScript: "scripts/export-rebirth-pilot-vf.mjs",
-  },
-  RebirthPilotAssetBible: {
-    slug: "rebirth-pilot",
-    title: "重生之回到40年前做医美 · 美术圣经",
-    vfScript: "scripts/export-rebirth-pilot-vf.mjs",
-  },
-  RebirthEp01: {
-    slug: "rebirth-ep01",
-    title: "重生之回到40年前做医美 · 第一集",
-    vfScript: "scripts/export-rebirth-ep01-vf.mjs",
+  RebirthV2Ep01: {
+    slug: "rebirth-v2-ep01",
+    title: "重生之回到40年前做医美（V2）· 第一集完整版",
+    vfScript: "scripts/export-rebirth-v2-ep01-vf.mjs",
   },
   GrimmFullEp01: {
     slug: "grimm-cinema-ep01",

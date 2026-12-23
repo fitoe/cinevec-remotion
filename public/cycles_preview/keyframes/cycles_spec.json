@@ -1,0 +1,655 @@
+{
+  "width": 1280,
+  "height": 720,
+  "samples": 28,
+  "skipExisting": false,
+  "frames": [
+    {
+      "frame": 110,
+      "shot": "s01",
+      "filename": "kf_01_2009_clinic_akun.jpg",
+      "state": {
+        "stageId": "stage_2009_clinic",
+        "lighting": {
+          "skyHex": "#0b1524",
+          "fogHex": "#0d1a2c",
+          "fogNear": 6,
+          "fogFar": 22,
+          "keyHex": "#d6eeff",
+          "keyIntensity": 2.05,
+          "keyPos": [
+            2.5,
+            4.5,
+            3.5
+          ],
+          "hemiSkyHex": "#b8d4e3",
+          "hemiGroundHex": "#152336",
+          "hemiIntensity": 0.45,
+          "rimHex": "#38bdf8",
+          "rimIntensity": 0.65,
+          "grade": "2009_cold",
+          "bloomStrength": 0.24
+        },
+        "camPos": [
+          -0.7102356414495902,
+          1.179766894562464,
+          0.118992858996424
+        ],
+        "camTarget": [
+          -0.04,
+          1.12,
+          -1.32
+        ],
+        "fov": 29,
+        "dofStrength": 1.05,
+        "actors": [
+          {
+            "id": "akun_2009",
+            "pos": [
+              0,
+              0,
+              -1.34
+            ],
+            "rotY": -0.22,
+            "seated": true,
+            "clip": "idle",
+            "clipTime": 4.583333333333333,
+            "speaking": false,
+            "phoneEarPose": true,
+            "lookTarget": [
+              -0.45,
+              1.05,
+              -0.25
+            ],
+            "blinkSeed": 1
+          }
+        ],
+        "props": [
+          {
+            "id": "prop_landline_2009",
+            "pos": [
+              0.26,
+              0.8,
+              -0.55
+            ],
+            "scale": 1.25,
+            "offHook": true
+          }
+        ],
+        "tGlobal": 4.583333333333333
+      }
+    },
+    {
+      "frame": 322,
+      "shot": "s02",
+      "filename": "kf_02_2009_clinic_finance.jpg",
+      "state": {
+        "stageId": "stage_2009_clinic",
+        "lighting": {
+          "skyHex": "#0b1524",
+          "fogHex": "#0d1a2c",
+          "fogNear": 6,
+          "fogFar": 22,
+          "keyHex": "#d6eeff",
+          "keyIntensity": 2.05,
+          "keyPos": [
+            2.5,
+            4.5,
+            3.5
+          ],
+          "hemiSkyHex": "#b8d4e3",
+          "hemiGroundHex": "#152336",
+          "hemiIntensity": 0.45,
+          "rimHex": "#38bdf8",
+          "rimIntensity": 0.65,
+          "grade": "2009_cold",
+          "bloomStrength": 0.24
+        },
+        "camPos": [
+          -0.5045444377054833,
+          1.3078516164517948,
+          1.33588273304018
+        ],
+        "camTarget": [
+          0.46,
+          1.24,
+          -1.04
+        ],
+        "fov": 36,
+        "dofStrength": 0.62,
+        "actors": [
+          {
+            "id": "akun_2009",
+            "pos": [
+              0,
+              0,
+              -1.34
+            ],
+            "rotY": 0.62,
+            "seated": true,
+            "clip": "dramatic_turn",
+            "clipTime": 1.6,
+            "phoneEarPose": false,
+            "lookTarget": [
+              1.14,
+              1.52,
+              -0.85
+            ],
+            "blinkSeed": 1
+          },
+          {
+            "id": "finance_2009",
+            "pos": [
+              1.14,
+              0,
+              -0.85
+            ],
+            "rotY": -1.05,
+            "clip": "talk",
+            "clipTime": 1.875,
+            "speaking": true,
+            "lookTarget": [
+              0,
+              1.12,
+              -1.34
+            ],
+            "blinkSeed": 2
+          }
+        ],
+        "props": [
+          {
+            "id": "prop_landline_2009",
+            "pos": [
+              0.25,
+              0.8,
+              -0.55
+            ],
+            "scale": 1.15,
+            "offHook": false
+          }
+        ],
+        "tGlobal": 13.416666666666666
+      }
+    },
+    {
+      "frame": 608,
+      "shot": "s03",
+      "filename": "kf_03_2026_ceo_office.jpg",
+      "state": {
+        "stageId": "stage_2026_office",
+        "lighting": {
+          "skyHex": "#07101f",
+          "fogHex": "#0a172b",
+          "fogNear": 7,
+          "fogFar": 24,
+          "keyHex": "#ffe6bd",
+          "keyIntensity": 2,
+          "keyPos": [
+            -2.2,
+            3.8,
+            3.2
+          ],
+          "hemiSkyHex": "#7dd3fc",
+          "hemiGroundHex": "#0f1c30",
+          "hemiIntensity": 0.42,
+          "rimHex": "#38bdf8",
+          "rimIntensity": 0.85,
+          "grade": "2026_cyber",
+          "bloomStrength": 0.32
+        },
+        "camPos": [
+          1.1377556015550296,
+          1.2709232252181923,
+          0.9899086695236942
+        ],
+        "camTarget": [
+          0,
+          1.12,
+          -1.28
+        ],
+        "fov": 34,
+        "dofStrength": 0.72,
+        "actors": [
+          {
+            "id": "akun_2026",
+            "pos": [
+              0,
+              0,
+              -1.28
+            ],
+            "rotY": 0.32,
+            "seated": true,
+            "clip": "sit_talk",
+            "clipTime": 2.5,
+            "speaking": true,
+            "smile": 0.42,
+            "lookTarget": [
+              0.86,
+              1.18,
+              0.55
+            ],
+            "blinkSeed": 3
+          }
+        ],
+        "props": [
+          {
+            "id": "prop_pocket_watch",
+            "pos": [
+              0.56,
+              0.8,
+              -0.18
+            ],
+            "scale": 0.68,
+            "watchSpinSpeed": 0.5
+          }
+        ],
+        "tGlobal": 25.333333333333332
+      }
+    },
+    {
+      "frame": 2148,
+      "shot": "s11",
+      "filename": "kf_04_1987_street_barber.jpg",
+      "state": {
+        "stageId": "stage_1987_street",
+        "lighting": {
+          "skyHex": "#c9b37c",
+          "fogHex": "#cbb682",
+          "fogNear": 10,
+          "fogFar": 28,
+          "keyHex": "#fff0c4",
+          "keyIntensity": 2.35,
+          "keyPos": [
+            5,
+            6.2,
+            4.5
+          ],
+          "hemiSkyHex": "#f3e5bc",
+          "hemiGroundHex": "#59503d",
+          "hemiIntensity": 0.58,
+          "rimHex": "#ffd89b",
+          "rimIntensity": 0.55,
+          "grade": "1987_kodak",
+          "bloomStrength": 0.22
+        },
+        "camPos": [
+          0.9188513705011254,
+          1.5561009626492364,
+          1.0444775771486408
+        ],
+        "camTarget": [
+          -0.45,
+          1.48,
+          -0.6
+        ],
+        "fov": 30,
+        "dofStrength": 0.92,
+        "actors": [
+          {
+            "id": "akun_1987",
+            "pos": [
+              -0.62,
+              0,
+              -0.6
+            ],
+            "rotY": 1.45,
+            "clip": "talk",
+            "clipTime": 3.3333333333333335,
+            "speaking": true,
+            "holdNotebook": true,
+            "lookTarget": [
+              0.62,
+              1.54,
+              -0.6
+            ],
+            "blinkSeed": 4
+          },
+          {
+            "id": "barber_1987",
+            "pos": [
+              0.62,
+              0,
+              -0.6
+            ],
+            "rotY": -1.45,
+            "clip": "idle",
+            "clipTime": 3.3333333333333335,
+            "speaking": false,
+            "lookTarget": [
+              -0.62,
+              1.54,
+              -0.6
+            ],
+            "blinkSeed": 5
+          }
+        ],
+        "tGlobal": 89.5
+      }
+    },
+    {
+      "frame": 2606,
+      "shot": "s12",
+      "filename": "kf_05_1987_hospital_doctor.jpg",
+      "state": {
+        "stageId": "stage_1987_hospital",
+        "lighting": {
+          "skyHex": "#9aa899",
+          "fogHex": "#8f9e8e",
+          "fogNear": 10,
+          "fogFar": 28,
+          "keyHex": "#f4f8f0",
+          "keyIntensity": 2.1,
+          "keyPos": [
+            5,
+            6.2,
+            4.5
+          ],
+          "hemiSkyHex": "#f3e5bc",
+          "hemiGroundHex": "#59503d",
+          "hemiIntensity": 0.58,
+          "rimHex": "#ffd89b",
+          "rimIntensity": 0.55,
+          "grade": "1987_kodak",
+          "bloomStrength": 0.18
+        },
+        "camPos": [
+          0.15486390349820187,
+          1.5168652239846343,
+          1.8817265800372258
+        ],
+        "camTarget": [
+          0.02,
+          1.46,
+          -0.15
+        ],
+        "fov": 34,
+        "dofStrength": 0.62,
+        "actors": [
+          {
+            "id": "akun_1987",
+            "pos": [
+              -0.62,
+              0,
+              -0.15
+            ],
+            "rotY": 1.45,
+            "clip": "talk",
+            "clipTime": 5.833333333333333,
+            "speaking": true,
+            "holdNotebook": true,
+            "lookTarget": [
+              0.62,
+              1.54,
+              -0.15
+            ],
+            "blinkSeed": 4
+          },
+          {
+            "id": "doctor_1987",
+            "pos": [
+              0.62,
+              0,
+              -0.15
+            ],
+            "rotY": -1.45,
+            "clip": "idle",
+            "clipTime": 5.833333333333333,
+            "speaking": false,
+            "lookTarget": [
+              -0.62,
+              1.54,
+              -0.15
+            ],
+            "blinkSeed": 8
+          }
+        ],
+        "tGlobal": 108.58333333333333
+      }
+    },
+    {
+      "frame": 3160,
+      "shot": "s14",
+      "filename": "kf_06_1987_rental_night.jpg",
+      "state": {
+        "stageId": "stage_1987_rental",
+        "lighting": {
+          "skyHex": "#17120c",
+          "fogHex": "#17120c",
+          "fogNear": 4.5,
+          "fogFar": 14,
+          "keyHex": "#ffd08a",
+          "keyIntensity": 1.85,
+          "keyPos": [
+            1.4,
+            3,
+            2.2
+          ],
+          "hemiSkyHex": "#e6b875",
+          "hemiGroundHex": "#241911",
+          "hemiIntensity": 0.4,
+          "rimHex": "#38bdf8",
+          "rimIntensity": 0.48,
+          "grade": "1994_amber",
+          "bloomStrength": 0.3
+        },
+        "camPos": [
+          0.43179955631341366,
+          1.2195888819258907,
+          1.071369642173613
+        ],
+        "camTarget": [
+          0,
+          1.08,
+          -0.46
+        ],
+        "fov": 30,
+        "dofStrength": 0.96,
+        "actors": [
+          {
+            "id": "akun_1987",
+            "pos": [
+              0,
+              0,
+              -0.46
+            ],
+            "rotY": 0.12,
+            "seated": true,
+            "clip": "sit_talk",
+            "clipTime": 2.5,
+            "speaking": true,
+            "lookTarget": [
+              0.05,
+              0.82,
+              0.08
+            ],
+            "blinkSeed": 4
+          }
+        ],
+        "tGlobal": 131.66666666666666
+      }
+    },
+    {
+      "frame": 3811,
+      "shot": "s18",
+      "filename": "kf_07_1994_home_dinner.jpg",
+      "state": {
+        "stageId": "stage_1994_home",
+        "lighting": {
+          "skyHex": "#634424",
+          "fogHex": "#54391e",
+          "fogNear": 7.5,
+          "fogFar": 23,
+          "keyHex": "#ffd694",
+          "keyIntensity": 2.2,
+          "keyPos": [
+            3.2,
+            4.4,
+            3.8
+          ],
+          "hemiSkyHex": "#f0c888",
+          "hemiGroundHex": "#3b2816",
+          "hemiIntensity": 1.08,
+          "rimHex": "#f59e0b",
+          "rimIntensity": 0.92,
+          "grade": "1994_amber",
+          "bloomStrength": 0.26
+        },
+        "camPos": [
+          -0.029844526764535133,
+          1.3629152655063321,
+          2.661601435273335
+        ],
+        "camTarget": [
+          -0.05,
+          1.06,
+          -0.45
+        ],
+        "fov": 36,
+        "dofStrength": 0.58,
+        "actors": [
+          {
+            "id": "akun_1994",
+            "pos": [
+              -1.05,
+              0,
+              -0.3
+            ],
+            "rotY": 1.35,
+            "seated": true,
+            "clip": "sit_talk",
+            "clipTime": 3.3333333333333335,
+            "speaking": true,
+            "lookTarget": [
+              1.05,
+              1.1,
+              -0.42
+            ],
+            "blinkSeed": 4
+          },
+          {
+            "id": "doctor_1987",
+            "pos": [
+              1.05,
+              0,
+              -0.42
+            ],
+            "rotY": -1.25,
+            "seated": true,
+            "clip": "sit_talk",
+            "clipTime": 3.3333333333333335,
+            "speaking": false,
+            "lookTarget": [
+              -1.05,
+              1.1,
+              -0.3
+            ],
+            "blinkSeed": 8,
+            "topColorOverride": "#5b6d80"
+          },
+          {
+            "id": "finance_2009",
+            "pos": [
+              0.18,
+              0,
+              -1.28
+            ],
+            "rotY": -0.15,
+            "seated": true,
+            "clip": "sit_talk",
+            "clipTime": 3.3333333333333335,
+            "lookTarget": [
+              -1.05,
+              1.1,
+              -0.35
+            ],
+            "blinkSeed": 6,
+            "topColorOverride": "#8e6f64"
+          }
+        ],
+        "tGlobal": 158.79166666666666
+      }
+    },
+    {
+      "frame": 4573,
+      "shot": "s20",
+      "filename": "kf_08_1994_teahouse_investor.jpg",
+      "state": {
+        "stageId": "stage_1994_teahouse",
+        "lighting": {
+          "skyHex": "#634424",
+          "fogHex": "#54391e",
+          "fogNear": 7.5,
+          "fogFar": 23,
+          "keyHex": "#ffd694",
+          "keyIntensity": 2.2,
+          "keyPos": [
+            3.2,
+            4.4,
+            3.8
+          ],
+          "hemiSkyHex": "#f0c888",
+          "hemiGroundHex": "#3b2816",
+          "hemiIntensity": 1.08,
+          "rimHex": "#f59e0b",
+          "rimIntensity": 0.92,
+          "grade": "1994_amber",
+          "bloomStrength": 0.26
+        },
+        "camPos": [
+          0.3213038560781666,
+          1.2849800298410778,
+          2.2300043276239068
+        ],
+        "camTarget": [
+          -0.22,
+          1.06,
+          -0.25
+        ],
+        "fov": 35,
+        "dofStrength": 0.62,
+        "actors": [
+          {
+            "id": "akun_1994",
+            "pos": [
+              -1.06,
+              0,
+              0.15
+            ],
+            "rotY": 1.98,
+            "seated": true,
+            "clip": "sit_talk",
+            "clipTime": 3.75,
+            "speaking": true,
+            "holdNotebook": true,
+            "lookTarget": [
+              1.06,
+              1.1,
+              -0.75
+            ],
+            "blinkSeed": 4
+          },
+          {
+            "id": "investor_1994",
+            "pos": [
+              1.06,
+              0,
+              -0.75
+            ],
+            "rotY": -1.16,
+            "seated": true,
+            "clip": "sit_talk",
+            "clipTime": 3.75,
+            "speaking": false,
+            "lookTarget": [
+              -1.06,
+              1.1,
+              0.15
+            ],
+            "blinkSeed": 9
+          }
+        ],
+        "tGlobal": 190.54166666666666
+      }
+    }
+  ]
+}

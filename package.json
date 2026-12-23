@@ -17,6 +17,12 @@
     "ingest:novel": "node scripts/ingest-novel.mjs",
     "qa": "node scripts/qa-check.mjs",
     "qa:vf": "node scripts/vf-quality-gate.mjs",
+    "qa:rig": "node scripts/rig-anatomy-gate.mjs",
+    "qa:3d": "node scripts/cine3d-deep-qa.mjs",
+    "sync:3d": "node scripts/sync-cine3d-assets.mjs",
+    "sync:3d:watch": "node scripts/sync-cine3d-assets.mjs --watch",
+    "render:cycles:keyframes": "node scripts/render-rebirth-cycles.mjs --keyframes",
+    "render:cycles:full": "node scripts/render-rebirth-cycles.mjs --full",
     "publish:vf": "node scripts/publish-guarded.mjs"
   },
   "dependencies": {
@@ -29,6 +35,7 @@
     "@remotion/player": "4.0.551",
     "@remotion/three": "^4.0.551",
     "@remotion/transitions": "^4.0.240",
+    "@rive-app/canvas-advanced": "^2.61.0",
     "@types/three": "^0.170.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
