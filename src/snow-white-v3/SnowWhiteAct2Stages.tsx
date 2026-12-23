@@ -356,13 +356,43 @@ export const WeddingBanquetFinaleV3: React.FC<{ t: number }> = ({ t }) => (
       </DepthLayer>
 
       <DepthLayer depth="mid" blurScale={0.25}>
-        {/* Sunlit Gothic Cathedral Palace */}
-        <g fill="#362232" stroke="#64424c" strokeWidth={2}>
+        {/* Ornate Sunlit Gothic Cathedral Palace with Battlements, Rose Tracery & Fluttering Banners */}
+        <g fill="#362232" stroke="#684550" strokeWidth={2}>
           <rect x={260} y={240} width={760} height={300} />
+          {/* Carved Castle Battlements / Crenellations */}
+          {Array.from({ length: 15 }).map((_, i) => (
+            <rect key={`cr_${i}`} x={268 + i * 50} y={226} width={28} height={18} fill="#362232" />
+          ))}
           <path d="M 240,240 L 350,72 L 460,240 Z" fill="#2a1928" />
           <path d="M 505,240 L 640,22 L 775,240 Z" fill="#2a1928" />
           <path d="M 820,240 L 930,72 L 1040,240 Z" fill="#2a1928" />
-          <circle cx={640} cy={295} r={46} fill="#ffe89c" opacity={0.55} stroke="#f2c868" strokeWidth={3} />
+          {/* Fluttering Royal Crimson Spire Pennants */}
+          {[
+            { x: 350, y: 72 },
+            { x: 640, y: 22 },
+            { x: 930, y: 72 },
+          ].map((sp, i) => {
+            const wave = Math.sin(t * 4.2 + i * 1.4) * 7;
+            return (
+              <g key={`ban_${i}`}>
+                <line x1={sp.x} y1={sp.y} x2={sp.x} y2={sp.y - 34} stroke="#f2c868" strokeWidth={2.5} />
+                <path
+                  d={`M ${sp.x},${sp.y - 34} Q ${sp.x + 24},${sp.y - 32 + wave} ${sp.x + 48},${sp.y - 26 - wave * 0.5} L ${sp.x + 38},${sp.y - 18} L ${sp.x + 48},${sp.y - 12 - wave * 0.5} Q ${sp.x + 24},${sp.y - 16 + wave} ${sp.x},${sp.y - 14} Z`}
+                  fill="#c9223a"
+                  stroke="#f2c868"
+                  strokeWidth={1.2}
+                />
+              </g>
+            );
+          })}
+          {/* Ornate Stained-Glass Rose Window Tracery */}
+          <g transform="translate(640, 298)">
+            <circle r={48} fill="#2a1828" stroke="#f2c868" strokeWidth={3.5} />
+            {Array.from({ length: 8 }).map((_, i) => (
+              <ellipse key={i} cx={0} cy={-26} rx={7} ry={17} fill={i % 2 === 0 ? "#ffe48c" : "#ff9eb0"} opacity={0.78} transform={`rotate(${i * 45})`} stroke="none" />
+            ))}
+            <circle r={12} fill="#fff4c4" stroke="none" />
+          </g>
           {[330, 460, 790, 920].map((wx, i) => (
             <path key={i} d={`M ${wx},380 L ${wx},295 Q ${wx + 18},270 ${wx + 36},295 L ${wx + 36},380 Z`} fill="#ffea9e" opacity={0.82} stroke="none" />
           ))}

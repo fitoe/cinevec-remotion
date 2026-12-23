@@ -108,7 +108,12 @@ const WrapOptics: React.FC<{
 // Exact duration: sum(seq) - sum(trans) = 2948 - 116 = 2832 frames (~118.0s @ 24fps)
 export const SNOW_WHITE_V3_ACT2_FRAMES = 2832;
 
-const ShotCottage: React.FC<{ showDwarfs?: boolean; snowView?: "front" | "three_quarter" | "side" | "back"; snowSpeaking?: number }> = (props) => {
+const ShotCottage: React.FC<{
+  showDwarfs?: boolean;
+  snowView?: "front" | "three_quarter" | "side" | "back";
+  snowSpeaking?: number;
+  cameraPreset?: "pan_reveal" | "mcu_speaker" | "dialogue_ots";
+}> = (props) => {
   const frame = useCurrentFrame();
   return (
     <WrapOptics lut="retro_1987" godRays={0.42} rayColor="#ffd894">
@@ -212,9 +217,9 @@ export const SnowWhiteV3Act2Film: React.FC = () => {
           <ShotCottage showDwarfs snowView="three_quarter" />
         </TransitionSeries.Sequence>
 
-        {/* 4. Dwarfs warn Snow White */}
+        {/* 4. Dwarfs warn Snow White — True Cinema MCU Cutaway! */}
         <TransitionSeries.Sequence durationInFrames={196} name="C2_03_矮人叮嘱">
-          <ShotCottage showDwarfs snowView="three_quarter" />
+          <ShotCottage showDwarfs snowView="three_quarter" cameraPreset="mcu_speaker" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: 14 })} />
 
@@ -271,9 +276,9 @@ export const SnowWhiteV3Act2Film: React.FC = () => {
           <ShotCoffin showPrince snowAwake />
         </TransitionSeries.Sequence>
 
-        {/* 15. Snow White thanks Prince & Dwarfs (3/4 dialogue view toward speaker!) */}
+        {/* 15. Snow White thanks Prince & Dwarfs — Intimate MCU Cutaway! */}
         <TransitionSeries.Sequence durationInFrames={184} name="C4_04_感恩重逢">
-          <ShotCottage showDwarfs snowView="three_quarter" snowSpeaking={0.85} />
+          <ShotCottage showDwarfs snowView="three_quarter" snowSpeaking={0.85} cameraPreset="mcu_speaker" />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: 16 })} />
 
