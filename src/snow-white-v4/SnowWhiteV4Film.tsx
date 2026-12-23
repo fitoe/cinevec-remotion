@@ -25,9 +25,10 @@ import {
   WoodPlankPattern,
   computeFilmDuration,
   getColorScript,
+  evaluateRealSpeechEnvelope,
   evaluateSpeakerTrackCamera,
-  evaluateSpeechEnvelope,
   evaluateWalkPath,
+  type AudioEnvelopeMap,
   type ColorScriptMood,
   type ComposerShotSpec,
   type ComposerVoiceCue,
@@ -64,6 +65,11 @@ import {
   SaltCauldronInsert,
 } from "../svg/MontageInserts";
 import { WinterPalaceExterior } from "../svg/Stages";
+import LIPSYNC_ENVELOPES_RAW from "./lipsync-envelopes.json";
+
+const LIPSYNC_ENVELOPES: AudioEnvelopeMap = LIPSYNC_ENVELOPES_RAW;
+const speechOf = (globalFrame: number, speaker: string) =>
+  evaluateRealSpeechEnvelope(globalFrame, V4_VOICE_CUES, speaker, LIPSYNC_ENVELOPES);
 
 const FPS = 24;
 
@@ -296,7 +302,7 @@ const V4CourtyardScene: React.FC = () => {
 const V4ForestDialogueScene: React.FC<{ globalStart: number; mode: "plead" | "spare" }> = ({ globalStart, mode }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
-  const huntsmanSpeaking = evaluateSpeechEnvelope(globalStart + frame, V4_VOICE_CUES, "皇家猎人");
+  const huntsmanSpeaking = speechOf(globalStart + frame, "皇家猎人");
   return (
     <MoodOptics mood="winter_melancholy" lightX={640} lightY={140}>
       <CinemaStageCamera preset={mode === "plead" ? "tension_handheld" : "dialogue_ots"} focusX={600} focusY={450} aperture={4.2} seed={`v4_f_${mode}`}>
@@ -516,7 +522,7 @@ const SevenMtnsWrap: React.FC = () => {
 
 const DoorAppleWrap: React.FC = () => {
   const frame = useCurrentFrame();
-  const speaking = evaluateSpeechEnvelope(START.S09 + frame, V4_VOICE_CUES, "乔装老货郎");
+  const speaking = speechOf(START.S09 + frame, "乔装老货郎");
   return (
     <MoodOptics mood="poison_dread">
       <CottageDoorAppleStageV3 t={frame / FPS} peddlerSpeaking={speaking} />
@@ -627,11 +633,11 @@ const RENDERERS: Record<string, () => React.ReactNode> = {
       title="白雪公主 · 乌木与琉璃"
       mood="golden_triumph"
       entries={[
-        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v10.0" },
+        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v13.0" },
         { role: "原著故事", name: "格林兄弟《白雪公主》（1857）" },
-        { role: "渲染管线", name: "Remotion · Three.js HD-2D · 20 项全栈电影能力" },
-        { role: "角色系统", name: "FullBodyRig v10 · 多口型音素 · 雕塑下颌 · 物理披风" },
-        { role: "质量门禁", name: "10 大自动化门禁 + cinevec-doctor 全工程资产诊断" },
+        { role: "渲染管线", name: "Remotion · Three.js HD-2D · 真实波形口型 & 姿态融合" },
+        { role: "角色系统", name: "FullBodyRig v13 · 15 套动作 · 23 轨真实音频口型" },
+        { role: "质量门禁", name: "13 大自动化门禁 + cinevec-doctor 全工程资产诊断" },
       ]}
     />
   ),
