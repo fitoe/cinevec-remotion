@@ -2,6 +2,8 @@ import React from "react";
 import { useCurrentFrame, useVideoConfig, interpolate, Easing } from "remotion";
 import {
   AtmosphereFX,
+  AtmosphericLightPool,
+  AtmosphericMountains,
   BrollShot,
   CinemaFilmComposer,
   CinemaOpticsLayer,
@@ -9,9 +11,13 @@ import {
   CinemaTitleCard,
   CrowdLayer,
   DepthLayer,
+  DirectionalCastShadow,
+  EnchantedForestLayer,
   EndCreditsRoll,
   ExpositionMontage,
   FullBodyRig,
+  OverTheShoulderShot,
+  StarrySkyBackdrop,
   TwoShotDialogue,
   computeFilmDuration,
   getColorScript,
@@ -285,61 +291,60 @@ const V4CourtyardScene: React.FC = () => {
 const V4ForestDialogueScene: React.FC<{ globalStart: number; mode: "plead" | "spare" }> = ({ globalStart, mode }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
+  const huntsmanSpeaking = evaluateSpeechEnvelope(globalStart + frame, V4_VOICE_CUES, "皇家猎人");
   return (
     <MoodOptics mood="winter_melancholy" lightX={640} lightY={140}>
-      <CinemaStageCamera preset={mode === "plead" ? "tension_handheld" : "dialogue_ots"} focusX={600} focusY={450} aperture={4.5} seed={`v4_f_${mode}`}>
+      <CinemaStageCamera preset={mode === "plead" ? "tension_handheld" : "dialogue_ots"} focusX={600} focusY={450} aperture={4.2} seed={`v4_f_${mode}`}>
         <svg viewBox="0 0 1280 720" width="100%" height="100%">
-          <defs>
-            <linearGradient id="v4_fSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#050d18" />
-              <stop offset="56%" stopColor="#0e2436" />
-              <stop offset="100%" stopColor="#1e4452" />
-            </linearGradient>
-          </defs>
-          <DepthLayer depth="far" blurScale={0.5}>
-            <rect x={-160} y={-100} width={1600} height={920} fill="url(#v4_fSky)" />
-            <circle cx={640} cy={145} r={185} fill="#7cd8ff" opacity={0.24} style={{ filter: "blur(32px)" }} />
-            <circle cx={640} cy={145} r={68} fill="#edf8ff" opacity={0.94} />
-            <path d="M -160,540 Q 40,390 180,435 T 480,380 T 820,425 T 1120,370 T 1460,440 L 1460,640 L -160,640 Z" fill="#0c202c" opacity={0.85} />
+          <DepthLayer depth="far" blurScale={0.45}>
+            <StarrySkyBackdrop frame={frame} skyTop="#050d18" skyMid="#0e2436" skyBot="#1e4452" moonX={640} moonY={142} moonRadius={62} moonColor="#edf8ff" starCount={36} />
           </DepthLayer>
-          <DepthLayer depth="mid" blurScale={0.3}>
-            {[145, 325, 955, 1135].map((tx, i) => (
-              <g key={i} fill="#081720">
-                <path d={`M ${tx - 34},640 Q ${tx - 16},460 ${tx - 12},120 L ${tx + 12},120 Q ${tx + 16},460 ${tx + 34},640 Z`} />
-                <ellipse cx={tx} cy={140} rx={120} ry={66} />
-              </g>
-            ))}
-            <ellipse cx={640} cy={650} rx={840} ry={108} fill="#08131a" />
-            <ellipse cx={640} cy={618} rx={220} ry={16} fill="#6cd4e8" opacity={0.18} />
+          <DepthLayer depth="mid" blurScale={0.25}>
+            <EnchantedForestLayer frame={frame} farTreeColor="#0d202e" midTreeColor="#08151f" foreBranchColor="#040b10" canopyTint="#163244" groundY={602} />
+            <AtmosphericLightPool cx={640} cy={622} rx={250} ry={28} color="#7ce2ff" opacity={0.22} />
           </DepthLayer>
           <DepthLayer depth="hero">
-            <TwoShotDialogue
-              left={{
-                speakerName: "皇家猎人",
-                x: 455,
-                skin: SKIN_HUNTSMAN,
-                scale: 1.08,
-                emotion: mode === "plead" ? "sad" : "neutral",
-                idleAction: mode === "spare" ? "point" : "idle",
-              }}
-              right={{
-                speakerName: "白雪公主",
-                x: 745,
-                skin: SKIN_SNOW_WHITE,
-                scale: 1.04,
-                emotion: mode === "plead" ? "fear" : "wonder",
-                idleAction: mode === "plead" ? "kneel" : "idle",
-              }}
-              groundY={635}
-              globalFrame={globalStart + frame}
-              t={t}
-              voiceCues={V4_VOICE_CUES}
-            />
+            {mode === "spare" ? (
+              <OverTheShoulderShot
+                foregroundSide="right"
+                foreground={{ skin: SKIN_SNOW_WHITE, action: "idle", emotion: "wonder" }}
+                subject={{
+                  skin: SKIN_HUNTSMAN,
+                  action: huntsmanSpeaking > 0.05 ? "talk" : "point",
+                  emotion: "sad",
+                  speaking: huntsmanSpeaking,
+                }}
+                t={t}
+                lightX={640}
+                lightY={140}
+                subjectGroundY={628}
+                subjectScale={1.22}
+              />
+            ) : (
+              <TwoShotDialogue
+                left={{
+                  speakerName: "皇家猎人",
+                  x: 455,
+                  skin: SKIN_HUNTSMAN,
+                  scale: 1.08,
+                  emotion: "sad",
+                  idleAction: "idle",
+                }}
+                right={{
+                  speakerName: "白雪公主",
+                  x: 745,
+                  skin: SKIN_SNOW_WHITE,
+                  scale: 1.04,
+                  emotion: "fear",
+                  idleAction: "kneel",
+                }}
+                groundY={635}
+                globalFrame={globalStart + frame}
+                t={t}
+                voiceCues={V4_VOICE_CUES}
+              />
+            )}
             <AtmosphereFX preset="fireflies" t={t} count={18} />
-          </DepthLayer>
-          <DepthLayer depth="fore" blurScale={0.9}>
-            <path d="M -80,-40 Q 160,120 340,35 Q 200,150 90,260 L -80,260 Z" fill="#040b10" opacity={0.92} />
-            <path d="M 1360,-40 Q 1120,120 940,35 Q 1080,150 1190,260 L 1360,260 Z" fill="#040b10" opacity={0.92} />
           </DepthLayer>
         </svg>
       </CinemaStageCamera>
@@ -433,11 +438,12 @@ const V4WeddingFinaleScene: React.FC = () => {
             </g>
             <rect x={-160} y={530} width={1600} height={240} fill="#3a282c" />
             <polygon points="520,530 760,530 890,740 390,740" fill="#a82034" opacity={0.92} stroke="#f2c868" strokeWidth={3} />
+            <AtmosphericLightPool cx={640} cy={635} rx={300} ry={58} color="#ffe08c" opacity={0.34} />
             <CrowdLayer count={32} t={t} mode="pedestrians" groundRange={[540, 595]} direction={0} speed={22} palette={["#5e2c44", "#2e3c64", "#7c5838", "#3a4c42", "#6e4c64"]} fogColor={cs.fogColor} seed={2026} />
           </DepthLayer>
           <DepthLayer depth="hero">
-            <FullBodyRig x={575} groundY={638} facing={1} view="front" emotion="happy" t={t} action="idle" scale={1.06} skin={SKIN_PRINCE} />
-            <FullBodyRig x={705} groundY={638} facing={-1} view="front" emotion="happy" t={t} action="idle" scale={1.0} skin={SKIN_SNOW_WHITE} />
+            <FullBodyRig x={575} groundY={638} facing={1} view="front" emotion="happy" t={t} action="idle" scale={1.06} lightX={640} skin={SKIN_PRINCE} />
+            <FullBodyRig x={705} groundY={638} facing={-1} view="front" emotion="happy" t={t} action="idle" scale={1.0} lightX={640} skin={SKIN_SNOW_WHITE} />
           </DepthLayer>
           <DepthLayer depth="fore" blurScale={0.6}>
             <AtmosphereFX preset="petals" t={t} count={26} />
@@ -495,11 +501,61 @@ const DoorAppleWrap: React.FC = () => {
   );
 };
 
-const CoffinWrap: React.FC<{ showPrince?: boolean; snowAwake?: boolean }> = (props) => {
+const CoffinWrap: React.FC<{ showPrince?: boolean; snowAwake?: boolean }> = ({ showPrince = false, snowAwake = false }) => {
   const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const cs = getColorScript("alpine_hope");
   return (
-    <MoodOptics mood="alpine_hope">
-      <GlassCoffinSummitV3 t={frame / FPS} {...props} />
+    <MoodOptics mood="alpine_hope" lightX={940} lightY={135}>
+      <CinemaStageCamera preset={snowAwake ? "dramatic_dolly" : "establishing_crane"} focusX={640} focusY={480} aperture={3.5} seed={`v4_cof_${showPrince}_${snowAwake}`}>
+        <svg viewBox="0 0 1280 720" width="100%" height="100%">
+          <DepthLayer depth="far" blurScale={0.4}>
+            <StarrySkyBackdrop frame={frame} skyTop={cs.skyTop} skyMid={cs.skyMid} skyBot={cs.skyBot} moonX={940} moonY={138} moonRadius={58} moonColor="#fff4d8" starCount={44} />
+          </DepthLayer>
+          <DepthLayer depth="mid" blurScale={0.2}>
+            <AtmosphericMountains frame={frame} farColor="#2b4268" midColor="#1e2f4f" nearColor="#121c30" mistColor="#a8cce8" rimHighlight="#e2f2ff" horizonY={560} />
+            <AtmosphericLightPool cx={610} cy={595} rx={270} ry={44} color="#bce8ff" opacity={0.26} />
+          </DepthLayer>
+          <DepthLayer depth="hero">
+            {/* Gilded Crystal Coffin on Summit Pedestal */}
+            <g transform="translate(445, 422)">
+              <rect x={0} y={96} width={330} height={82} rx={7} fill="#261c14" stroke="#e4c26a" strokeWidth={4} />
+              <rect x={16} y={110} width={298} height={54} rx={4} fill="#1b130d" stroke="#8a6c34" strokeWidth={1.6} opacity={0.7} />
+              <rect x={22} y={2} width={286} height={96} rx={16} fill="#9ad4f8" fillOpacity={0.22} stroke="#f2d67c" strokeWidth={4.5} />
+              {/* Glass reflections */}
+              <line x1={68} y1={14} x2={98} y2={84} stroke="#ffffff" strokeWidth={5} opacity={0.28} strokeLinecap="round" />
+              <line x1={232} y1={14} x2={252} y2={84} stroke="#ffffff" strokeWidth={4} opacity={0.22} strokeLinecap="round" />
+              {/* Sleeping Snow White silhouette inside coffin when not awake */}
+              {!snowAwake && (
+                <g transform="translate(56, 46)">
+                  <rect x={40} y={8} width={68} height={32} rx={8} fill="#244890" />
+                  <polygon points="106,8 206,12 206,40 106,40" fill="#e6c444" />
+                  <circle cx={24} cy={22} r={20} fill="#fde2cc" stroke="#181e2c" strokeWidth={2} />
+                  <path d="M 6,16 Q 16,-4 42,10 Q 32,24 6,16 Z" fill="#141824" />
+                </g>
+              )}
+            </g>
+
+            {snowAwake && (
+              <>
+                <DirectionalCastShadow x={590} groundY={604} lightX={940} lightY={135} height={175} />
+                <FullBodyRig x={590} groundY={604} lookAtX={360} t={t} action="talk" emotion="wonder" scale={1.04} lightX={940} skin={SKIN_SNOW_WHITE} />
+              </>
+            )}
+
+            {showPrince && (
+              <>
+                <DirectionalCastShadow x={335} groundY={608} lightX={940} lightY={135} height={185} />
+                <FullBodyRig x={335} groundY={608} lookAtX={600} t={t} action={snowAwake ? "idle" : "talk"} emotion={snowAwake ? "happy" : "wonder"} scale={1.08} lightX={940} skin={SKIN_PRINCE} />
+              </>
+            )}
+
+            <FullBodyRig x={878} groundY={608} lookAtX={610} t={t} action="idle" emotion={snowAwake ? "happy" : "sad"} scale={0.94} lightX={940} skin={SKIN_DWARF_A} />
+            <FullBodyRig x={968} groundY={612} lookAtX={610} t={t + 0.9} action="idle" emotion={snowAwake ? "happy" : "sad"} scale={0.9} lightX={940} skin={SKIN_DWARF_B} />
+            <AtmosphereFX preset={snowAwake ? "magic_sparkles" : "snow"} t={t} count={24} opacity={0.62} />
+          </DepthLayer>
+        </svg>
+      </CinemaStageCamera>
     </MoodOptics>
   );
 };
@@ -547,11 +603,11 @@ const RENDERERS: Record<string, () => React.ReactNode> = {
       title="白雪公主 · 乌木与琉璃"
       mood="golden_triumph"
       entries={[
-        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v2.3" },
+        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v3.0" },
         { role: "原著故事", name: "格林兄弟《白雪公主》（1857）" },
-        { role: "渲染管线", name: "Remotion · Three.js HD-2D · CinemaOptics" },
-        { role: "角色系统", name: "FullBodyRig 4-View · 渐细无缝四肢 · 自动口型" },
-        { role: "质量门禁", name: "1210 项生物力学 + 节奏/视角双审计 + 3×2 接触表" },
+        { role: "渲染管线", name: "Remotion · Three.js HD-2D · Painterly Lighting & OTS" },
+        { role: "角色系统", name: "FullBodyRig 4-View · 物理次级运动 · 自动口型/投影" },
+        { role: "质量门禁", name: "1210 项生物力学 + 物理/视角/SVG 模糊回归审计" },
       ]}
     />
   ),
