@@ -207,9 +207,9 @@ export const SnowWhiteV3Act2Film: React.FC = () => {
           <ShotCottage showDwarfs={false} snowView="back" />
         </TransitionSeries.Sequence>
 
-        {/* 3. Dwarfs return & greet Snow White (front / 3q views) */}
+        {/* 3. Dwarfs return & greet Snow White (facing speaking dwarf in 3/4 view!) */}
         <TransitionSeries.Sequence durationInFrames={214} name="C2_02_矮人归家">
-          <ShotCottage showDwarfs snowView="front" />
+          <ShotCottage showDwarfs snowView="three_quarter" />
         </TransitionSeries.Sequence>
 
         {/* 4. Dwarfs warn Snow White */}
@@ -271,9 +271,9 @@ export const SnowWhiteV3Act2Film: React.FC = () => {
           <ShotCoffin showPrince snowAwake />
         </TransitionSeries.Sequence>
 
-        {/* 15. Snow White thanks Prince & Dwarfs */}
+        {/* 15. Snow White thanks Prince & Dwarfs (3/4 dialogue view toward speaker!) */}
         <TransitionSeries.Sequence durationInFrames={184} name="C4_04_感恩重逢">
-          <ShotCottage showDwarfs snowView="front" snowSpeaking={0.85} />
+          <ShotCottage showDwarfs snowView="three_quarter" snowSpeaking={0.85} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: 16 })} />
 
