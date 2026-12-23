@@ -293,7 +293,7 @@ export const SnowWhiteV3Film: React.FC = () => {
 
         {/* S11: Deep Forest — Snow White Pleads */}
         <TransitionSeries.Sequence durationInFrames={196} name="S11_密林哀求">
-          <Shot07_DeepForest huntsmanAction="shock" snowWhiteAction="kneel" snowSpeaking={0.85} />
+          <Shot07_DeepForest huntsmanAction="idle" snowWhiteAction="kneel" snowSpeaking={0.85} />
         </TransitionSeries.Sequence>
 
         {/* S12: Deep Forest — Huntsman Spares Snow White */}
