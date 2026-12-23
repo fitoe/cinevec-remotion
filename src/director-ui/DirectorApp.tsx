@@ -76,8 +76,8 @@ const EPISODES: Record<EpisodeId, EpisodeMeta> = {
   SnowWhiteV4: {
     projectId: "grimm",
     title: "白雪公主 · 乌木与琉璃（v4 完整院线版）",
-    label: "v4 完整院线版（38 镜 · v7.0 电影全栈）",
-    subtitle: "多口型音素同步 · 绘本木石纹理 · 雕塑下颌/腮红 · 说话追焦 · OTS 过肩",
+    label: "v4 完整院线版（38 镜 · v8.0 电影全栈）",
+    subtitle: "多画幅智能构图 · 动态字幕 · 天光色彩渐变 · 多口型音素 · 绘本材质 · OTS 过肩",
     frames: SNOW_WHITE_V4_FRAMES,
     component: SnowWhiteV4Film,
   },
