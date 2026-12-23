@@ -42,6 +42,7 @@ export const SKIN_EVIL_QUEEN: CharacterSkin = {
   headgear: "crown",
   hairStyle: "long",
   capeColor: "#160822",
+  highCollar: true,
   heightScale: 1.05,
 };
 
@@ -54,6 +55,7 @@ export const SKIN_SNOW_WHITE: CharacterSkin = {
   bottomColor: "#f4ece4",
   accentColor: "#f8f4ea",
   headBowColor: "#d92638",
+  puffSleeves: true,
   shoeColor: "#362018",
   strokeColor: "#141422",
   strokeWidth: 2.3,

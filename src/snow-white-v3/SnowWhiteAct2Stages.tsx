@@ -13,7 +13,8 @@ import { SKIN_SNOW_WHITE } from "./SnowWhiteStagesV3";
 export const SKIN_DWARF_A: CharacterSkin = {
   name: "dwarf_doc",
   skinColor: "#f2d2b6",
-  hairColor: "#d8d4cc",
+  hairColor: "#e2ded6",
+  beardColor: "#f2eee6",
   topColor: "#8c4230",
   bottomColor: "#48362a",
   accentColor: "#e8d6b8",
@@ -21,7 +22,7 @@ export const SKIN_DWARF_A: CharacterSkin = {
   strokeColor: "#18100c",
   strokeWidth: 2.2,
   garment: "coat",
-  headgear: "none",
+  headgear: "gnome_hat",
   hairStyle: "short",
   heightScale: 0.62,
 };
@@ -29,7 +30,8 @@ export const SKIN_DWARF_A: CharacterSkin = {
 export const SKIN_DWARF_B: CharacterSkin = {
   name: "dwarf_bashful",
   skinColor: "#f0d0b4",
-  hairColor: "#6e4e34",
+  hairColor: "#7c5a3c",
+  beardColor: "#d8c8b0",
   topColor: "#3c6852",
   bottomColor: "#3c3228",
   accentColor: "#dfd2b4",
@@ -37,7 +39,7 @@ export const SKIN_DWARF_B: CharacterSkin = {
   strokeColor: "#14100c",
   strokeWidth: 2.2,
   garment: "coat",
-  headgear: "none",
+  headgear: "gnome_hat",
   hairStyle: "short",
   heightScale: 0.59,
 };
@@ -178,11 +180,16 @@ export const WoodlandCottageStageV3: React.FC<{
           )}
         </DepthLayer>
 
-        {/* FOREGROUND PLANE: Overhead Timber Beam & Corner Framing Silhouette */}
+        {/* FOREGROUND PLANE: Overhead Timber Beam, Corner Framing & Rising Warm Hearth Embers */}
         <DepthLayer depth="fore" blurScale={0.85}>
           <rect x={-80} y={-45} width={1440} height={82} fill="#180d07" opacity={0.92} />
           <rect x={-40} y={-40} width={82} height={780} fill="#180d07" opacity={0.86} />
           <rect x={1238} y={-40} width={82} height={780} fill="#180d07" opacity={0.86} />
+          {Array.from({ length: 14 }).map((_, i) => {
+            const ex = 150 + ((i * 89) % 980) + Math.sin(t * 2.1 + i) * 18;
+            const ey = 660 - (((t * (38 + (i % 4) * 14) + i * 73) % 580));
+            return <circle key={i} cx={ex} cy={ey} r={2.2 + (i % 3) * 1.1} fill="#ffd878" opacity={0.55} />;
+          })}
         </DepthLayer>
       </svg>
     </CinemaStageCamera>
@@ -382,9 +389,27 @@ export const WeddingBanquetFinaleV3: React.FC<{ t: number }> = ({ t }) => (
         <FullBodyRig x={705} groundY={638} facing={-1} view="front" emotion="happy" t={t} action="idle" scale={1.0} skin={SKIN_SNOW_WHITE} />
       </DepthLayer>
 
-      <DepthLayer depth="fore" blurScale={0.85}>
+      <DepthLayer depth="fore" blurScale={0.65}>
         <rect x={-45} y={-40} width={96} height={780} fill="#180e16" opacity={0.82} />
         <rect x={1229} y={-40} width={96} height={780} fill="#180e16" opacity={0.82} />
+        {/* Drifting Golden & Rose Wedding Petals */}
+        {Array.from({ length: 24 }).map((_, i) => {
+          const px = ((i * 137 + t * (28 + (i % 4) * 10) + Math.sin(t * 2 + i) * 32) % 1340) - 30;
+          const py = ((i * 93 + t * (44 + (i % 3) * 18)) % 760) - 20;
+          const rot = (t * 90 + i * 47) % 360;
+          return (
+            <ellipse
+              key={i}
+              cx={px}
+              cy={py}
+              rx={6.5}
+              ry={3.4}
+              transform={`rotate(${rot.toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})`}
+              fill={i % 2 === 0 ? "#ffb4c8" : "#ffe08c"}
+              opacity={0.78}
+            />
+          );
+        })}
       </DepthLayer>
     </svg>
   </CinemaStageCamera>
