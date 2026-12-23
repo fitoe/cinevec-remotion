@@ -20,7 +20,9 @@ import {
   MagicAuraRing,
   OverTheShoulderShot,
   StarrySkyBackdrop,
+  StoneMasonryPattern,
   TwoShotDialogue,
+  WoodPlankPattern,
   computeFilmDuration,
   getColorScript,
   evaluateSpeakerTrackCamera,
@@ -373,14 +375,19 @@ const V4CottageScene: React.FC<{ globalStart: number; preset?: "pan_reveal" | "m
     <MoodOptics mood="warm_hearth" lightX={640} lightY={85}>
       <CinemaStageCamera preset={preset} focusX={590 - track.panX} focusY={450} aperture={3.8} seed={`v4_cot_${preset}`}>
         <svg viewBox="0 0 1280 720" width="100%" height="100%">
+          <defs>
+            <WoodPlankPattern id="v4_cotWall" baseColor="#4a2b19" plankDark="#392012" plankLight="#5c3822" grainColor="#231209" orientation="horizontal" />
+            <WoodPlankPattern id="v4_cotFloor" baseColor="#2e1a0f" plankDark="#22130a" plankLight="#3c2315" grainColor="#140a05" orientation="vertical" />
+            <StoneMasonryPattern id="v4_hearthStone" baseColor="#40322c" stoneLight="#52423a" stoneDark="#2e231e" mortarColor="#1c1410" />
+          </defs>
           <DepthLayer depth="far" blurScale={0.5}>
-            <rect x={-140} y={-100} width={1560} height={920} fill="#462818" />
+            <rect x={-140} y={-100} width={1560} height={920} fill="url(#v4_cotWall)" />
             <rect x={545} y={138} width={190} height={182} rx={10} fill="#16283e" />
             <circle cx={675} cy={185} r={22} fill="#eef6ff" opacity={0.85} />
           </DepthLayer>
           <DepthLayer depth="mid" blurScale={0.3}>
             <rect x={545} y={138} width={190} height={182} rx={10} fill="none" stroke="#24140a" strokeWidth={12} />
-            <path d="M 178,605 L 178,425 Q 275,355 372,425 L 372,605 Z" fill="#3a2c26" stroke="#1e1410" strokeWidth={6} />
+            <path d="M 178,605 L 178,425 Q 275,355 372,425 L 372,605 Z" fill="url(#v4_hearthStone)" stroke="#1e1410" strokeWidth={6} />
             <path d="M 206,605 L 206,458 Q 275,408 344,458 L 344,605 Z" fill="#180e0a" />
             <path d={`M 244,580 Q 260,${515 + fire * 10} 275,535 Q 290,${505 - fire * 10} 306,580 Z`} fill="#ff7a24" />
             <GlowingLantern x={450} y={56} frame={frame} scale={1.08} />
@@ -388,7 +395,7 @@ const V4CottageScene: React.FC<{ globalStart: number; preset?: "pan_reveal" | "m
             <rect x={850} y={248} width={220} height={14} rx={3} fill="#2a180e" />
             <rect x={875} y={208} width={28} height={40} rx={6} fill="#c47a44" />
             <rect x={958} y={198} width={16} height={50} fill="#8c2e38" />
-            <rect x={-140} y={602} width={1560} height={200} fill="#2a180e" />
+            <rect x={-140} y={602} width={1560} height={200} fill="url(#v4_cotFloor)" />
             <AtmosphericLightPool cx={275} cy={622} rx={210} ry={34} color="#ff9d42" opacity={0.3} flicker={0.6} frame={frame} />
             <ellipse cx={640} cy={636} rx={290} ry={28} fill="#7e2c34" opacity={0.62} stroke="#d4a052" strokeWidth={3} />
           </DepthLayer>
@@ -620,11 +627,11 @@ const RENDERERS: Record<string, () => React.ReactNode> = {
       title="白雪公主 · 乌木与琉璃"
       mood="golden_triumph"
       entries={[
-        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v5.0" },
+        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v6.0" },
         { role: "原著故事", name: "格林兄弟《白雪公主》（1857）" },
-        { role: "渲染管线", name: "Remotion · Three.js HD-2D · 过肩镜头 & 动态道具光效" },
-        { role: "角色系统", name: "FullBodyRig 4-View · 物理次级运动 · 边缘受光微表演" },
-        { role: "质量门禁", name: "5 大自动化不变量门禁（骨骼/合成/物理/闪避/连贯度）" },
+        { role: "渲染管线", name: "Remotion · Three.js HD-2D · 绘本材质纹理 & OTS" },
+        { role: "角色系统", name: "FullBodyRig v6 · 雕塑下颌/腮红 · 物理次级运动" },
+        { role: "质量门禁", name: "6 大自动化门禁 + cinevec-doctor 全工程资产诊断" },
       ]}
     />
   ),
