@@ -15,6 +15,8 @@ export const SKIN_BIRTH_QUEEN: CharacterSkin = {
   strokeWidth: 2.5,
   garment: "dress",
   headgear: "crown",
+  hairStyle: "long",
+  capeColor: "#24344e",
   heightScale: 1.0,
 };
 
@@ -30,6 +32,8 @@ export const SKIN_EVIL_QUEEN: CharacterSkin = {
   strokeWidth: 2.4,
   garment: "dress",
   headgear: "crown",
+  hairStyle: "long",
+  capeColor: "#160822",
   heightScale: 1.05,
 };
 
@@ -60,6 +64,8 @@ export const SKIN_HUNTSMAN: CharacterSkin = {
   strokeWidth: 2.5,
   garment: "coat",
   headgear: "none",
+  hairStyle: "short",
+  capeColor: "#253424",
   heightScale: 1.08,
 };
 
