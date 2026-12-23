@@ -16,11 +16,14 @@ import {
   EndCreditsRoll,
   ExpositionMontage,
   FullBodyRig,
+  GlowingLantern,
+  MagicAuraRing,
   OverTheShoulderShot,
   StarrySkyBackdrop,
   TwoShotDialogue,
   computeFilmDuration,
   getColorScript,
+  evaluateSpeakerTrackCamera,
   evaluateSpeechEnvelope,
   evaluateWalkPath,
   type ColorScriptMood,
@@ -356,9 +359,19 @@ const V4CottageScene: React.FC<{ globalStart: number; preset?: "pan_reveal" | "m
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const fire = Math.sin(t * 9.5);
+  const track = evaluateSpeakerTrackCamera({
+    globalFrame: globalStart + frame,
+    voiceCues: V4_VOICE_CUES,
+    speakers: [
+      { speaker: "小矮人", x: 435 },
+      { speaker: "白雪公主", x: 640 },
+    ],
+    maxPanX: 38,
+    speakZoomBoost: 0.03,
+  });
   return (
     <MoodOptics mood="warm_hearth" lightX={640} lightY={85}>
-      <CinemaStageCamera preset={preset} focusX={590} focusY={450} aperture={3.8} seed={`v4_cot_${preset}`}>
+      <CinemaStageCamera preset={preset} focusX={590 - track.panX} focusY={450} aperture={3.8} seed={`v4_cot_${preset}`}>
         <svg viewBox="0 0 1280 720" width="100%" height="100%">
           <DepthLayer depth="far" blurScale={0.5}>
             <rect x={-140} y={-100} width={1560} height={920} fill="#462818" />
@@ -370,10 +383,13 @@ const V4CottageScene: React.FC<{ globalStart: number; preset?: "pan_reveal" | "m
             <path d="M 178,605 L 178,425 Q 275,355 372,425 L 372,605 Z" fill="#3a2c26" stroke="#1e1410" strokeWidth={6} />
             <path d="M 206,605 L 206,458 Q 275,408 344,458 L 344,605 Z" fill="#180e0a" />
             <path d={`M 244,580 Q 260,${515 + fire * 10} 275,535 Q 290,${505 - fire * 10} 306,580 Z`} fill="#ff7a24" />
+            <GlowingLantern x={450} y={56} frame={frame} scale={1.08} />
+            <GlowingLantern x={845} y={64} frame={frame + 18} scale={0.96} />
             <rect x={850} y={248} width={220} height={14} rx={3} fill="#2a180e" />
             <rect x={875} y={208} width={28} height={40} rx={6} fill="#c47a44" />
             <rect x={958} y={198} width={16} height={50} fill="#8c2e38" />
             <rect x={-140} y={602} width={1560} height={200} fill="#2a180e" />
+            <AtmosphericLightPool cx={275} cy={622} rx={210} ry={34} color="#ff9d42" opacity={0.3} flicker={0.6} frame={frame} />
             <ellipse cx={640} cy={636} rx={290} ry={28} fill="#7e2c34" opacity={0.62} stroke="#d4a052" strokeWidth={3} />
           </DepthLayer>
           <DepthLayer depth="hero">
@@ -538,6 +554,7 @@ const CoffinWrap: React.FC<{ showPrince?: boolean; snowAwake?: boolean }> = ({ s
 
             {snowAwake && (
               <>
+                <MagicAuraRing cx={590} cy={472} frame={frame} radius={118} color="#bfeaff" opacity={0.78} />
                 <DirectionalCastShadow x={590} groundY={604} lightX={940} lightY={135} height={175} />
                 <FullBodyRig x={590} groundY={604} lookAtX={360} t={t} action="talk" emotion="wonder" scale={1.04} lightX={940} skin={SKIN_SNOW_WHITE} />
               </>
@@ -603,11 +620,11 @@ const RENDERERS: Record<string, () => React.ReactNode> = {
       title="白雪公主 · 乌木与琉璃"
       mood="golden_triumph"
       entries={[
-        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v3.0" },
+        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v5.0" },
         { role: "原著故事", name: "格林兄弟《白雪公主》（1857）" },
-        { role: "渲染管线", name: "Remotion · Three.js HD-2D · Painterly Lighting & OTS" },
-        { role: "角色系统", name: "FullBodyRig 4-View · 物理次级运动 · 自动口型/投影" },
-        { role: "质量门禁", name: "1210 项生物力学 + 物理/视角/SVG 模糊回归审计" },
+        { role: "渲染管线", name: "Remotion · Three.js HD-2D · 过肩镜头 & 动态道具光效" },
+        { role: "角色系统", name: "FullBodyRig 4-View · 物理次级运动 · 边缘受光微表演" },
+        { role: "质量门禁", name: "5 大自动化不变量门禁（骨骼/合成/物理/闪避/连贯度）" },
       ]}
     />
   ),
