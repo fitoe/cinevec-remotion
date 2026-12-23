@@ -405,8 +405,8 @@ export const SevenMountainsHorizonV3: React.FC<{ t: number }> = ({ t }) => (
     <circle cx={882} cy={472} r={24} fill="#ffd86e" opacity={0.28 + 0.1 * Math.sin(t * 3)} />
     <circle cx={882} cy={472} r={6} fill="#fff2a8" />
 
-    {/* Snow White running gracefully toward the glowing cottage on the 7th ridge (speed synced to stride!) */}
-    <FullBodyRig x={210 + t * 112} groundY={665} facing={1} t={t} action="run" scale={0.78} skin={SKIN_SNOW_WHITE} />
+    {/* Snow White running gracefully in explicit SIDE profile view */}
+    <FullBodyRig x={210 + t * 112} groundY={665} facing={1} view="side" t={t} action="run" scale={0.78} skin={SKIN_SNOW_WHITE} />
   </svg>
 );
 
