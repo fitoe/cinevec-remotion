@@ -1,9 +1,15 @@
 import React from "react";
 import { interpolate, Easing } from "remotion";
-import { CrowdLayer, FullBodyRig, type CharacterSkin } from "@cinevec/engine";
-import { SKIN_EVIL_QUEEN, SKIN_SNOW_WHITE } from "./SnowWhiteStagesV3";
+import {
+  CrowdLayer,
+  FullBodyRig,
+  CinemaStageCamera,
+  DepthLayer,
+  type CharacterSkin,
+  type CinemaShotPreset,
+} from "@cinevec/engine";
+import { SKIN_SNOW_WHITE } from "./SnowWhiteStagesV3";
 
-// ===== NEW ACT 2 CHARACTER SKINS (All seamless FullBodyRig!) =====
 export const SKIN_DWARF_A: CharacterSkin = {
   name: "dwarf_doc",
   skinColor: "#f2d2b6",
@@ -70,117 +76,172 @@ export const SKIN_PRINCE: CharacterSkin = {
   heightScale: 1.09,
 };
 
-// ===== STAGE A: WARM WOODLAND COTTAGE (Chapter 2) =====
+// ===== STAGE A: RICHLY-DRESSED WOODLAND COTTAGE (4-Plane Multi-Plane Parallax!) =====
 export const WoodlandCottageStageV3: React.FC<{
   t: number;
   showDwarfs?: boolean;
   snowView?: "front" | "three_quarter" | "side" | "back";
   snowSpeaking?: number;
-}> = ({ t, showDwarfs = true, snowView = "three_quarter", snowSpeaking = 0 }) => (
-  <svg viewBox="0 0 1280 720" width="100%" height="100%">
-    <defs>
-      <linearGradient id="cottageWall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#3c2618" />
-        <stop offset="100%" stopColor="#5c3822" />
-      </linearGradient>
-      <radialGradient id="hearthGlow" cx="50%" cy="55%" r="52%">
-        <stop offset="0%" stopColor="#ffca72" stopOpacity={0.55 + 0.08 * Math.sin(t * 7.2)} />
-        <stop offset="100%" stopColor="#ff8c34" stopOpacity={0} />
-      </radialGradient>
-    </defs>
-    <rect width="1280" height="720" fill="url(#cottageWall)" />
-    {/* Timber Ceiling Beams */}
-    <rect x={0} y={0} width={1280} height={68} fill="#26160e" />
-    <rect x={160} y={68} width={34} height={540} fill="#2c1a10" />
-    <rect x={1086} y={68} width={34} height={540} fill="#2c1a10" />
-    {/* Warm Glowing Window */}
-    <rect x={545} y={135} width={190} height={190} rx={8} fill="#26384e" stroke="#24160e" strokeWidth={12} />
-    <line x1={640} y1={135} x2={640} y2={325} stroke="#24160e" strokeWidth={8} />
-    <line x1={545} y1={230} x2={735} y2={230} stroke="#24160e" strokeWidth={8} />
-    {/* Cozy Hearth Glow */}
-    <circle cx={290} cy={460} r={240} fill="url(#hearthGlow)" />
-    <rect x={215} y={400} width={150} height={210} rx={12} fill="#1f1410" stroke="#3c2618" strokeWidth={10} />
-    <ellipse cx={290} cy={555} rx={36} ry={28 + Math.sin(t * 9) * 5} fill="#ff9838" opacity={0.88} />
-    {/* Wooden Floor */}
-    <rect x={0} y={602} width={1280} height={118} fill="#2c1a10" />
-    <line x1={0} y1={602} x2={1280} y2={602} stroke="#4e301e" strokeWidth={3} />
+  cameraPreset?: CinemaShotPreset;
+}> = ({ t, showDwarfs = true, snowView = "three_quarter", snowSpeaking = 0, cameraPreset = "pan_reveal" }) => {
+  const fire = Math.sin(t * 9.5);
+  return (
+    <CinemaStageCamera preset={cameraPreset} focusX={600} focusY={450} aperture={3.8} seed="cottage_cam">
+      <svg viewBox="0 0 1280 720" width="100%" height="100%">
+        <defs>
+          <linearGradient id="cottageWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#2e1b10" />
+            <stop offset="100%" stopColor="#583620" />
+          </linearGradient>
+          <radialGradient id="hearthGlow" cx="50%" cy="55%" r="52%">
+            <stop offset="0%" stopColor="#ffd07a" stopOpacity={0.62 + 0.08 * fire} />
+            <stop offset="48%" stopColor="#ff9438" stopOpacity={0.22 + 0.04 * fire} />
+            <stop offset="100%" stopColor="#ff8c34" stopOpacity={0} />
+          </radialGradient>
+        </defs>
 
-    {/* Snow White */}
-    <FullBodyRig
-      x={640}
-      groundY={628}
-      facing={-1}
-      view={snowView}
-      t={t}
-      action="talk"
-      scale={0.98}
-      speaking={snowSpeaking}
-      skin={SKIN_SNOW_WHITE}
-    />
+        {/* FAR PLANE: Moonlit Forest Glimpsed Through Cottage Window */}
+        <DepthLayer depth="far" blurScale={0.5}>
+          <rect x={-140} y={-100} width={1560} height={920} fill="url(#cottageWall)" />
+          {/* Timber Wall Planks */}
+          <g stroke="#28160c" strokeWidth={2} opacity={0.45}>
+            {[160, 260, 360, 460, 560].map((py) => (
+              <line key={py} x1={-120} y1={py} x2={1400} y2={py} />
+            ))}
+          </g>
+          <rect x={545} y={138} width={190} height={182} rx={10} fill="#16283e" />
+          <circle cx={675} cy={185} r={22} fill="#eef6ff" opacity={0.85} />
+          <path d="M 545,320 Q 595,250 645,280 T 735,260 L 735,320 Z" fill="#0d1c28" />
+        </DepthLayer>
 
-    {/* Dwarfs gathered warmly on both sides */}
-    {showDwarfs && (
-      <>
-        <FullBodyRig x={435} groundY={628} facing={1} view="three_quarter" t={t} action="talk" scale={0.96} skin={SKIN_DWARF_A} />
-        <FullBodyRig x={820} groundY={628} facing={-1} view="three_quarter" t={t + 0.8} action="idle" scale={0.96} skin={SKIN_DWARF_B} />
-        <FullBodyRig x={950} groundY={628} facing={-1} view="three_quarter" t={t + 1.4} action="idle" scale={0.92} skin={SKIN_DWARF_A} />
-      </>
-    )}
-  </svg>
-);
+        {/* MID PLANE: Stone-Arch Hearth, Timber Beams, Apothecary Shelf & Wrought-Iron Chandelier */}
+        <DepthLayer depth="mid" blurScale={0.3}>
+          {/* Window Frame + Checked Curtains */}
+          <rect x={545} y={138} width={190} height={182} rx={10} fill="none" stroke="#24140a" strokeWidth={12} />
+          <line x1={640} y1={138} x2={640} y2={320} stroke="#24140a" strokeWidth={8} />
+          <line x1={545} y1={229} x2={735} y2={229} stroke="#24140a" strokeWidth={8} />
+          <path d="M 538,136 L 575,136 Q 560,230 572,320 L 538,320 Z" fill="#8e2c34" opacity={0.85} />
+          <path d="M 705,136 L 742,136 L 742,320 L 708,320 Q 720,230 705,136 Z" fill="#8e2c34" opacity={0.85} />
+
+          {/* Stone-Arch Fireplace & Dancing Layered Flames */}
+          <circle cx={275} cy={475} r={260} fill="url(#hearthGlow)" />
+          <path d="M 178,605 L 178,425 Q 275,355 372,425 L 372,605 Z" fill="#3a2c26" stroke="#1e1410" strokeWidth={6} />
+          <path d="M 206,605 L 206,458 Q 275,408 344,458 L 344,605 Z" fill="#180e0a" />
+          {/* Wooden Logs & 3-Layer Animated Fire */}
+          <rect x={232} y={576} width={86} height={16} rx={6} fill="#3d2214" />
+          <path d={`M 244,580 Q 260,${515 + fire * 10} 275,535 Q 290,${505 - fire * 10} 306,580 Z`} fill="#ff7a24" />
+          <path d={`M 255,580 Q 275,${530 - fire * 8} 295,580 Z`} fill="#ffe070" />
+
+          {/* Wooden Wall Shelf with Ceramic Jars, Lantern & Books */}
+          <rect x={850} y={248} width={220} height={14} rx={3} fill="#2a180e" stroke="#160c06" strokeWidth={2} />
+          <rect x={875} y={208} width={28} height={40} rx={6} fill="#c47a44" stroke="#24140a" strokeWidth={2} />
+          <rect x={918} y={218} width={22} height={30} rx={4} fill="#5c8a6c" stroke="#24140a" strokeWidth={2} />
+          <rect x={958} y={198} width={16} height={50} fill="#8c2e38" stroke="#24140a" strokeWidth={2} />
+          <rect x={976} y={204} width={15} height={44} fill="#3c5c84" stroke="#24140a" strokeWidth={2} />
+          <rect x={1008} y={214} width={32} height={34} rx={8} fill="#d8a852" stroke="#24140a" strokeWidth={2} />
+
+          {/* Hanging Wrought-Iron Chandelier */}
+          <line x1={640} y1={-40} x2={640} y2={88} stroke="#1c1410" strokeWidth={5} />
+          <path d="M 555,88 Q 640,108 725,88" fill="none" stroke="#1c1410" strokeWidth={6} />
+          {[565, 640, 715].map((cx, i) => (
+            <g key={i}>
+              <rect x={cx - 4} y={66} width={8} height={22} fill="#fff4d4" />
+              <ellipse cx={cx} cy={58} rx={4.5} ry={9 + fire * 1.5} fill="#ffe484" />
+            </g>
+          ))}
+
+          {/* Perspective Wooden Floorboards & Woven Rug */}
+          <rect x={-140} y={602} width={1560} height={200} fill="#2a180e" />
+          <ellipse cx={640} cy={636} rx={290} ry={28} fill="#7e2c34" opacity={0.62} stroke="#d4a052" strokeWidth={3} />
+        </DepthLayer>
+
+        {/* HERO PLANE: Snow White & Dwarfs */}
+        <DepthLayer depth="hero">
+          <FullBodyRig
+            x={640}
+            groundY={628}
+            lookAtX={435}
+            view={snowView}
+            t={t}
+            action="talk"
+            scale={0.98}
+            speaking={snowSpeaking}
+            skin={SKIN_SNOW_WHITE}
+          />
+          {showDwarfs && (
+            <>
+              <FullBodyRig x={435} groundY={628} lookAtX={640} t={t} action="talk" scale={0.96} skin={SKIN_DWARF_A} />
+              <FullBodyRig x={820} groundY={628} lookAtX={640} t={t + 0.8} action="idle" scale={0.96} skin={SKIN_DWARF_B} />
+              <FullBodyRig x={950} groundY={628} lookAtX={640} t={t + 1.4} action="idle" scale={0.92} skin={SKIN_DWARF_A} />
+            </>
+          )}
+        </DepthLayer>
+
+        {/* FOREGROUND PLANE: Overhead Timber Beam & Corner Framing Silhouette */}
+        <DepthLayer depth="fore" blurScale={0.85}>
+          <rect x={-80} y={-45} width={1440} height={82} fill="#180d07" opacity={0.92} />
+          <rect x={-40} y={-40} width={82} height={780} fill="#180d07" opacity={0.86} />
+          <rect x={1238} y={-40} width={82} height={780} fill="#180d07" opacity={0.86} />
+        </DepthLayer>
+      </svg>
+    </CinemaStageCamera>
+  );
+};
 
 // ===== STAGE B: COTTAGE DOORWAY — PEDDLER OFFERS POISONED APPLE =====
-export const CottageDoorAppleStageV3: React.FC<{ t: number; peddlerSpeaking?: number }> = ({
-  t,
-  peddlerSpeaking = 0,
-}) => (
-  <svg viewBox="0 0 1280 720" width="100%" height="100%">
-    <defs>
-      <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#1b2638" />
-        <stop offset="55%" stopColor="#58464c" />
-        <stop offset="100%" stopColor="#8c6c56" />
-      </linearGradient>
-    </defs>
-    <rect width="1280" height="720" fill="url(#duskSky)" />
-    {/* Dark Forest Pines */}
-    {[90, 220, 1020, 1170].map((px, i) => (
-      <polygon key={i} points={`${px - 80},590 ${px},140 ${px + 80},590`} fill="#101c22" />
-    ))}
-    {/* Cottage Porch Facade */}
-    <rect x={300} y={145} width={680} height={460} fill="#4c3020" stroke="#22140c" strokeWidth={5} />
-    <polygon points="240,155 640,40 1040,155" fill="#2a1810" stroke="#180e0a" strokeWidth={4} />
-    {/* Open Doorway */}
-    <rect x={545} y={285} width={190} height={320} fill="#ffcf7c" opacity={0.3} />
-    <rect x={545} y={285} width={190} height={320} fill="none" stroke="#20120c" strokeWidth={10} />
-    {/* Ground */}
-    <rect x={0} y={602} width={1280} height={118} fill="#1f1d18" />
+export const CottageDoorAppleStageV3: React.FC<{
+  t: number;
+  peddlerSpeaking?: number;
+  cameraPreset?: CinemaShotPreset;
+}> = ({ t, peddlerSpeaking = 0, cameraPreset = "tension_handheld" }) => (
+  <CinemaStageCamera preset={cameraPreset} focusX={590} focusY={440} aperture={4.2} seed="apple_door_cam">
+    <svg viewBox="0 0 1280 720" width="100%" height="100%">
+      <defs>
+        <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#162034" />
+          <stop offset="55%" stopColor="#58424c" />
+          <stop offset="100%" stopColor="#947058" />
+        </linearGradient>
+      </defs>
 
-    {/* Disguised Evil Queen offering bright red poisoned apple */}
-    <FullBodyRig
-      x={455}
-      groundY={628}
-      facing={1}
-      view="three_quarter"
-      t={t}
-      action="offer"
-      scale={1.0}
-      speaking={peddlerSpeaking}
-      handProp={<circle cx={0} cy={-4} r={11} fill="#d91e30" stroke="#180a0c" strokeWidth={2} />}
-      skin={SKIN_PEDDLER}
-    />
-    {/* Snow White at threshold */}
-    <FullBodyRig
-      x={725}
-      groundY={628}
-      facing={-1}
-      view="three_quarter"
-      t={t}
-      action="idle"
-      scale={0.98}
-      skin={SKIN_SNOW_WHITE}
-    />
-  </svg>
+      <DepthLayer depth="far" blurScale={0.55}>
+        <rect x={-140} y={-100} width={1560} height={920} fill="url(#duskSky)" />
+        <path d="M -140,560 Q 120,350 340,440 T 940,420 T 1420,380 L 1420,640 L -140,640 Z" fill="#121e24" />
+      </DepthLayer>
+
+      <DepthLayer depth="mid" blurScale={0.3}>
+        {/* Cozy Timber-Framed Cottage Porch */}
+        <rect x={290} y={145} width={700} height={465} fill="#4c3020" stroke="#22140c" strokeWidth={5} />
+        <path d="M 225,160 L 640,32 L 1055,160 Z" fill="#26150d" stroke="#140a06" strokeWidth={4} />
+        {/* Timber framing beams */}
+        <line x1={380} y1={155} x2={380} y2={605} stroke="#28160d" strokeWidth={12} />
+        <line x1={900} y1={155} x2={900} y2={605} stroke="#28160d" strokeWidth={12} />
+        {/* Open Arched Doorway with Warm Interior Glow */}
+        <path d="M 545,605 L 545,320 Q 640,262 735,320 L 735,605 Z" fill="#ffcf7c" opacity={0.32} stroke="#20120c" strokeWidth={10} />
+        <rect x={-140} y={602} width={1560} height={180} fill="#1d1a16" />
+      </DepthLayer>
+
+      <DepthLayer depth="hero">
+        <FullBodyRig
+          x={455}
+          groundY={628}
+          lookAtX={725}
+          t={t}
+          action="offer"
+          scale={1.0}
+          speaking={peddlerSpeaking}
+          handProp={<circle cx={0} cy={-4} r={11} fill="#d91e30" stroke="#180a0c" strokeWidth={2} />}
+          skin={SKIN_PEDDLER}
+        />
+        <FullBodyRig x={725} groundY={628} lookAtX={455} t={t} action="idle" scale={0.98} skin={SKIN_SNOW_WHITE} />
+      </DepthLayer>
+
+      <DepthLayer depth="fore" blurScale={0.9}>
+        <path d="M -80,-40 Q 140,120 280,20 L -80,220 Z" fill="#080d0e" opacity={0.9} />
+        <path d="M 1360,-40 Q 1140,120 1000,20 L 1360,220 Z" fill="#080d0e" opacity={0.9} />
+      </DepthLayer>
+    </svg>
+  </CinemaStageCamera>
 );
 
 // ===== ECU: HALF-RED / HALF-WHITE POISONED APPLE =====
@@ -198,114 +259,132 @@ export const PoisonAppleECUV3: React.FC<{ progress: number }> = ({ progress }) =
       <rect width="1280" height="720" fill="#0d0814" />
       <circle cx={640} cy={360} r={340} fill="url(#appleHalo)" />
       <g transform={`translate(640,360) scale(${zoom.toFixed(4)})`}>
-        {/* Stem & Green Leaf */}
         <path d="M 0,-132 Q 12,-195 36,-205" fill="none" stroke="#4c2c1c" strokeWidth={12} strokeLinecap="round" />
         <path d="M 10,-168 Q 78,-212 104,-146 Q 48,-128 10,-168 Z" fill="#3a8a44" stroke="#18321c" strokeWidth={4} />
-        {/* Left White Pure Half */}
         <path d="M 0,-135 C -125,-155 -175,-20 -130,90 C -95,165 -25,155 0,138 Z" fill="#f8f2e4" stroke="#2a1c1e" strokeWidth={5} />
-        {/* Right Crimson Poisoned Half */}
         <path d="M 0,-135 C 125,-155 175,-20 130,90 C 95,165 25,155 0,138 Z" fill="#c9182b" stroke="#2a0a10" strokeWidth={5} />
-        {/* Glossy Highlight */}
         <ellipse cx={72} cy={-45} rx={22} ry={48} transform="rotate(18 72 -45)" fill="#ff8e9e" opacity={0.55} />
       </g>
     </svg>
   );
 };
 
-// ===== STAGE C: GLASS COFFIN ON MOUNTAIN SUMMIT (Chapters 3-4) =====
-export const GlassCoffinSummitV3: React.FC<{ t: number; showPrince?: boolean; snowAwake?: boolean }> = ({
-  t,
-  showPrince = true,
-  snowAwake = false,
-}) => (
-  <svg viewBox="0 0 1280 720" width="100%" height="100%">
-    <defs>
-      <linearGradient id="summitSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#14223a" />
-        <stop offset="55%" stopColor="#3c5274" />
-        <stop offset="100%" stopColor="#c8b098" />
-      </linearGradient>
-    </defs>
-    <rect width="1280" height="720" fill="url(#summitSky)" />
-    {/* Distant Snow Peaks */}
-    <polygon points="0,720 190,340 390,540 620,280 860,520 1090,320 1280,500 1280,720" fill="#222a40" opacity={0.75} />
-    {/* Summit Stone Plateau */}
-    <rect x={0} y={565} width={1280} height={155} fill="#262c38" />
-    {/* Ornate Gilded Glass Coffin Pedestal */}
-    <rect x={475} y={505} width={330} height={68} rx={6} fill="#3a2c24" stroke="#d8b054" strokeWidth={4} />
-    <rect x={495} y={425} width={290} height={86} rx={18} fill="#b8ecff" fillOpacity={0.28} stroke="#f2cc6e" strokeWidth={5} />
-    {!snowAwake && (
-      /* Sleeping Snow White silhouette inside glass coffin */
-      <g transform="translate(640, 482)">
-        <ellipse cx={-92} cy={-8} rx={22} ry={18} fill="#fff2eb" stroke="#181422" strokeWidth={2} />
-        <path d="M -112,-14 C -114,-34 -74,-34 -72,-10 L -88,-6 Z" fill="#0e0c14" />
-        <rect x={-72} y={-22} width={66} height={30} rx={8} fill="#20488e" />
-        <path d="M -8,-24 L 118,-12 L 118,16 L -8,14 Z" fill="#e8be4a" />
-      </g>
-    )}
-    {snowAwake && (
-      <FullBodyRig x={640} groundY={628} facing={-1} view="front" t={t} action="idle" scale={0.98} skin={SKIN_SNOW_WHITE} />
-    )}
+// ===== STAGE C: GLASS COFFIN ON MOUNTAIN SUMMIT (4-Plane Misty Alpine Parallax!) =====
+export const GlassCoffinSummitV3: React.FC<{
+  t: number;
+  showPrince?: boolean;
+  snowAwake?: boolean;
+  cameraPreset?: CinemaShotPreset;
+}> = ({ t, showPrince = true, snowAwake = false, cameraPreset = "slow_push_in" }) => (
+  <CinemaStageCamera preset={cameraPreset} focusX={640} focusY={450} aperture={4.2} seed="coffin_cam">
+    <svg viewBox="0 0 1280 720" width="100%" height="100%">
+      <defs>
+        <linearGradient id="summitSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#101d36" />
+          <stop offset="52%" stopColor="#344c72" />
+          <stop offset="100%" stopColor="#d2b89c" />
+        </linearGradient>
+      </defs>
 
-    {/* Noble Prince standing watchfully (back/3q view for regal storytelling!) */}
-    {showPrince && (
-      <FullBodyRig
-        x={385}
-        groundY={628}
-        facing={1}
-        view="three_quarter"
-        t={t}
-        action="talk"
-        scale={1.04}
-        skin={SKIN_PRINCE}
-      />
-    )}
-    {/* Dwarfs flanking right */}
-    <FullBodyRig x={895} groundY={628} facing={-1} view="three_quarter" t={t} action="idle" scale={0.95} skin={SKIN_DWARF_A} />
-    <FullBodyRig x={990} groundY={628} facing={-1} view="three_quarter" t={t + 0.5} action="idle" scale={0.92} skin={SKIN_DWARF_B} />
-  </svg>
+      <DepthLayer depth="far" blurScale={0.5}>
+        <rect x={-160} y={-100} width={1600} height={920} fill="url(#summitSky)" />
+        {/* Organic Curved Snow-Capped Peaks & Cloud Bank */}
+        <path d="M -160,640 Q 80,310 310,435 T 690,285 T 1090,395 T 1460,320 L 1460,740 L -160,740 Z" fill="#222d48" opacity={0.82} />
+        <ellipse cx={640} cy={490} rx={720} ry={58} fill="#dce8f8" opacity={0.16} style={{ filter: "blur(24px)" }} />
+      </DepthLayer>
+
+      <DepthLayer depth="mid" blurScale={0.25}>
+        {/* Mossy Stone Sanctuary Plateau & Carved Pillars */}
+        <path d="M -160,565 Q 640,540 1460,565 L 1460,760 L -160,760 Z" fill="#242b38" />
+        <rect x={465} y={505} width={350} height={70} rx={6} fill="#3a2c24" stroke="#d8b054" strokeWidth={4} />
+        <rect x={490} y={422} width={300} height={88} rx={18} fill="#b8ecff" fillOpacity={0.26} stroke="#f2cc6e" strokeWidth={5} />
+        {/* Glass reflection streaks */}
+        <line x1={525} y1={432} x2={575} y2={502} stroke="#ffffff" strokeWidth={10} opacity={0.18} />
+        <line x1={685} y1={432} x2={725} y2={502} stroke="#ffffff" strokeWidth={6} opacity={0.14} />
+      </DepthLayer>
+
+      <DepthLayer depth="hero">
+        {!snowAwake && (
+          <g transform="translate(640, 482)">
+            <ellipse cx={-92} cy={-8} rx={22} ry={18} fill="#fff2eb" stroke="#181422" strokeWidth={2} />
+            <path d="M -112,-14 C -114,-34 -74,-34 -72,-10 L -88,-6 Z" fill="#0e0c14" />
+            <rect x={-72} y={-22} width={66} height={30} rx={8} fill="#20488e" />
+            <path d="M -8,-24 L 118,-12 L 118,16 L -8,14 Z" fill="#e8be4a" />
+          </g>
+        )}
+        {snowAwake && (
+          <FullBodyRig x={640} groundY={628} lookAtX={385} t={t} action="idle" scale={0.98} skin={SKIN_SNOW_WHITE} />
+        )}
+        {showPrince && (
+          <FullBodyRig x={385} groundY={628} lookAtX={640} t={t} action="talk" scale={1.04} skin={SKIN_PRINCE} />
+        )}
+        <FullBodyRig x={895} groundY={628} lookAtX={640} t={t} action="idle" scale={0.95} skin={SKIN_DWARF_A} />
+        <FullBodyRig x={990} groundY={628} lookAtX={640} t={t + 0.5} action="idle" scale={0.92} skin={SKIN_DWARF_B} />
+      </DepthLayer>
+
+      <DepthLayer depth="fore" blurScale={0.85}>
+        <path d="M -60,760 Q 70,580 210,760 Z" fill="#0b101a" opacity={0.88} />
+        <path d="M 1070,760 Q 1210,580 1340,760 Z" fill="#0b101a" opacity={0.88} />
+      </DepthLayer>
+    </svg>
+  </CinemaStageCamera>
 );
 
-// ===== STAGE D: EPIC GOLDEN SUNLIGHT WEDDING FINALE (with CrowdLayer!) =====
+// ===== STAGE D: EPIC GOLDEN SUNLIGHT WEDDING FINALE (Grand Pull-Back Camera + Gothic Palace!) =====
 export const WeddingBanquetFinaleV3: React.FC<{ t: number }> = ({ t }) => (
-  <svg viewBox="0 0 1280 720" width="100%" height="100%">
-    <defs>
-      <linearGradient id="goldSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stopColor="#3c2848" />
-        <stop offset="48%" stopColor="#c87854" />
-        <stop offset="100%" stopColor="#ffdfa0" />
-      </linearGradient>
-    </defs>
-    <rect width="1280" height="720" fill="url(#goldSky)" />
-    {/* Sunburst Halo */}
-    <circle cx={640} cy={300} r={220} fill="#fff2c8" opacity={0.38} style={{ filter: "blur(32px)" }} />
-    {/* Grand Sunlit Palace Arches */}
-    <rect x={280} y={190} width={720} height={350} fill="#362230" opacity={0.82} />
-    <polygon points="260,190 360,65 460,190" fill="#2a1a28" />
-    <polygon points="540,190 640,38 740,190" fill="#2a1a28" />
-    <polygon points="820,190 920,65 1020,190" fill="#2a1a28" />
-    {[340, 480, 620, 760, 900].map((wx, i) => (
-      <rect key={i} x={wx} y={260} width={38} height={92} rx={19} fill="#ffe89c" opacity={0.82} />
-    ))}
-    {/* Red Carpet & Marble Plaza */}
-    <rect x={0} y={530} width={1280} height={190} fill="#3a282c" />
-    <polygon points="520,530 760,530 880,720 400,720" fill="#a82034" opacity={0.9} />
+  <CinemaStageCamera preset="pull_back_finale" focusX={640} focusY={460} aperture={3.6} seed="wedding_cam">
+    <svg viewBox="0 0 1280 720" width="100%" height="100%">
+      <defs>
+        <linearGradient id="goldSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#322042" />
+          <stop offset="46%" stopColor="#c87450" />
+          <stop offset="100%" stopColor="#ffe4a4" />
+        </linearGradient>
+      </defs>
 
-    {/* EPIC SCALE: Procedural Royal Wedding Guests */}
-    <CrowdLayer
-      count={32}
-      t={t}
-      mode="pedestrians"
-      groundRange={[540, 595]}
-      direction={0}
-      speed={22}
-      palette={["#5e2c44", "#2e3c64", "#7c5838", "#3a4c42", "#6e4c64"]}
-      fogColor="#d8a884"
-      seed={2026}
-    />
+      <DepthLayer depth="far" blurScale={0.4}>
+        <rect x={-160} y={-100} width={1600} height={920} fill="url(#goldSky)" />
+        <circle cx={640} cy={270} r={240} fill="#fff4cc" opacity={0.42} style={{ filter: "blur(34px)" }} />
+      </DepthLayer>
 
-    {/* Royal Couple centered in explicit FRONT view! */}
-    <FullBodyRig x={575} groundY={638} facing={1} view="front" t={t} action="idle" scale={1.06} skin={SKIN_PRINCE} />
-    <FullBodyRig x={705} groundY={638} facing={-1} view="front" t={t} action="idle" scale={1.0} skin={SKIN_SNOW_WHITE} />
-  </svg>
+      <DepthLayer depth="mid" blurScale={0.25}>
+        {/* Sunlit Gothic Cathedral Palace */}
+        <g fill="#362232" stroke="#64424c" strokeWidth={2}>
+          <rect x={260} y={240} width={760} height={300} />
+          <path d="M 240,240 L 350,72 L 460,240 Z" fill="#2a1928" />
+          <path d="M 505,240 L 640,22 L 775,240 Z" fill="#2a1928" />
+          <path d="M 820,240 L 930,72 L 1040,240 Z" fill="#2a1928" />
+          <circle cx={640} cy={295} r={46} fill="#ffe89c" opacity={0.55} stroke="#f2c868" strokeWidth={3} />
+          {[330, 460, 790, 920].map((wx, i) => (
+            <path key={i} d={`M ${wx},380 L ${wx},295 Q ${wx + 18},270 ${wx + 36},295 L ${wx + 36},380 Z`} fill="#ffea9e" opacity={0.82} stroke="none" />
+          ))}
+        </g>
+        {/* Marble Plaza + Crimson Royal Carpet */}
+        <rect x={-160} y={530} width={1600} height={240} fill="#3a282c" />
+        <polygon points="520,530 760,530 890,740 390,740" fill="#a82034" opacity={0.92} stroke="#f2c868" strokeWidth={3} />
+        {/* 32 Procedural Royal Wedding Guests */}
+        <CrowdLayer
+          count={32}
+          t={t}
+          mode="pedestrians"
+          groundRange={[540, 595]}
+          direction={0}
+          speed={22}
+          palette={["#5e2c44", "#2e3c64", "#7c5838", "#3a4c42", "#6e4c64"]}
+          fogColor="#d8a884"
+          seed={2026}
+        />
+      </DepthLayer>
+
+      <DepthLayer depth="hero">
+        <FullBodyRig x={575} groundY={638} facing={1} view="front" t={t} action="idle" scale={1.06} skin={SKIN_PRINCE} />
+        <FullBodyRig x={705} groundY={638} facing={-1} view="front" t={t} action="idle" scale={1.0} skin={SKIN_SNOW_WHITE} />
+      </DepthLayer>
+
+      <DepthLayer depth="fore" blurScale={0.85}>
+        <rect x={-45} y={-40} width={96} height={780} fill="#180e16" opacity={0.82} />
+        <rect x={1229} y={-40} width={96} height={780} fill="#180e16" opacity={0.82} />
+      </DepthLayer>
+    </svg>
+  </CinemaStageCamera>
 );
