@@ -162,6 +162,7 @@ export const WoodlandCottageStageV3: React.FC<{
             groundY={628}
             lookAtX={435}
             view={snowView}
+            emotion="happy"
             t={t}
             action="talk"
             scale={0.98}
@@ -170,9 +171,9 @@ export const WoodlandCottageStageV3: React.FC<{
           />
           {showDwarfs && (
             <>
-              <FullBodyRig x={435} groundY={628} lookAtX={640} t={t} action="talk" scale={0.96} skin={SKIN_DWARF_A} />
-              <FullBodyRig x={820} groundY={628} lookAtX={640} t={t + 0.8} action="idle" scale={0.96} skin={SKIN_DWARF_B} />
-              <FullBodyRig x={950} groundY={628} lookAtX={640} t={t + 1.4} action="idle" scale={0.92} skin={SKIN_DWARF_A} />
+              <FullBodyRig x={435} groundY={628} lookAtX={640} emotion="wonder" t={t} action="talk" scale={0.96} skin={SKIN_DWARF_A} />
+              <FullBodyRig x={820} groundY={628} lookAtX={640} emotion="happy" t={t + 0.8} action="idle" scale={0.96} skin={SKIN_DWARF_B} />
+              <FullBodyRig x={950} groundY={628} lookAtX={640} emotion="happy" t={t + 1.4} action="idle" scale={0.92} skin={SKIN_DWARF_A} />
             </>
           )}
         </DepthLayer>
@@ -377,8 +378,8 @@ export const WeddingBanquetFinaleV3: React.FC<{ t: number }> = ({ t }) => (
       </DepthLayer>
 
       <DepthLayer depth="hero">
-        <FullBodyRig x={575} groundY={638} facing={1} view="front" t={t} action="idle" scale={1.06} skin={SKIN_PRINCE} />
-        <FullBodyRig x={705} groundY={638} facing={-1} view="front" t={t} action="idle" scale={1.0} skin={SKIN_SNOW_WHITE} />
+        <FullBodyRig x={575} groundY={638} facing={1} view="front" emotion="happy" t={t} action="idle" scale={1.06} skin={SKIN_PRINCE} />
+        <FullBodyRig x={705} groundY={638} facing={-1} view="front" emotion="happy" t={t} action="idle" scale={1.0} skin={SKIN_SNOW_WHITE} />
       </DepthLayer>
 
       <DepthLayer depth="fore" blurScale={0.85}>

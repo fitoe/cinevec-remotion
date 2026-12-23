@@ -180,6 +180,7 @@ export const EbonyWindowStageV3: React.FC<{
             groundY={606}
             facing={1}
             view="three_quarter"
+            emotion="wonder"
             t={t}
             action="talk"
             scale={1.06}
@@ -391,6 +392,7 @@ export const MirrorHallRackFocusV3: React.FC<{
               x={showHuntsman ? 420 : 455}
               groundY={642}
               lookAtX={showHuntsman ? 640 : 910}
+              emotion={queenAction === "point" || queenAction === "shock" ? "angry" : "neutral"}
               t={t}
               action={queenAction}
               scale={1.08}
@@ -507,6 +509,7 @@ export const DeepForestStageV3: React.FC<{
           x={455}
           groundY={635}
           lookAtX={745}
+          emotion={snowWhiteAction === "kneel" ? "sad" : "neutral"}
           t={t}
           action={huntsmanAction}
           scale={1.08}
@@ -517,6 +520,7 @@ export const DeepForestStageV3: React.FC<{
           x={745}
           groundY={635}
           lookAtX={455}
+          emotion={snowWhiteAction === "kneel" ? "fear" : "wonder"}
           t={t}
           action={snowWhiteAction}
           scale={1.04}
