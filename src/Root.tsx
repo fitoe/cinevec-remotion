@@ -8,15 +8,23 @@ import { ChapterPlayer } from "./engine/ChapterPlayer";
 import { RebirthV2Ep01Film, REBIRTH_V2_EP01_FRAMES } from "./rebirth_v2/RebirthV2Ep01Film";
 import { Rebirth3DEp01Film, REBIRTH_3D_EP01_FRAMES } from "./rebirth_3d/Rebirth3DEp01Film";
 import { HuobaoAiEp01Film, HUOBAO_AI_EP01_FRAMES } from "./huobao_ep01/HuobaoAiEp01Film";
-import { RiveActorPoCDemo, RIVE_POC_FRAMES } from "./cinema-lab/RiveActorPoCDemo";
 import { CinemaLabOpticsDemo, CINEMA_LAB_FRAMES } from "./cinema-lab/CinemaLabOpticsDemo";
 import { CinemaLabHD2DStage, CINEMA_LAB_HD2D_FRAMES } from "./cinema-lab/CinemaLabHD2DStage";
 import { FullBodyRigDemo, FULLBODY_RIG_DEMO_FRAMES } from "./cinema-lab/FullBodyRigDemo";
 import { CinemaStorytellingDemo, STORYTELLING_DEMO_FRAMES } from "./cinema-lab/CinemaStorytellingDemo";
+import { SnowWhiteV3Film, SNOW_WHITE_V3_FRAMES } from "./snow-white-v3/SnowWhiteV3Film";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SnowWhiteV3"
+        component={SnowWhiteV3Film}
+        durationInFrames={SNOW_WHITE_V3_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="CinemaStorytellingDemo"
         component={CinemaStorytellingDemo}
@@ -45,14 +53,6 @@ export const RemotionRoot: React.FC = () => {
         id="CinemaLabHD2D"
         component={CinemaLabHD2DStage}
         durationInFrames={CINEMA_LAB_HD2D_FRAMES}
-        fps={24}
-        width={1280}
-        height={720}
-      />
-      <Composition
-        id="RivePoCDemo"
-        component={RiveActorPoCDemo}
-        durationInFrames={RIVE_POC_FRAMES}
         fps={24}
         width={1280}
         height={720}
