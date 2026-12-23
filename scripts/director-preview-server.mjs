@@ -31,6 +31,33 @@ const { build } = await import(pathToFileURL(esbuildPkg).href);
 const bundlePath = path.join(DIST_DIR, "director-app.js");
 
 let BUILD_VERSION = Date.now();
+let LAST_BUILD_MAX_MTIME = 0;
+let ACTIVE_REBUILD = null;
+
+const WATCH_DIRS = [
+  path.join(ROOT, "src"),
+  path.resolve(ROOT, "..", "cinevec-engine", "src"),
+];
+
+function getLatestSourceMtime(dir) {
+  let max = 0;
+  if (!fs.existsSync(dir)) return max;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      const sub = getLatestSourceMtime(full);
+      if (sub > max) max = sub;
+    } else if (/\.(ts|tsx|js|jsx|mjs|json|css)$/i.test(entry.name)) {
+      const m = fs.statSync(full).mtimeMs;
+      if (m > max) max = m;
+    }
+  }
+  return max;
+}
+
+function getAllSourceMaxMtime() {
+  return Math.max(...WATCH_DIRS.map(getLatestSourceMtime));
+}
 
 async function buildUiBundle() {
   const t0 = Date.now();
@@ -45,8 +72,20 @@ async function buildUiBundle() {
     define: { "process.env.NODE_ENV": '"production"' },
     minify: true,
   });
+  LAST_BUILD_MAX_MTIME = getAllSourceMaxMtime();
   BUILD_VERSION = Date.now();
   console.log(`[DirectorPreview] Built clean cinema UI bundle (v=${BUILD_VERSION}) in ${Date.now() - t0}ms`);
+}
+
+async function ensureFreshBundle() {
+  const latest = getAllSourceMaxMtime();
+  if (latest <= LAST_BUILD_MAX_MTIME) return;
+  if (!ACTIVE_REBUILD) {
+    ACTIVE_REBUILD = buildUiBundle().finally(() => {
+      ACTIVE_REBUILD = null;
+    });
+  }
+  await ACTIVE_REBUILD;
 }
 
 await buildUiBundle();
@@ -344,11 +383,13 @@ const server = http.createServer(async (req, res) => {
     Expires: "0",
   };
   if (pathname === "/" || pathname === "/index.html") {
+    await ensureFreshBundle();
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", ...NO_CACHE });
     res.end(INDEX_HTML(false));
     return;
   }
   if (pathname === "/director-app.js") {
+    await ensureFreshBundle();
     res.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8", ...NO_CACHE });
     fs.createReadStream(bundlePath).pipe(res);
     return;

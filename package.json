@@ -16,6 +16,7 @@
     "harvest:assets": "node scripts/auto-harvest-svg.mjs",
     "ingest:novel": "node scripts/ingest-novel.mjs",
     "qa": "node scripts/qa-check.mjs",
+    "verify": "npm --prefix ../cinevec-engine test && node ../cinevec-engine/bin/cinevec-qa.mjs --rig src/snow-white-v3/SnowWhiteStagesV3.tsx && node -e \"import('esbuild').then(e=>e.build({entryPoints:['src/director-ui/DirectorApp.tsx'],bundle:true,format:'iife',platform:'browser',jsx:'automatic',nodePaths:['./node_modules'],write:false,logLevel:'error'})).then(()=>console.log('[BUNDLE-CHECK] PASSED ✅ (0 broken imports)'))\"",
     "qa:vf": "node scripts/vf-quality-gate.mjs",
     "qa:rig": "node scripts/rig-anatomy-gate.mjs",
     "qa:3d": "node scripts/cine3d-deep-qa.mjs",
