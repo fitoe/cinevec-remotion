@@ -39,17 +39,20 @@ export const SKIN_EVIL_QUEEN: CharacterSkin = {
 
 export const SKIN_SNOW_WHITE: CharacterSkin = {
   name: "snow_white",
-  skinColor: "#fdf2ea",
-  hairColor: "#0d0d16",
-  topColor: "#244888",
-  bottomColor: "#d8b44c",
-  accentColor: "#e6394c",
-  shoeColor: "#2a1b16",
-  strokeColor: "#101424",
-  strokeWidth: 2.4,
+  skinColor: "#fff2eb",
+  hairColor: "#0e0c14",
+  topColor: "#20488e",
+  skirtColor: "#e8be4a",
+  bottomColor: "#f4ece4",
+  accentColor: "#f8f4ea",
+  headBowColor: "#d92638",
+  shoeColor: "#362018",
+  strokeColor: "#141422",
+  strokeWidth: 2.3,
   garment: "dress",
   headgear: "bob_hair",
-  heightScale: 0.78,
+  hairStyle: "bob",
+  heightScale: 0.82,
 };
 
 export const SKIN_HUNTSMAN: CharacterSkin = {
