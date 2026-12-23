@@ -633,11 +633,11 @@ const RENDERERS: Record<string, () => React.ReactNode> = {
       title="白雪公主 · 乌木与琉璃"
       mood="golden_triumph"
       entries={[
-        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v13.0" },
+        { role: "总导演 / 引擎", name: "CineVec Studio · @cinevec/engine v14.0" },
         { role: "原著故事", name: "格林兄弟《白雪公主》（1857）" },
-        { role: "渲染管线", name: "Remotion · Three.js HD-2D · 真实波形口型 & 姿态融合" },
-        { role: "角色系统", name: "FullBodyRig v13 · 15 套动作 · 23 轨真实音频口型" },
-        { role: "质量门禁", name: "13 大自动化门禁 + cinevec-doctor 全工程资产诊断" },
+        { role: "渲染管线", name: "Remotion · Three.js HD-2D · 多画幅真导出 & 一键制片" },
+        { role: "角色系统", name: "FullBodyRig v14 · 15 套动作 · 23 轨真实音频口型" },
+        { role: "质量门禁", name: "14 大自动化门禁 + cinevec-doctor 全工程资产诊断" },
       ]}
     />
   ),

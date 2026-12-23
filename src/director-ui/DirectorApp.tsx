@@ -76,8 +76,8 @@ const EPISODES: Record<EpisodeId, EpisodeMeta> = {
   SnowWhiteV4: {
     projectId: "grimm",
     title: "白雪公主 · 乌木与琉璃（v4 完整院线版）",
-    label: "v4 完整院线版（38 镜 · v13.0 电影全栈）",
-    subtitle: "真实波形口型同步 · 姿态平滑融合 · 插画级眼神/手势 · 绘本材质 · 多画幅预览",
+    label: "v4 完整院线版（38 镜 · v14.0 全栈旗舰版）",
+    subtitle: "多画幅真导出 · 一键剧本直出 · 真实波形口型 · 姿态融合 · 插画级眼神/手势",
     frames: SNOW_WHITE_V4_FRAMES,
     component: SnowWhiteV4Film,
   },
@@ -277,7 +277,7 @@ const DirectorApp: React.FC = () => {
     setModalMsg("正在启动导出任务...");
 
     try {
-      const qs = new URLSearchParams({ id: epId, fmt, res: resOpt, fps }).toString();
+      const qs = new URLSearchParams({ id: epId, fmt, res: resOpt, fps, aspect: aspectMode }).toString();
       const res = await fetch(`/api/export?${qs}`, { method: "POST" });
       const init = await res.json();
       if (!res.ok || !init.ok || !init.jobId) throw new Error(init.error || "启动失败");
@@ -698,7 +698,7 @@ const DirectorApp: React.FC = () => {
                 >
                   <option value="html">HTML5 矢量包（独立网页 · 60fps 超轻量）</option>
                   <option value="vf">VF 原生矢量包 (.vf · 类 SWF 超小二进制)</option>
-                  <option value="mp4">MP4 视频（24fps 无损原画质）</option>
+                  <option value="mp4">MP4 视频（当前画幅 {aspectMode} · 无损原画质）</option>
                   <option value="webm">WebM 视频</option>
                   <option value="gif">GIF 动图</option>
                   <option value="swf">SWF 矢量动画 (.swf · CWS 压缩)</option>

@@ -196,12 +196,13 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // Unified Official Export Endpoint (async job + real stdout/stderr progress parsing!)
+  // Unified Official Export Endpoint (async job + real stdout/stderr progress parsing + multi-aspect MP4!)
   if (pathname === "/api/export" && req.method === "POST") {
     const epId = url.searchParams.get("id") || "GrimmFullEp01";
     const fmt = url.searchParams.get("fmt") || "html";
     const resOpt = url.searchParams.get("res") || "orig";
     const fps = url.searchParams.get("fps") || "24";
+    const aspect = url.searchParams.get("aspect") || "16:9";
     const jobId = `job_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const job = {
       ok: true,
@@ -225,10 +226,13 @@ const server = http.createServer(async (req, res) => {
       try {
         if (fmt === "mp4") {
           const scale = resOpt === "1920x1080" ? "1.5" : resOpt === "854x480" ? "0.667" : "1";
-          const fileName = `${epId}-${resOpt === "orig" ? "720p" : resOpt}.mp4`;
+          const aspectTag = aspect === "16:9" ? "" : `-${aspect.replace(":", "x")}`;
+          const baseName = `${epId}-${resOpt === "orig" ? "720p" : resOpt}`;
+          const masterMp4 = path.join(OUT_DIR, `${baseName}.mp4`);
+          const fileName = `${baseName}${aspectTag}.mp4`;
           const outMp4 = path.join(OUT_DIR, fileName);
           job.stageText = "正在打包 Remotion 工程...";
-          await spawnTrackedJob("npx", ["remotion", "render", "src/index.ts", epId, outMp4, "--scale", scale], (ln) => {
+          await spawnTrackedJob("npx", ["remotion", "render", "src/index.ts", epId, masterMp4, "--scale", scale], (ln) => {
             const mBund = ln.match(/Bundling\s+(\d+)%/i);
             const mRend = ln.match(/Rendered\s+(\d+)\/(\d+)/i);
             const mEnc = ln.match(/Encoded\s+(\d+)\/(\d+)/i);
@@ -237,25 +241,38 @@ const server = http.createServer(async (req, res) => {
               job.stageText = `正在打包工程 (${mBund[1]}%)...`;
             } else if (mRend) {
               const cur = Number(mRend[1]), tot = Math.max(1, Number(mRend[2]));
-              job.percent = Math.min(82, 12 + Math.round((cur / tot) * 70));
+              job.percent = Math.min(78, 12 + Math.round((cur / tot) * 66));
               job.stageText = `正在渲染帧：${cur} / ${tot} (${Math.round((cur / tot) * 100)}%)`;
             } else if (mEnc) {
               const cur = Number(mEnc[1]), tot = Math.max(1, Number(mEnc[2]));
-              job.percent = Math.min(97, 82 + Math.round((cur / tot) * 15));
-              job.stageText = `正在 FFmpeg 编码视频：${cur} / ${tot}`;
+              job.percent = Math.min(90, 78 + Math.round((cur / tot) * 12));
+              job.stageText = `正在 FFmpeg 编码母版：${cur} / ${tot}`;
             } else if (/Stitching|Combining/i.test(ln)) {
-              job.percent = 98;
+              job.percent = 92;
               job.stageText = "正在封装音视频流...";
             }
           });
+          if (aspect !== "16:9") {
+            const vfMap = {
+              "9:16": "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920:flags=lanczos",
+              "4:5": "crop=ih*4/5:ih:(iw-ih*4/5)/2:0,scale=1080:1350:flags=lanczos",
+              "1:1": "crop=ih:ih:(iw-ih)/2:0,scale=1080:1080:flags=lanczos",
+            };
+            const vf = vfMap[aspect];
+            if (vf) {
+              job.percent = 94;
+              job.stageText = `正在智能居中裁切并转码为 ${aspect} 平台成片...`;
+              await spawnTrackedJob("ffmpeg", ["-y", "-i", masterMp4, "-vf", vf, "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-c:a", "copy", outMp4], () => {});
+            }
+          }
           const sz = fs.statSync(outMp4).size;
           Object.assign(job, {
             status: "done",
             percent: 100,
             fileName,
-            sizeLabel: `${(sz / 1024 / 1024).toFixed(2)} MB`,
+            sizeLabel: `${(sz / 1024 / 1024).toFixed(2)} MB（${aspect}）`,
             downloadUrl: `/download/${encodeURIComponent(fileName)}`,
-            stageText: `✅ 导出完成：${fileName}（${(sz / 1024 / 1024).toFixed(2)} MB）`,
+            stageText: `✅ 导出完成：${fileName}（${(sz / 1024 / 1024).toFixed(2)} MB · ${aspect}）`,
           });
           return;
         }
