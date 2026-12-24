@@ -61,10 +61,12 @@ Read `{PROD_DIR}\\01-story-bible.md`, `{PROD_DIR}\\02-beat-sheet.md`, and `{PROD
    - `audio` (`bgm`),
    - `scenes[]` (`id`, `stage_id`, `atmosphere`, `establishing_line`, `beats[]` with `kind`, `speaker`, `actors`, `line`, optional `audio_src`/`audio_duration`, `intensity`, `prop_svg`).
    DO NOT invent pixel x/y coordinates, timestamps, or raw SVGs — the Tier 0 compiler computes all blocking, pacing, and camera moves deterministically!
-2. Compile `{ir_path}` into `{plan_path}` using Tier 0 compiler:
-   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs compile "{ir_path}" --out "{plan_path}"`
-3. Verify ALL gates pass:
+2. Sync Audio-First voice timings & compile `{ir_path}` into `{plan_path}` using Tier 0 compiler:
+   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs audio "{PROD_DIR}"`
+   (If no TTS is needed yet, run `compile "{ir_path}" --out "{plan_path}"` directly.)
+3. Verify ALL gates + continuity pass:
    `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs check "{PROD_DIR}"`
+   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs audit "{PROD_DIR}"`
 Return the list of distinct `stage_id`s (2-4 items max) via `finish`.""",
         schema={"type": "array", "items": {"type": "string"}},
         role="Dept 2 · Executive Director [Tier 1]",
@@ -91,10 +93,17 @@ Return saved file paths via `finish`.""",
     log("Stages painted:", art_outputs)
 
     # MANDATORY ASSET REVIEW PAUSE GATE (Tier 3 · Helium Medium / flash_lite)
-    if not args.get("approved_assets", False):
+    approval_fp = os.path.join(PROD_DIR, "ASSET_APPROVAL.json")
+    file_approved = False
+    if os.path.exists(approval_fp):
+        try:
+            file_approved = json.load(open(approval_fp, encoding="utf-8")).get("status") == "APPROVED"
+        except Exception:
+            file_approved = False
+    if not (args.get("approved_assets", False) or file_approved):
         phase("3.5 · 素材审核暂停点 [Tier 3 Helium Medium]（等待导演确认人物与场景）")
         review_html = await agent(
-            f"""Build the Asset Review Gallery for "{TITLE}" by running:
+            f"""Build the Interactive Asset Review Gallery for "{TITLE}" by running:
 `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs asset-review "{PROD_DIR}"`
 Return the generated `asset_review.html` path via `finish`.""",
             schema={"type": "string"},
@@ -103,13 +112,16 @@ Return the generated `asset_review.html` path via `finish`.""",
         )
         return {"status": "WAITING_FOR_ASSET_APPROVAL", "review_html": review_html, "prod_dir": PROD_DIR}
 
-    # Dept 4: Built-in DirectorShell Entry & Critic QA (Tier 2 · Neon Medium / flash)
-    phase("4 · 引擎自带 DirectorShell 总装 + 独立审片 [Tier 2 Neon Medium]")
+    # Dept 4: Built-in DirectorShell Entry, Contact Sheet & Critic QA (Tier 2 · Neon Medium / flash)
+    phase("4 · 引擎自带 DirectorShell 总装 + 分镜审片板 + 独立审片 [Tier 2 Neon Medium]")
     qa = await agent(
         f"""You are the Independent Critic & Finishing QA Engineer.
 1. Generate standard `<DirectorShell>` entry (ZERO custom control bars!):
    `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs director-entry "{PROD_DIR}"`
-2. Verify all gates pass via `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs check "{PROD_DIR}"`.
+2. Build 1-page Visual Contact Sheet & run full continuity + hard gates:
+   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs contact-sheet "{PROD_DIR}"`
+   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs audit "{PROD_DIR}"`
+   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs check "{PROD_DIR}"`
 Do NOT render MP4. Return {{ entry, passed, summary, issues }} via `finish`.""",
         schema={
             "type": "object",
