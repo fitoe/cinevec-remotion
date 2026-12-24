@@ -23,6 +23,8 @@ SOURCE_TEXT = args.get("source_text", "")
 SOURCE_PATH = args.get("source_path", "")
 SERIES_DIR = args.get("series_dir", "")
 EPISODE_ID = args.get("episode_id", "")
+SCENE_ID = args.get("scene_id", "")  # Optional Single-Scene Vertical Slice Mode (e.g. "sc01")
+SCENE_FLAG = f' --scene "{SCENE_ID}"' if SCENE_ID else ""
 PROD_DIR = args.get("prod_dir") or (
     os.path.join(SERIES_DIR, "episodes", EPISODE_ID) if (SERIES_DIR and EPISODE_ID) else os.path.join(r"X:\films", SLUG)
 )
@@ -40,12 +42,13 @@ source_ref = f"Read source file: {SOURCE_PATH}" if SOURCE_PATH else f"Source sto
 
 async def run_studio_act(scope):
     # Dept 1: Writers' Room (Tier 1 · Carbon Medium / pro)
-    phase("1 · 编剧部门 [Tier 1 Carbon Medium]（忠实原著 L1–L3）")
+    scope_desc = f"ONLY Scene `{SCENE_ID}` (Single-Scene Vertical Slice: lightweight 1-page `01-story-bible.md` + `03-scenes\\{SCENE_ID}.json` with >=5 beats; DO NOT write later scenes yet!)" if SCENE_ID else "Write `01-story-bible.md`, `02-beat-sheet.md`, and 3 scene JSONs in `03-scenes\\` (each >=4 beats with conflict, turn, >=1 B-Roll beat, >=1 close-up reaction beat)."
+    phase(f"1 · 编剧部门 [Tier 1 Carbon Medium]（忠实原著 {'单场 ' + SCENE_ID if SCENE_ID else 'L1–L3'}）")
     scenes = await agent(
         f"""You are the Writers' Room Lead for "{TITLE}".
 {source_ref}
 STRICT CANON FIDELITY: Stay 100% faithful to the original story. ZERO invented subplots, ZERO extra characters, ZERO filler.
-Write `{PROD_DIR}\\01-story-bible.md`, `{PROD_DIR}\\02-beat-sheet.md`, and 3 scene JSONs in `{PROD_DIR}\\03-scenes\\` (each >=4 beats with conflict, turn, >=1 B-Roll beat, >=1 close-up reaction beat).
+In `{PROD_DIR}`: {scope_desc}
 Verify with `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs check "{PROD_DIR}"`.
 Return scene IDs via `finish`.""",
         schema={"type": "array", "items": {"type": "string"}},
@@ -55,25 +58,25 @@ Return scene IDs via `finish`.""",
     log("Scenes:", scenes)
 
     # Dept 2: Executive Director (Tier 1 · Carbon Medium / pro) -> StoryIR -> Tier 0 Deterministic Compiler
-    phase("2 · 总导演部门 [Tier 1 Carbon Medium] -> Tier 0 确定性编译")
+    phase(f"2 · 总导演部门 [Tier 1 Carbon Medium] -> Tier 0 确定性编译{' (' + SCENE_ID + ')' if SCENE_ID else ''}")
     ir_path = os.path.join(PROD_DIR, "story-ir.json")
     plan_path = os.path.join(PROD_DIR, "04-director-plan.json")
     stages = await agent(
         f"""You are the Executive Director for "{TITLE}".
-Read `{PROD_DIR}\\01-story-bible.md`, `{PROD_DIR}\\02-beat-sheet.md`, and `{PROD_DIR}\\03-scenes\\*.json`.
+Read `{PROD_DIR}\\01-story-bible.md` and `{PROD_DIR}\\03-scenes\\{SCENE_ID + '.json' if SCENE_ID else '*.json'}`.
 1. Write compact semantic `{ir_path}` (`schema: "cinevec.story-ir/v1"`) containing ONLY:
    - `title`, `cast` (human characters ONLY using valid headKind/outfit/colors — NEVER put props like mirrors/weapons in cast!),
-   - `stages` (2-4 distinct `stage_id`s with `preset` and `atmosphere`),
+   - `stages` ({'ONLY the stage used in ' + SCENE_ID if SCENE_ID else '2-4 distinct `stage_id`s'} with `preset` and `atmosphere`),
    - `audio` (`bgm`),
-   - `scenes[]` (`id`, `stage_id`, `atmosphere`, `establishing_line`, `beats[]` with `kind`, `speaker`, `actors`, `line`, optional `audio_src`/`audio_duration`, `intensity`, `prop_svg`).
+   - `scenes[]` ({'ONLY `' + SCENE_ID + '`' if SCENE_ID else 'all scenes in this act'} with `id`, `stage_id`, `atmosphere`, `establishing_line`, `beats[]`).
    DO NOT invent pixel x/y coordinates, timestamps, or raw SVGs — the Tier 0 compiler computes all blocking, pacing, and camera moves deterministically!
 2. Sync Audio-First voice timings & compile `{ir_path}` into `{plan_path}` using Tier 0 compiler:
-   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs audio "{PROD_DIR}"`
-   (If no TTS is needed yet, run `compile "{ir_path}" --out "{plan_path}"` directly.)
+   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs audio "{PROD_DIR}"{SCENE_FLAG}`
+   (If no TTS is needed yet, run `compile "{ir_path}"{SCENE_FLAG} --out "{plan_path}"` directly.)
 3. Verify ALL gates + continuity pass:
    `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs check "{PROD_DIR}"`
    `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs audit "{PROD_DIR}"`
-Return the list of distinct `stage_id`s (2-4 items max) via `finish`.""",
+Return the list of distinct `stage_id`s ({'1 item for ' + SCENE_ID if SCENE_ID else '2-4 items max'}) via `finish`.""",
         schema={"type": "array", "items": {"type": "string"}},
         role="Dept 2 · Executive Director [Tier 1]",
         model=TIER1_MODEL,
