@@ -1,0 +1,13 @@
+{
+  "scene_id": "sc03",
+  "title": "月夜幽林放生与逃离",
+  "setting": "enchanted_forest_night",
+  "palette": ["#0b1630", "#173257", "#fff5c4", "#ffe169"],
+  "scene_goal": "展现猎人的良知觉醒与白雪公主在危机中的仓皇逃生，顺畅衔接第二幕发现小屋。",
+  "conflict": "冷酷王命与人性怜悯之间的抉择。",
+  "turn": "猎人转身放行，白雪公主奔向未知黑夜。",
+  "beats": [
+    { "id": "b1", "type": "establishing_broll", "action": "pan_right", "note": "月夜松林与浮游萤火空镜" },
+    { "id": "b2", "type": "parallel_track", "actors": ["snow_white", "huntsman"], "action": "escape_and_spare", "vo": "vo_07", "note": "白雪公主向左奔跑逃离，猎人向右缓步放行（双骨骼膝弯 + 侧颜胡须 + 正确层级）" }
+  ]
+}

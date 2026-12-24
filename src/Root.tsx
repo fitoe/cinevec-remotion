@@ -16,10 +16,55 @@ import { SnowWhiteV3Film, SNOW_WHITE_V3_FRAMES } from "./snow-white-v3/SnowWhite
 import { TurnaroundSheetDemo, TURNAROUND_FRAMES } from "./cinema-lab/TurnaroundSheetDemo";
 import { SnowWhiteV3Act2Film, SNOW_WHITE_V3_ACT2_FRAMES } from "./snow-white-v3/SnowWhiteV3Act2Film";
 import { SnowWhiteV4Film, SNOW_WHITE_V4_FRAMES } from "./snow-white-v4/SnowWhiteV4Film";
+import { AnimatedDrawingsVectorDemo, AD_VECTOR_DEMO_FRAMES } from "./mocap-ad/AnimatedDrawingsVectorDemo";
+import { SpineActorDemo, SPINE_ACTOR_DEMO_FRAMES } from "./cinema-lab/SpineActorDemo";
+import { FlatVectorStorybookDemo, FLAT_VECTOR_DEMO_FRAMES } from "./cinema-lab/FlatVectorStorybookDemo";
+import { UniversalFlatActorDemo, UNIVERSAL_FLAT_DEMO_FRAMES } from "./cinema-lab/UniversalFlatActorDemo";
+import { EvilQueenAssetSheet, EVIL_QUEEN_SHEET_FRAMES } from "./cinema-lab/EvilQueenAssetSheet";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="EvilQueenAssetSheet"
+        component={EvilQueenAssetSheet}
+        durationInFrames={EVIL_QUEEN_SHEET_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="UniversalFlatDemo"
+        component={UniversalFlatActorDemo}
+        durationInFrames={UNIVERSAL_FLAT_DEMO_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="FlatVectorDemo"
+        component={FlatVectorStorybookDemo}
+        durationInFrames={FLAT_VECTOR_DEMO_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="SpineActorDemo"
+        component={SpineActorDemo}
+        durationInFrames={SPINE_ACTOR_DEMO_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
+      <Composition
+        id="ADVectorDemo"
+        component={AnimatedDrawingsVectorDemo}
+        durationInFrames={AD_VECTOR_DEMO_FRAMES}
+        fps={24}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="SnowWhiteV4"
         component={SnowWhiteV4Film}

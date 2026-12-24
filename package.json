@@ -12,6 +12,7 @@
     "bake:mocap": "node scripts/bvh-to-2d-retarget.mjs",
     "synth:audio": "python scripts/synth-soundscape.py",
     "import:svg": "node scripts/import-svg-asset.mjs",
+    "gen:flat-svg": "node scripts/gen-flat-svg.mjs",
     "sync:assets": "node scripts/sync-svg-inbox.mjs --palette storybook",
     "harvest:assets": "node scripts/auto-harvest-svg.mjs",
     "ingest:novel": "node scripts/ingest-novel.mjs",
@@ -28,6 +29,7 @@
   },
   "dependencies": {
     "@cinevec/engine": "file:../cinevec-engine",
+    "@esotericsoftware/spine-canvas": "4.2",
     "@react-three/fiber": "^8.17.10",
     "@remotion/cli": "^4.0.240",
     "@remotion/motion-blur": "^4.0.551",
