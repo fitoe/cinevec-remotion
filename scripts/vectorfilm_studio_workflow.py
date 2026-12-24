@@ -47,7 +47,7 @@ Write `{plan_path}` with:
 - `canvas`: {{ "width": 1280, "height": 720, "full_bleed": true, "corner_badges": false, "subtitle_style": "borderless_shadow" }}
 - `cast`: declarative `@cinevec/engine` multi-genre specs (headKind, accessory, outfit, hairColor, hairHi, irisColor, lipColor, colors). NEVER draw characters in SVG!
 - `audio_tracks`: existing or synthesized BGM (with duck_to), SFX, and voices[] (with src, start, duration, speaker_cast_id, line).
-- `shots`: 12-16 montage shots (>=20% EWS/BROLL, >=30% ECU/CU/MCU/OTS, varied snappy cams, zero consecutive duplicate size+cam), referencing shared `stage_id` (only 2-4 distinct stages total!) and declarative `actors[]` + `atmosphere` ("snow"|"petals"|"fireflies"|"none").
+- `shots`: 18-24 mature-paced montage shots (total 70-110s, avg shot duration >= 3.4s, each shot 2.2s-7.0s — NEVER a rushed 35s trailer; >=20% and <=38% EWS/BROLL with no consecutive B-Roll, >=30% ECU/CU/MCU/OTS, varied mature cams, zero consecutive duplicate size+cam), referencing shared `stage_id` (2-4 distinct stages) and declarative `actors[]` (mandatory on all non-B-Roll shots, human characters ONLY — props like magic mirror belong in stage/shot SVGs!) + `atmosphere`.
 Verify ALL gates pass via `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs check "{PROD_DIR}"`.
 Return the list of distinct `stage_id`s (2-4 items max) via `finish`.""",
         schema={"type": "array", "items": {"type": "string"}},
