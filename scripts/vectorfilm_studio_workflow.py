@@ -15,12 +15,18 @@ Scientific Model Tiering (All-Medium Antigravity Defaults + Platform-Agnostic Ti
 """
 import os
 import json
+import subprocess
 
 SLUG = args.get("slug", "auto-film")
 TITLE = args.get("title", SLUG)
 SOURCE_TEXT = args.get("source_text", "")
 SOURCE_PATH = args.get("source_path", "")
-PROD_DIR = args.get("prod_dir") or os.path.join(r"X:\films", SLUG)
+SERIES_DIR = args.get("series_dir", "")
+EPISODE_ID = args.get("episode_id", "")
+PROD_DIR = args.get("prod_dir") or (
+    os.path.join(SERIES_DIR, "episodes", EPISODE_ID) if (SERIES_DIR and EPISODE_ID) else os.path.join(r"X:\films", SLUG)
+)
+STUDIO_CLI = r"c:\Users\imjzq\Projects\cinevec-engine\bin\cinevec-studio.mjs"
 
 # Configurable workflow model tiers (defaults map cleanly to Carbon Medium / Neon Medium / Helium Medium)
 TIER1_MODEL = args.get("tier1_model", "pro")        # Writers' Room + Executive Director
@@ -73,10 +79,24 @@ Return the list of distinct `stage_id`s (2-4 items max) via `finish`.""",
         model=TIER1_MODEL,
     )
     unique_stages = list(dict.fromkeys(stages))[:3]
-    log("Distinct stages for Art Dept:", unique_stages)
 
-    # Dept 3: Location Art Dept (Tier 2 · Neon Medium / flash — 2-3 Parallel Artists by stage_id)
-    phase("3 · 场景美术部门 [Tier 2 Neon Medium]（按场景并行精绘背景与特写道具）")
+    # Series Asset Flywheel Sync (0 LLM): reuse locked cast & shared stages, paint ONLY delta stages!
+    if SERIES_DIR and EPISODE_ID:
+        sync_proc = subprocess.run(
+            ["node", STUDIO_CLI, "series-sync", SERIES_DIR, "--ep", EPISODE_ID],
+            capture_output=True, text=True, check=False
+        )
+        if sync_proc.returncode == 0 and sync_proc.stdout.strip():
+            try:
+                sync_info = json.loads(sync_proc.stdout)
+                unique_stages = sync_info.get("deltaStages", unique_stages)[:3]
+                log("Series Flywheel sync:", sync_info)
+            except Exception:
+                pass
+    log("Delta stages for Art Dept:", unique_stages)
+
+    # Dept 3: Location Art Dept (Tier 2 · Neon Medium / flash — ONLY paints delta stages!)
+    phase("3 · 场景美术部门 [Tier 2 Neon Medium]（仅并行精绘新增 Delta 场景）")
     async def paint_stage(stage_id):
         return await agent(
             f"""You are a Location Background Artist for "{TITLE}".
@@ -89,7 +109,7 @@ Return saved file paths via `finish`.""",
             role=f"Dept 3 · Stage Artist ({stage_id}) [Tier 2]",
             model=TIER2_MODEL,
         )
-    art_outputs = await parallel(unique_stages, paint_stage)
+    art_outputs = await parallel(unique_stages, paint_stage) if unique_stages else []
     log("Stages painted:", art_outputs)
 
     # MANDATORY ASSET REVIEW PAUSE GATE (Tier 3 · Helium Medium / flash_lite)
@@ -111,6 +131,11 @@ Return the generated `asset_review.html` path via `finish`.""",
             model=TIER3_MODEL,
         )
         return {"status": "WAITING_FOR_ASSET_APPROVAL", "review_html": review_html, "prod_dir": PROD_DIR}
+
+    # Auto-promote approved episode assets into Series Shared Library & refresh dashboard
+    if SERIES_DIR and EPISODE_ID:
+        subprocess.run(["node", STUDIO_CLI, "series-promote", SERIES_DIR, "--ep", EPISODE_ID, "--force"], check=False)
+        subprocess.run(["node", STUDIO_CLI, "series-dashboard", SERIES_DIR], check=False)
 
     # Dept 4: Built-in DirectorShell Entry, Contact Sheet & Critic QA (Tier 2 · Neon Medium / flash)
     phase("4 · 引擎自带 DirectorShell 总装 + 分镜审片板 + 独立审片 [Tier 2 Neon Medium]")
