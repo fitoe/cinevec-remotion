@@ -46,10 +46,11 @@ showrunner_plan = await agent(
 {source_ref}
 
 Tasks (NO visuals, NO code in this phase):
-1. Write `{PROD_DIR}\\01-story-bible.md`: theme, color script, visual motifs, character psychological arcs, and unified flat-vector style bible (`@cinevec/engine v15.1`: 100% unified head+body pure SVG, 2-bone articulated legs, 16:9 full-bleed, ZERO corner badges, borderless bottom subtitles).
-2. Write `{PROD_DIR}\\02-beat-sheet.md`: dramatic beat sheet with tension curve (1-10), Hero Moments, B-Roll pillow shots (>=20%), and close-ups (>=30%).
-3. Split the work into scenes (for long novels, plan up to {EPISODE_LIMIT} episode(s) first, 3-4 scenes per episode, <=6 shots per scene).
-4. Return the structured episode/scene breakdown via `finish`.""",
+1. **STRICT CANON FIDELITY (严禁魔改加戏)**: Stay 100% faithful to the original story/source text. Do NOT invent extra subplots, melodramatic filler, or unrequested characters. Express cinematic depth through visual montage, lighting, and micro-acting — NEVER by bloating or rewriting the plot.
+2. Write `{PROD_DIR}\\01-story-bible.md`: theme, color script, visual motifs, character arcs, and unified flat-vector style bible (`@cinevec/engine v15.2`).
+3. Write `{PROD_DIR}\\02-beat-sheet.md`: dramatic beat sheet with tension curve (1-10), Hero Moments, B-Roll pillow shots (>=20%), and close-ups (>=30%).
+4. Split the work into scenes (for long novels, plan up to {EPISODE_LIMIT} episode(s) first, 3-4 scenes per episode, <=6 shots per scene).
+5. Return the structured episode/scene breakdown via `finish`.""",
     schema={
         "type": "object",
         "properties": {
@@ -137,11 +138,11 @@ Return the list of hero assets to craft as dedicated reusable SVG/JS modules."""
 async def craft_asset(asset):
     asset_path = os.path.join(PROD_DIR, "assets", f"{asset['id']}.mjs")
     return await agent(
-        f"""You are a Pure-Vector Concept Artist (`@cinevec/engine v15.1` flat-vector style).
+        f"""You are a Pure-Vector Concept Artist (`@cinevec/engine v15.2` flat-vector style).
 Read `{PROD_DIR}\\01-story-bible.md`.
-Craft a high-detail, reusable pure-SVG ES module at `{asset_path}` for asset `{asset['id']}` ({asset['kind']}): {asset['description']}.
-- Characters: 100% unified head+body pure vector (NEVER splice AI heads), 2-bone knee-bending legs, thin natural talking mouth, correct side/3-4 Z-order.
-- Stages & ECU Props: rich tonal layers, soft radial gradients (NO hard solid-circle halos), atmospheric depth.
+- **CRITICAL**: For `character` assets, DO NOT hand-draw raw arm/leg SVGs from scratch! Output a clean `@cinevec/engine` `FlatActorSpec` config module that uses `c:\\Users\\imjzq\\Projects\\cinevec-engine\\src\\flat-vector-runtime.mjs` (`evaluateFlatVectorPose`) so character quality, 2-bone knees, forward-only elbows, and thin talking mouths stay 100% locked.
+- For `stage` & `prop_ecu` assets, craft rich multi-path pure-SVG modules with soft `<radialGradient>`/`<linearGradient>` lighting (NO hard solid-opacity glow circles).
+Write `{asset_path}` for `{asset['id']}` ({asset['kind']}): {asset['description']}.
 Return the saved module path via `finish`.""",
         schema={"type": "string"},
         role=f"Artist · {asset['id']}",
@@ -185,8 +186,9 @@ async def craft_and_audit_scene(sc):
     animator = agent(
         f"""You are a Senior 2D Vector Cinematographer crafting ONLY scene `{sid}` ("{sc['title']}").
 Read `{director_plan_path}` (ONLY the shots belonging to `{sid}`), `{PROD_DIR}\\03-scenes\\{sid}.json`, and `{PROD_DIR}\\assets\\*.mjs`.
-1. Author `{scene_mod}` implementing every shot of `{sid}` with 4-plane parallax, smooth camera moves, soft radial lighting, 2-bone knee-bending characters, and zero corner HUD.
-2. Render PNG keyframe stills for every shot in `{sid}` into `{preview_dir}` via headless Edge CDP.
+1. **MANDATORY**: Reuse `c:\\Users\\imjzq\\Projects\\cinevec-engine\\src\\flat-vector-runtime.mjs` (`evaluateFlatVectorPose` + `evaluateSnappyCamera`) for ALL characters and ALL camera moves! NEVER hand-code arm/leg angles (prevents backward elbows) and NEVER use sluggish linear/easeInOut camera drift (use snappy `easeOutQuart` push/crane/whip + clean hold).
+2. Author `{scene_mod}` implementing every shot of `{sid}` with 4-plane parallax, soft radial lighting, and zero corner HUD.
+3. Render PNG keyframe stills for every shot in `{sid}` into `{preview_dir}` via headless Edge CDP.
 Return the list of rendered PNG paths.""",
         role=f"Scene Animator · {sid}",
     )
