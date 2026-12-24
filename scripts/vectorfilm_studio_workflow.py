@@ -73,27 +73,37 @@ Return saved file paths via `finish`.""",
     art_outputs = await parallel(unique_stages, paint_stage)
     log("Stages painted:", art_outputs)
 
-    # Deterministic 0-Agent Assembly & Keyframe Capture via `call_tool`? No, 1 quick Finishing/QA step runs deterministic CLI + inspects PNGs!
-    phase("4 · 确定性总装 + 独立审片（Critic QA）")
-    out_html = os.path.join(PROD_DIR, "previews", f"{SLUG}_cinema.html")
+    # MANDATORY ASSET REVIEW PAUSE GATE: build review gallery & pause for Director sign-off unless `approved_assets=True`!
+    if not args.get("approved_assets", False):
+        phase("3.5 · 素材审核暂停点（等待导演确认人物与场景）")
+        review_html = await agent(
+            f"""Build the Asset Review Gallery for "{TITLE}" by running:
+`node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs asset-review "{PROD_DIR}"`
+Return the generated `asset_review.html` path via `finish`.""",
+            schema={"type": "string"},
+            role="Asset Review Builder",
+        )
+        return {"status": "WAITING_FOR_ASSET_APPROVAL", "review_html": review_html, "prod_dir": PROD_DIR}
+
+    # Dept 4: Built-in DirectorShell Entry & Critic QA (only runs AFTER Director approves assets!)
+    phase("4 · 引擎自带 DirectorShell 总装 + 独立审片（Critic QA）")
     qa = await agent(
         f"""You are the Independent Critic & Finishing QA Engineer.
-1. Run deterministic assembly (ZERO hand-coding HTML):
-   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs assemble "{PROD_DIR}" --out "{out_html}"`
-2. Capture 6 representative keyframe PNGs from `{out_html}?hud=0` into `{PROD_DIR}\\stills\\` via headless Edge CDP.
-3. Visually inspect ALL captured PNGs using `read_file`. Check character craft, zero backward elbows/knees, soft radial glows, zero corner HUD, clean framing.
-Do NOT render MP4. Return {{ html, passed, summary, issues }} via `finish`.""",
+1. Generate standard `<DirectorShell>` entry (ZERO custom control bars!):
+   `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs director-entry "{PROD_DIR}"`
+2. Verify all gates pass via `node c:\\Users\\imjzq\\Projects\\cinevec-engine\\bin\\cinevec-studio.mjs check "{PROD_DIR}"`.
+Do NOT render MP4. Return {{ entry, passed, summary, issues }} via `finish`.""",
         schema={
             "type": "object",
             "properties": {
-                "html": {"type": "string"},
+                "entry": {"type": "string"},
                 "passed": {"type": "boolean"},
                 "summary": {"type": "string"},
                 "issues": {"type": "array", "items": {"type": "string"}},
             },
-            "required": ["html", "passed", "summary", "issues"],
+            "required": ["entry", "passed", "summary", "issues"],
         },
-        role="Dept 4 · Assembly & Critic QA",
+        role="Dept 4 · DirectorShell & Critic QA",
     )
     log("Total workflow tokens:", tokens_used(scope)["total_tokens"])
     return qa
