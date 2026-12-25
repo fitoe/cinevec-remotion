@@ -42,7 +42,7 @@ PROD_DIR = args.get("prod_dir") or (
 STUDIO_CLI = r"c:\Users\imjzq\Projects\cinevec-engine\bin\cinevec-studio.mjs"
 
 TIER1_MODEL = args.get("tier1_model", "flash")      # Plan A Economy Default: Neon Medium for Scene Visual Directors (opt-in "pro" for Carbon)
-TIER2_MODEL = args.get("tier2_model", "flash")      # Neon Medium: Multi-Angle Layout Artists
+TIER2_MODEL = args.get("tier2_model", "flash_lite") # Helium Medium: Multi-Angle SVG Layout & Hero-Beat Artists
 TIER3_MODEL = args.get("tier3_model", "flash_lite") # Helium Medium: Verbatim Archivist, Asset Review Builder & CLI Glue
 
 for sub in ["audio", "stages", "shots", "stills", "previews", "src"]:
