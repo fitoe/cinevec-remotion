@@ -41,9 +41,9 @@ PROD_DIR = args.get("prod_dir") or (
 )
 STUDIO_CLI = r"c:\Users\imjzq\Projects\cinevec-engine\bin\cinevec-studio.mjs"
 
-TIER1_MODEL = args.get("tier1_model", "pro")        # Carbon Medium: Fountain Screenwriter + Scene Visual Directors
-TIER2_MODEL = args.get("tier2_model", "flash")      # Neon Medium: Multi-Angle Layout Artists + Critic QA
-TIER3_MODEL = args.get("tier3_model", "flash_lite") # Helium Medium: Asset Review Builder + CLI Glue
+TIER1_MODEL = args.get("tier1_model", "flash")      # Plan A Economy Default: Neon Medium for Scene Visual Directors (opt-in "pro" for Carbon)
+TIER2_MODEL = args.get("tier2_model", "flash")      # Neon Medium: Multi-Angle Layout Artists
+TIER3_MODEL = args.get("tier3_model", "flash_lite") # Helium Medium: Verbatim Archivist, Asset Review Builder & CLI Glue
 
 for sub in ["audio", "stages", "shots", "stills", "previews", "src"]:
     os.makedirs(os.path.join(PROD_DIR, sub), exist_ok=True)
@@ -59,9 +59,9 @@ async def run_studio_act(scope):
     choreo_path = os.path.join(PROD_DIR, "02-visual-choreography.json")
     plan_path = os.path.join(PROD_DIR, "04-director-plan.json")
 
-    # Dept 1: Verbatim Fountain Screenplay + Cast/Stages Config (Tier 1 · Carbon Medium)
+    # Dept 1: Verbatim Fountain Screenplay + Cast/Stages Config (Tier 3 · Helium Medium — pure verbatim formatting)
     if not (os.path.exists(fountain_path) and os.path.exists(cfg_path)):
-        phase("1 · 原著无损剧本锁定 [Tier 1 Carbon Medium]（00-source-atoms + 01-act1.fountain + script-check 100%）")
+        phase("1 · 原著无损剧本锁定 [Tier 3 Helium Medium]（00-source-atoms + 01-act1.fountain + script-check 100%）")
         await agent(
             f"""You are the Screenplay Archivist for "{TITLE}".
 {source_ref}
@@ -73,8 +73,8 @@ ZERO dropping opening narration, ZERO paraphrasing, ZERO invented filler.
    `node "{STUDIO_CLI}" script-check "{fountain_path}"`
 Return `{fountain_path}` via `finish`.""",
             schema={"type": "string"},
-            role="Dept 1 · Verbatim Fountain Archivist [Tier 1]",
-            model=TIER1_MODEL,
+            role="Dept 1 · Verbatim Fountain Archivist [Tier 3 Helium]",
+            model=TIER3_MODEL,
         )
 
     # Tier 0: Lock Immutable Audio Spine (`01-audio-spine.json` + exact TTS probing)
