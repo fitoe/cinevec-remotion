@@ -5,3 +5,7 @@ dist/
 *.mp4
 *.vf
 *.log
+
+# Local AI draft assets & external film scratch
+public/assets/snow_white_ai/
+productions/snow-white-*/
